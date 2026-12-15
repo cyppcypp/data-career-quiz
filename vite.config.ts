@@ -1,6 +1,31 @@
 import { defineConfig, type Plugin } from 'vite'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { validerFichiers } from './src/validate.ts'
+
+// Vérifie questions/*.json au démarrage du build (et du serveur de dev) :
+// une question invalide arrête tout avec la liste des problèmes.
+function verifierQuestions(): Plugin {
+  return {
+    name: 'verifier-questions',
+    buildStart() {
+      const fichiers: Record<string, unknown> = {}
+      for (const nom of readdirSync('questions').filter((f) => f.endsWith('.json')).sort()) {
+        const chemin = 'questions/' + nom
+        this.addWatchFile(chemin)
+        try {
+          fichiers[nom] = JSON.parse(readFileSync(chemin, 'utf8'))
+        } catch (e) {
+          this.error(`Questions invalides : ${chemin} n'est pas un JSON valide (${(e as Error).message})`)
+        }
+      }
+      const erreurs = validerFichiers(fichiers)
+      if (erreurs.length > 0) {
+        this.error(`Questions invalides (${erreurs.length} problème(s)) :\n  - ${erreurs.join('\n  - ')}`)
+      }
+    },
+  }
+}
 
 // Génère dist/sw.js à partir de src/sw.js : y injecte la liste des fichiers
 // produits par le build (pour le hors-ligne) et un numéro de version qui
@@ -26,5 +51,5 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   // Chemins relatifs : marche en local comme sur pseudo.github.io/data-career-quiz/
   base: './',
-  plugins: [serviceWorker()],
+  plugins: [verifierQuestions(), serviceWorker()],
 })

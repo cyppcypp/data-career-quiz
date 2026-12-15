@@ -1,0 +1,305 @@
+{
+  "theme": "ml-modeles",
+  "titre": "ML : les modèles",
+  "questions": [
+    {
+      "id": "mm-001",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Dans une régression linéaire, le coefficient 3.5 de la variable « surface » signifie…",
+      "choix": [
+        "L'erreur du modèle vaut 3.5",
+        "+1 m² ajoute 3.5 à la prédiction, le reste fixe",
+        "La corrélation avec la cible vaut 3.5",
+        "La surface pèse 3.5 % de la prédiction"
+      ],
+      "bonne": 1,
+      "explication": "Un coefficient se lit « toutes choses égales par ailleurs » : quand la surface augmente de 1 m², la prédiction augmente de 3.5 unités si les autres variables ne bougent pas. Ce n'est ni un pourcentage, ni une corrélation (qui reste entre -1 et 1).",
+      "pourquoi_faux": {
+        "3": "Un coefficient n'est pas une part du total : il dit de combien la prédiction varie par unité."
+      }
+    },
+    {
+      "id": "mm-002",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.linear_model as lm\nX = np.array([[1], [2], [3]])\ny = np.array([2, 4, 6])\nm = lm.LinearRegression().fit(X, y)\nprint(round(m.predict([[10]])[0]))",
+      "choix": [
+        "20",
+        "10",
+        "12",
+        "2"
+      ],
+      "bonne": 0,
+      "explication": "Les points suivent exactement y = 2x : la régression apprend un coefficient de 2 et une constante de 0. Pour x = 10, elle prédit 20. fit() apprend à partir des exemples, predict() applique ce qui a été appris."
+    },
+    {
+      "id": "mm-003",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert une régression logistique ?",
+      "choix": [
+        "À classer, en prédisant une probabilité",
+        "À regrouper des clients sans cible",
+        "À réduire le nombre de colonnes",
+        "À prédire un prix"
+      ],
+      "bonne": 0,
+      "explication": "Malgré son nom, la régression logistique est un modèle de classification : elle calcule une probabilité entre 0 et 1 (grâce à la fonction sigmoïde), puis on la compare à un seuil, souvent 0.5, pour choisir la classe."
+    },
+    {
+      "id": "mm-004",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel effet a la régularisation L1 (Lasso) sur un modèle linéaire ?",
+      "choix": [
+        "Elle double tous les coefficients",
+        "Elle met certains coefficients à zéro",
+        "Elle accélère les prédictions",
+        "Elle supprime des lignes de données"
+      ],
+      "bonne": 1,
+      "explication": "La régularisation ajoute une pénalité sur la taille des coefficients pour limiter le surapprentissage. La L1 (Lasso) en ramène certains exactement à zéro, ce qui sélectionne des variables ; la L2 (Ridge) les réduit sans les annuler."
+    },
+    {
+      "id": "mm-005",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Comment un arbre de décision prend-il une décision ?",
+      "choix": [
+        "Par une moyenne pondérée des variables",
+        "En mémorisant tous les exemples",
+        "Par une suite de questions oui/non",
+        "En cherchant les voisins les plus proches"
+      ],
+      "bonne": 2,
+      "explication": "Un arbre pose des questions simples (âge > 40 ? revenu < 2000 ?) et suit les branches jusqu'à une feuille qui donne la prédiction. C'est facile à expliquer, mais un arbre très profond finit par mémoriser les données."
+    },
+    {
+      "id": "mm-006",
+      "type": "vrai-faux",
+      "niveau": 2,
+      "enonce": "Plus un arbre de décision est profond, moins il risque le surapprentissage.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "C'est l'inverse : un arbre très profond peut isoler chaque exemple dans sa propre feuille et mémoriser les données. On limite la profondeur (max_depth) ou on impose un minimum d'exemples par feuille pour le garder général."
+    },
+    {
+      "id": "mm-007",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Comment une forêt aléatoire obtient-elle sa prédiction ?",
+      "choix": [
+        "En corrigeant les erreurs arbre après arbre",
+        "En cherchant les k plus proches voisins",
+        "Avec un seul très grand arbre",
+        "En faisant voter de nombreux arbres"
+      ],
+      "bonne": 3,
+      "explication": "Chaque arbre est entraîné sur un échantillon différent des données et sur un sous-ensemble aléatoire de variables. Leurs erreurs ne sont pas les mêmes : en les faisant voter (ou en moyennant), on obtient une prédiction plus stable qu'avec un seul arbre.",
+      "pourquoi_faux": {
+        "0": "C'est le principe du boosting, où les arbres sont construits les uns après les autres."
+      }
+    },
+    {
+      "id": "mm-008",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel est le principe du gradient boosting ?",
+      "choix": [
+        "Chaque arbre corrige les erreurs des précédents",
+        "Tous les arbres sont indépendants et votent",
+        "Les arbres sont remplacés par des voisins",
+        "Un seul arbre très profond"
+      ],
+      "bonne": 0,
+      "explication": "On construit les arbres l'un après l'autre : chaque nouvel arbre est entraîné pour réduire les erreurs restantes des précédents. Mal réglé (trop d'arbres, taux d'apprentissage trop haut), il peut surapprendre. XGBoost et LightGBM en sont des versions très utilisées.",
+      "pourquoi_faux": {
+        "1": "C'est la forêt aléatoire (bagging) ; en boosting, les arbres dépendent les uns des autres."
+      }
+    },
+    {
+      "id": "mm-009",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "En gradient boosting, on baisse le taux d'apprentissage. Que faut-il en général faire aussi ?",
+      "choix": [
+        "Passer la profondeur à 100",
+        "Supprimer la validation",
+        "Réduire le nombre d'arbres",
+        "Augmenter le nombre d'arbres"
+      ],
+      "bonne": 3,
+      "explication": "Un petit taux d'apprentissage fait avancer chaque arbre à petits pas : il en faut plus pour atteindre la même qualité. L'équilibre classique est un taux faible, beaucoup d'arbres, et un arrêt précoce (early stopping) guidé par la validation."
+    },
+    {
+      "id": "mm-010",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Sur des données tabulaires (colonnes de chiffres et de catégories), quels modèles gagnent souvent ?",
+      "choix": [
+        "Les réseaux de neurones profonds",
+        "Les k plus proches voisins",
+        "Les forêts et le gradient boosting",
+        "La régression logistique seule"
+      ],
+      "bonne": 2,
+      "explication": "Sur des tableaux de données, les modèles à base d'arbres, en particulier le gradient boosting, sont souvent les plus performants avec peu de réglages, et ne demandent pas de mise à l'échelle. Les réseaux profonds brillent surtout sur les images, les sons et les textes."
+    },
+    {
+      "id": "mm-011",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Dans les k plus proches voisins, que se passe-t-il avec k = 1 ?",
+      "choix": [
+        "Le modèle ignore les voisins",
+        "Le modèle sous-apprend toujours",
+        "Le modèle devient linéaire",
+        "Le modèle surapprend facilement"
+      ],
+      "bonne": 3,
+      "explication": "Avec k = 1, la prédiction recopie le voisin le plus proche, même s'il est bruité ou aberrant : la frontière de décision devient très irrégulière (surapprentissage). Un k plus grand lisse les décisions, mais un k trop grand finit par sous-apprendre."
+    },
+    {
+      "id": "mm-012",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "from collections import Counter\nv = [1, 0, 1, 1, 0]\nprint(Counter(v).most_common(1)[0][0])",
+      "choix": [
+        "3",
+        "[1, 0]",
+        "0",
+        "1"
+      ],
+      "bonne": 3,
+      "explication": "Parmi les 5 voisins, 3 sont de classe 1 et 2 de classe 0 : la classe majoritaire est 1. C'est ce que fait un k plus proches voisins en classification : un vote des k voisins.",
+      "pourquoi_faux": {
+        "0": "3 est le nombre de voisins de la classe 1, pas la classe elle-même."
+      }
+    },
+    {
+      "id": "mm-013",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Que fait l'algorithme k-means ?",
+      "choix": [
+        "Il prédit une valeur à partir de k variables",
+        "Il choisit les k meilleures variables",
+        "Il forme k groupes autour de centres",
+        "Il coupe les données en k parts de test"
+      ],
+      "bonne": 2,
+      "explication": "k-means place k centres, rattache chaque point au centre le plus proche, recalcule les centres, et recommence jusqu'à stabilité. Il n'a pas besoin de cible : c'est du non supervisé. Il faut choisir k à l'avance."
+    },
+    {
+      "id": "mm-014",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Comment choisir le nombre de groupes k pour k-means ?",
+      "choix": [
+        "Méthode du coude ou score de silhouette",
+        "Toujours k = 3",
+        "Validation croisée sur la cible",
+        "k égal au nombre de colonnes"
+      ],
+      "bonne": 0,
+      "explication": "Il n'y a pas de cible pour valider : on essaie plusieurs k et on regarde l'inertie (méthode du coude) ou la silhouette, qui mesure à quel point les groupes sont compacts et bien séparés. Le résultat doit aussi avoir un sens pour le métier."
+    },
+    {
+      "id": "mm-015",
+      "type": "vrai-faux",
+      "niveau": 3,
+      "enonce": "k-means n'est pas sensible à l'échelle des variables.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "k-means repose sur des distances : une variable en euros écrase une variable en années. On met donc les variables à la même échelle (standardisation) avant de l'utiliser."
+    },
+    {
+      "id": "mm-016",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert l'ACP (PCA) ?",
+      "choix": [
+        "Résumer les données avec moins de colonnes",
+        "Choisir les hyperparamètres",
+        "Remplir les valeurs manquantes",
+        "Prédire une catégorie"
+      ],
+      "bonne": 0,
+      "explication": "L'ACP crée de nouvelles colonnes (les composantes) qui conservent le plus possible de la variance des données d'origine. On l'utilise pour simplifier, visualiser en 2D ou accélérer un modèle. Ces composantes sont plus difficiles à interpréter que les variables d'origine."
+    },
+    {
+      "id": "mm-017",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "L'importance des variables d'une forêt aléatoire prouve-t-elle qu'une variable CAUSE le résultat ?",
+      "choix": [
+        "Non, elle est toujours aléatoire",
+        "Non, elle montre son utilité pour prédire",
+        "Oui, si elle dépasse 50 %",
+        "Oui, c'est une preuve de cause"
+      ],
+      "bonne": 1,
+      "explication": "L'importance indique à quel point le modèle utilise une variable pour prédire, pas qu'elle provoque le résultat. Elle peut aussi être trompeuse quand deux variables sont très corrélées : l'importance se répartit entre elles."
+    },
+    {
+      "id": "mm-018",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi combiner plusieurs modèles (ensemble) améliore-t-il souvent les résultats ?",
+      "choix": [
+        "Ils sont plus faciles à expliquer",
+        "Ils utilisent plus de données de test",
+        "Leurs erreurs se compensent en partie",
+        "Ils n'ont plus d'hyperparamètres"
+      ],
+      "bonne": 2,
+      "explication": "Si les modèles se trompent de manière différente, leurs erreurs se compensent en grande partie quand on moyenne ou qu'on vote. En contrepartie, l'ensemble est plus lourd et plus difficile à expliquer qu'un modèle unique."
+    },
+    {
+      "id": "mm-019",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.tree as tr\nX = np.arange(20).reshape(-1, 1)\ny = np.arange(20) % 2\nm = tr.DecisionTreeClassifier()\nm.fit(X, y)\nprint(m.score(X, y))",
+      "choix": [
+        "0.75",
+        "0.5",
+        "1.0",
+        "0.0"
+      ],
+      "bonne": 2,
+      "explication": "Les étiquettes alternent 0, 1, 0, 1 sans lien simple avec X, mais un arbre sans limite de profondeur crée assez de branches pour isoler chaque point : il obtient 1.0 sur ses données d'entraînement. Un tel score n'a aucune valeur sans jeu de test.",
+      "pourquoi_faux": {
+        "1": "0.5 serait le score du hasard ; un arbre non limité mémorise les 20 points."
+      }
+    },
+    {
+      "id": "mm-020",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "import numpy as np\nimport sklearn.tree as tr\nX = np.arange(20).reshape(-1, 1)\ny = np.arange(20) % 2\nm = tr.DecisionTreeClassifier(___=1)\nm.fit(X, y)\nprint(m.score(X, y))",
+      "attendu": "0.55",
+      "choix": [
+        "max_depth",
+        "n_estimators",
+        "k",
+        "alpha"
+      ],
+      "bonne": 0,
+      "explication": "`max_depth=1` limite l'arbre à une seule question : il ne peut plus mémoriser les données, et son score d'entraînement tombe à 0.55 au lieu de 1.0. Les autres noms ne sont pas des hyperparamètres d'un arbre de décision.",
+      "pourquoi_faux": {
+        "1": "n_estimators est le nombre d'arbres d'une forêt, pas un réglage d'un arbre seul."
+      }
+    }
+  ]
+}

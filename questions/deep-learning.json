@@ -1,0 +1,409 @@
+{
+  "theme": "deep-learning",
+  "titre": "Deep learning",
+  "questions": [
+    {
+      "id": "dl-001",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Que calcule un neurone artificiel ?",
+      "choix": [
+        "La moyenne simple de ses entrées",
+        "Une copie de son entrée",
+        "Somme pondérée + biais, puis une activation",
+        "Le maximum de ses entrées"
+      ],
+      "bonne": 2,
+      "explication": "Un neurone multiplie chaque entrée par un poids, additionne le tout avec un biais, puis passe le résultat dans une fonction d'activation. Les poids et le biais sont les paramètres appris pendant l'entraînement."
+    },
+    {
+      "id": "dl-002",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi une fonction d'activation non linéaire est-elle indispensable ?",
+      "choix": [
+        "Pour éviter d'avoir des poids",
+        "Pour accélérer le calcul",
+        "Sans elle, plusieurs couches valent une seule",
+        "Pour normaliser la sortie entre 0 et 1"
+      ],
+      "bonne": 2,
+      "explication": "Une suite d'opérations linéaires reste une opération linéaire : 10 couches sans activation ne feraient pas mieux qu'une seule. La non-linéarité permet au réseau d'apprendre des relations courbes et complexes.",
+      "pourquoi_faux": {
+        "3": "Seules certaines activations (sigmoïde) bornent la sortie ; ce n'est pas la raison d'être de la non-linéarité."
+      }
+    },
+    {
+      "id": "dl-003",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "valeurs = [-2, 0.5, 3]\nprint([max(0, v) for v in valeurs])",
+      "choix": [
+        "[0, 0.5, 3]",
+        "[0, 0, 3]",
+        "[-2, 0.5, 3]",
+        "[2, 0.5, 3]"
+      ],
+      "bonne": 0,
+      "explication": "C'est la fonction ReLU : max(0, x). Elle remplace les valeurs négatives par 0 et laisse passer les autres. Simple et rapide à calculer, c'est l'activation la plus utilisée dans les couches cachées.",
+      "pourquoi_faux": {
+        "3": "Ce serait la valeur absolue ; ReLU met les négatifs à 0, elle ne change pas leur signe."
+      }
+    },
+    {
+      "id": "dl-004",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nz = np.array([2.0, 2.0, 2.0, 2.0])\np = np.exp(z) / np.exp(z).sum()\nprint(round(float(p[0]), 2))",
+      "choix": [
+        "0.25",
+        "2.0",
+        "0.5",
+        "1.0"
+      ],
+      "bonne": 0,
+      "explication": "La fonction softmax transforme des scores en probabilités qui somment à 1. Avec 4 scores égaux, chaque classe reçoit la même probabilité : 1/4 = 0.25. On l'utilise en sortie d'une classification multiclasse.",
+      "pourquoi_faux": {
+        "3": "1.0 est la somme des 4 probabilités, pas la probabilité d'une seule classe."
+      }
+    },
+    {
+      "id": "dl-005",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi ne pas initialiser tous les poids d'une couche à zéro ?",
+      "choix": [
+        "Le calcul deviendrait impossible",
+        "La mémoire saturerait",
+        "Le biais serait supprimé",
+        "Tous les neurones resteraient identiques"
+      ],
+      "bonne": 3,
+      "explication": "Si tous les poids sont égaux, tous les neurones de la couche calculent la même chose et reçoivent exactement les mêmes mises à jour : ils ne se différencient jamais. On initialise donc avec de petites valeurs aléatoires."
+    },
+    {
+      "id": "dl-006",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle fonction de perte pour classer des images en 10 catégories ?",
+      "choix": [
+        "L'entropie croisée (cross-entropy)",
+        "L'accuracy",
+        "Le nombre de couches",
+        "L'erreur quadratique (MSE)"
+      ],
+      "bonne": 0,
+      "explication": "L'entropie croisée compare la distribution de probabilités prédite à la vraie classe et pénalise fortement un modèle sûr de lui mais faux. La MSE convient aux régressions. L'accuracy est une métrique : elle n'est pas dérivable, donc inutilisable comme perte.",
+      "pourquoi_faux": {
+        "1": "L'accuracy ne donne pas de gradient exploitable : on l'utilise pour évaluer, pas pour entraîner."
+      }
+    },
+    {
+      "id": "dl-007",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "w = 5.0\ngradient = 2.0\ntaux = 0.1\nw = w - taux * gradient\nprint(round(w, 2))",
+      "choix": [
+        "5.0",
+        "4.8",
+        "4.0",
+        "5.2"
+      ],
+      "bonne": 1,
+      "explication": "La descente de gradient déplace le poids dans le sens opposé au gradient : w - taux × gradient = 5.0 - 0.1 × 2.0 = 4.8. On descend la pente de la perte. Ajouter le gradient la ferait monter.",
+      "pourquoi_faux": {
+        "3": "Ce serait un pas dans le sens du gradient : la perte augmenterait au lieu de diminuer."
+      }
+    },
+    {
+      "id": "dl-008",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que se passe-t-il si le taux d'apprentissage est beaucoup trop grand ?",
+      "choix": [
+        "Rien, le modèle converge plus vite",
+        "L'entraînement devient très lent",
+        "La perte oscille ou diverge",
+        "Le modèle surapprend toujours"
+      ],
+      "bonne": 2,
+      "explication": "Avec des pas trop grands, on saute par-dessus le minimum : la perte oscille, voire explose. À l'inverse, un taux trop petit rend l'apprentissage très lent. C'est souvent le premier hyperparamètre à régler.",
+      "pourquoi_faux": {
+        "1": "C'est le symptôme d'un taux trop petit, pas d'un taux trop grand."
+      }
+    },
+    {
+      "id": "dl-009",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import math\nn, lot, epoques = 1000, 32, 3\npas = math.ceil(n / lot) * epoques\nprint(pas)",
+      "choix": [
+        "96",
+        "32",
+        "94",
+        "3000"
+      ],
+      "bonne": 0,
+      "explication": "Une époque parcourt tous les exemples : 1000 / 32 = 31.25, donc 32 lots (le dernier est plus petit). Sur 3 époques : 32 × 3 = 96 mises à jour des poids. Un lot, ou batch, est un petit groupe d'exemples traités ensemble.",
+      "pourquoi_faux": {
+        "1": "32 est le nombre de pas d'une seule époque ; il y en a 3."
+      }
+    },
+    {
+      "id": "dl-010",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert la rétropropagation (backpropagation) ?",
+      "choix": [
+        "Générer de nouvelles données",
+        "Choisir le nombre de couches",
+        "Normaliser les données",
+        "Calculer le gradient de la perte pour chaque poids"
+      ],
+      "bonne": 3,
+      "explication": "Elle applique la règle de dérivation en chaîne de la sortie vers l'entrée pour obtenir, pour chaque poids, l'effet d'un petit changement sur la perte. L'optimiseur utilise ensuite ces gradients pour mettre à jour les poids."
+    },
+    {
+      "id": "dl-011",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que fait le dropout pendant l'entraînement ?",
+      "choix": [
+        "Il supprime les données difficiles",
+        "Il ajoute des couches",
+        "Il réduit le taux d'apprentissage",
+        "Il éteint au hasard une partie des neurones"
+      ],
+      "bonne": 3,
+      "explication": "À chaque pas, une proportion de neurones est désactivée au hasard : le réseau ne peut plus compter sur quelques neurones et apprend des représentations plus robustes. C'est une régularisation, désactivée à l'évaluation."
+    },
+    {
+      "id": "dl-012",
+      "type": "vrai-faux",
+      "niveau": 2,
+      "enonce": "L'arrêt précoce (early stopping) interrompt l'entraînement quand la perte de validation cesse de s'améliorer.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 0,
+      "explication": "On surveille la perte sur la validation : quand elle remonte alors que celle d'entraînement baisse encore, le modèle commence à surapprendre. On s'arrête alors, en gardant souvent les meilleurs poids."
+    },
+    {
+      "id": "dl-013",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que désigne le problème du gradient qui s'évanouit (vanishing gradient) ?",
+      "choix": [
+        "Les gradients sont perdus à la sauvegarde",
+        "Les gradients deviennent négatifs",
+        "Les gradients dépassent la mémoire",
+        "Les gradients deviennent minuscules en profondeur"
+      ],
+      "bonne": 3,
+      "explication": "En remontant la chaîne de dérivées, des produits de petites valeurs (typiquement avec la sigmoïde) tendent vers zéro : les premières couches n'apprennent presque plus. ReLU, la normalisation par lots et les connexions résiduelles aident à l'éviter.",
+      "pourquoi_faux": {
+        "1": "Un gradient négatif est normal : il indique le sens de la descente. Le problème est leur taille."
+      }
+    },
+    {
+      "id": "dl-014",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "À quoi sert la normalisation par lots (batch normalization) ?",
+      "choix": [
+        "Remplacer le jeu de test",
+        "Stabiliser les activations et l'entraînement",
+        "Équilibrer les classes",
+        "Compresser le modèle"
+      ],
+      "bonne": 1,
+      "explication": "Elle recentre et remet à l'échelle les activations de chaque lot à l'intérieur du réseau. L'entraînement devient plus stable, supporte des taux d'apprentissage plus grands et converge souvent plus vite."
+    },
+    {
+      "id": "dl-015",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "entrees, sorties = 784, 128\nprint(entrees * sorties + sorties)",
+      "choix": [
+        "912",
+        "100352",
+        "784",
+        "100480"
+      ],
+      "bonne": 3,
+      "explication": "Une couche dense a un poids par paire (entrée, neurone) : 784 × 128 = 100 352, plus un biais par neurone : 128. Soit 100 480 paramètres pour cette seule couche. C'est la formule de nn.Linear(784, 128) dans PyTorch.",
+      "pourquoi_faux": {
+        "1": "Les poids seuls : il manque les 128 biais, un par neurone."
+      }
+    },
+    {
+      "id": "dl-016",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "n, k, p, s = 28, 3, 1, 2\nprint((n - k + 2 * p) // s + 1)",
+      "choix": [
+        "14",
+        "26",
+        "13",
+        "28"
+      ],
+      "bonne": 0,
+      "explication": "Formule de la taille de sortie d'une convolution : (n - k + 2p) / s + 1. Ici (28 - 3 + 2) / 2 = 13.5, arrondi vers le bas à 13, puis + 1 = 14. Avec un pas s = 1 et un padding p = 1, la taille serait restée à 28.",
+      "pourquoi_faux": {
+        "1": "26 correspond à un pas de 1 sans padding : (28 - 3) / 1 + 1."
+      }
+    },
+    {
+      "id": "dl-017",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi un CNN convient-il mieux aux images qu'un réseau dense ?",
+      "choix": [
+        "Il réutilise les mêmes filtres sur toute l'image",
+        "Il ignore les pixels voisins",
+        "Il n'a pas besoin d'entraînement",
+        "Il utilise plus de paramètres"
+      ],
+      "bonne": 0,
+      "explication": "Un filtre de convolution détecte un motif (contour, texture) et glisse sur toute l'image : mêmes paramètres partout, et attention aux pixels voisins. Il y a bien moins de paramètres qu'en dense, qui traiterait chaque pixel comme indépendant.",
+      "pourquoi_faux": {
+        "1": "C'est l'inverse : la convolution regarde justement des zones locales de pixels voisins."
+      }
+    },
+    {
+      "id": "dl-018",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que fait une couche de max pooling ?",
+      "choix": [
+        "Met la moyenne des poids à zéro",
+        "Active tous les neurones",
+        "Ajoute des pixels autour de l'image",
+        "Réduit la taille en gardant le max de chaque zone"
+      ],
+      "bonne": 3,
+      "explication": "Elle découpe la carte de caractéristiques en petites zones (souvent 2×2) et ne garde que la plus grande valeur de chacune. La taille est divisée, le calcul allège et le réseau devient moins sensible à de petits décalages."
+    },
+    {
+      "id": "dl-019",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Vous avez 500 photos à classer. Quelle approche donne le plus souvent le meilleur résultat ?",
+      "choix": [
+        "Entraîner un gros CNN depuis zéro",
+        "Doubler le nombre d'époques",
+        "Utiliser une régression linéaire sur les pixels",
+        "Réutiliser un réseau pré-entraîné"
+      ],
+      "bonne": 3,
+      "explication": "Un réseau pré-entraîné sur des millions d'images sait déjà détecter contours, textures et formes. On garde ses couches et on réentraîne seulement les dernières sur nos 500 photos. Depuis zéro, il faudrait bien plus de données."
+    },
+    {
+      "id": "dl-020",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quelle idée porte le mécanisme d'attention d'un transformer ?",
+      "choix": [
+        "Les éléments sont lus un par un, dans l'ordre",
+        "Chaque élément pondère l'importance des autres",
+        "Seul le dernier mot compte",
+        "Les mots sont remplacés par leur longueur"
+      ],
+      "bonne": 1,
+      "explication": "Pour chaque mot, le modèle calcule des poids qui disent quels autres mots de la phrase comptent pour le comprendre. Tout se calcule en parallèle, contrairement aux anciens réseaux récurrents qui lisaient les mots un par un.",
+      "pourquoi_faux": {
+        "0": "C'est le fonctionnement des réseaux récurrents, que l'attention a remplacés."
+      }
+    },
+    {
+      "id": "dl-021",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Qu'est-ce qu'un embedding ?",
+      "choix": [
+        "Une couche de dropout",
+        "Un type de perte",
+        "Un vecteur appris qui représente un objet",
+        "Une sauvegarde du modèle"
+      ],
+      "bonne": 2,
+      "explication": "Un embedding associe à chaque mot, produit ou utilisateur un petit vecteur de nombres appris pendant l'entraînement. Des objets proches par le sens ont des vecteurs proches, ce qui est bien plus utile qu'un simple numéro."
+    },
+    {
+      "id": "dl-022",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "for X, y in loader:\n    optimizer.zero_grad()\n    loss = loss_fn(model(X), y)\n    ___\n    optimizer.step()",
+      "attendu": "loss.backward()",
+      "verif": "manuel",
+      "choix": [
+        "loss.step()",
+        "loss.backward()",
+        "model.backward()",
+        "optimizer.backward()"
+      ],
+      "bonne": 1,
+      "explication": "Dans une boucle PyTorch : on remet les gradients à zéro, on calcule la perte, loss.backward() calcule les gradients par rétropropagation, puis optimizer.step() met les poids à jour. Sans backward(), step() n'aurait aucun gradient à utiliser.",
+      "pourquoi_faux": {
+        "0": "Un tenseur de perte n'a pas de méthode step() : c'est l'optimiseur qui met à jour les poids."
+      }
+    },
+    {
+      "id": "dl-023",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi appeler model.eval() avant d'évaluer le modèle ?",
+      "choix": [
+        "Pour réentraîner le modèle",
+        "Pour supprimer les poids inutiles",
+        "Pour changer le taux d'apprentissage",
+        "Pour désactiver le dropout et figer la batchnorm"
+      ],
+      "bonne": 3,
+      "explication": "En mode évaluation, le dropout ne coupe plus de neurones et la normalisation par lots utilise ses statistiques apprises au lieu de celles du lot. Sinon, les prédictions seraient bruitées. On ajoute souvent torch.no_grad() pour ne pas calculer de gradients."
+    },
+    {
+      "id": "dl-024",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Dans PyTorch, quelle forme a un lot de 32 images RGB de 64×64 pixels ?",
+      "choix": [
+        "(32, 64, 64, 3)",
+        "(3, 32, 64, 64)",
+        "(64, 64, 3, 32)",
+        "(32, 3, 64, 64)"
+      ],
+      "bonne": 3,
+      "explication": "PyTorch range les images en « canaux d'abord » : (lot, canaux, hauteur, largeur) = (32, 3, 64, 64). TensorFlow et Keras utilisent par défaut « canaux en dernier » : (32, 64, 64, 3).",
+      "pourquoi_faux": {
+        "0": "C'est la convention TensorFlow/Keras ; PyTorch place les canaux juste après le lot."
+      }
+    },
+    {
+      "id": "dl-025",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nX = np.zeros((32, 784))\nW = np.zeros((784, 128))\nprint((X @ W).shape)",
+      "choix": [
+        "ValueError",
+        "(784, 128)",
+        "(32, 784)",
+        "(32, 128)"
+      ],
+      "bonne": 3,
+      "explication": "Un produit matriciel (a, b) @ (b, c) donne (a, c) : les dimensions du milieu, 784 et 784, doivent être égales et disparaissent. Ici : 32 exemples, 128 neurones, soit 32 lignes et 128 colonnes. C'est exactement ce que calcule une couche dense.",
+      "pourquoi_faux": {
+        "0": "Une erreur n'arrive que si les dimensions du milieu diffèrent ; ici elles valent toutes deux 784."
+      }
+    }
+  ]
+}

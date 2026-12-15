@@ -1,0 +1,464 @@
+{
+  "theme": "ml-bases",
+  "titre": "ML : les bases",
+  "questions": [
+    {
+      "id": "ml-001",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Prédire le prix d'un appartement est un problème de…",
+      "choix": [
+        "réduction de dimension",
+        "clustering",
+        "classification",
+        "régression"
+      ],
+      "bonne": 3,
+      "explication": "On prédit une valeur numérique continue (un prix) : c'est une régression. En classification, on prédit une catégorie, par exemple spam ou non spam."
+    },
+    {
+      "id": "ml-002",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Prédire si un client va résilier son abonnement (oui ou non), c'est…",
+      "choix": [
+        "du clustering",
+        "une série temporelle",
+        "une régression",
+        "une classification"
+      ],
+      "bonne": 3,
+      "explication": "La cible est une catégorie à deux valeurs (oui ou non) : c'est une classification binaire. Si on prédisait le montant dépensé, ce serait une régression."
+    },
+    {
+      "id": "ml-003",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quelle est la différence entre apprentissage supervisé et non supervisé ?",
+      "choix": [
+        "Le supervisé connaît la réponse des exemples",
+        "Le supervisé est réservé aux images",
+        "Le non supervisé n'utilise aucune donnée",
+        "Le non supervisé est toujours plus précis"
+      ],
+      "bonne": 0,
+      "explication": "En supervisé, chaque exemple d'entraînement vient avec la bonne réponse (la cible), que le modèle apprend à prédire. En non supervisé, il n'y a pas de cible : le modèle cherche une structure, par exemple des groupes."
+    },
+    {
+      "id": "ml-004",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "On veut prédire le départ de clients. Quelle colonne est la cible ?",
+      "choix": [
+        "Celle qui dit si le client est parti",
+        "La date d'inscription",
+        "L'identifiant du client",
+        "Toutes les colonnes"
+      ],
+      "bonne": 0,
+      "explication": "La cible (target) est ce que l'on veut prédire : ici, si le client est parti. Les autres colonnes utiles sont les variables explicatives (features), qui servent à la prédire.",
+      "pourquoi_faux": {
+        "2": "Un identifiant ne dit rien du comportement du client : ce n'est pas une cible, et rarement une bonne variable."
+      }
+    },
+    {
+      "id": "ml-005",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Pourquoi garder un jeu de test à part ?",
+      "choix": [
+        "Pour mesurer le modèle sur des données jamais vues",
+        "Pour avoir plus de données d'entraînement",
+        "Pour supprimer les valeurs manquantes",
+        "Pour entraîner le modèle plus vite"
+      ],
+      "bonne": 0,
+      "explication": "Un modèle est presque toujours bon sur ses propres données d'entraînement. Le jeu de test, jamais utilisé pour apprendre, donne une estimation honnête de ses performances sur de nouvelles données."
+    },
+    {
+      "id": "ml-006",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "On a 100 lignes et on écrit test_size=0.2. Combien de lignes iront dans le jeu de test ?",
+      "choix": [
+        "0.2",
+        "20",
+        "100",
+        "80"
+      ],
+      "bonne": 1,
+      "explication": "test_size=0.2 réserve 20 % des lignes au test, soit 20 lignes. Il en reste 80 pour l'entraînement. Un entier à la place de 0.2 serait un nombre de lignes, pas une proportion.",
+      "pourquoi_faux": {
+        "3": "80 lignes, c'est la taille du jeu d'entraînement."
+      }
+    },
+    {
+      "id": "ml-007",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "tp, fn, fp = 8, 2, 4\nprint(round(tp / (tp + fn), 2))",
+      "choix": [
+        "0.8",
+        "0.5",
+        "0.33",
+        "0.67"
+      ],
+      "bonne": 0,
+      "explication": "Le rappel (recall) vaut vrais positifs / (vrais positifs + faux négatifs) : parmi les vrais cas, combien en a-t-on trouvés ? Ici 8 / 10 = 0.8. La précision, elle, utilise les faux positifs : 8 / 12.",
+      "pourquoi_faux": {
+        "3": "0.67 est la précision, 8 / (8 + 4), pas le rappel."
+      }
+    },
+    {
+      "id": "ml-008",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que mesure la précision (precision) d'un classifieur ?",
+      "choix": [
+        "La part de toutes les prédictions correctes",
+        "Parmi les alertes données, la part juste",
+        "La vitesse du modèle",
+        "Parmi les vrais cas, la part trouvée"
+      ],
+      "bonne": 1,
+      "explication": "La précision répond à : quand le modèle dit « positif », a-t-il raison ? C'est vrais positifs / (vrais positifs + faux positifs). La part de bonnes prédictions en général s'appelle l'accuracy.",
+      "pourquoi_faux": {
+        "3": "C'est la définition du rappel, pas de la précision."
+      }
+    },
+    {
+      "id": "ml-009",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Sur 1000 transactions, 10 sont frauduleuses. Un modèle répond toujours « pas de fraude ». Quelle est son accuracy ?",
+      "choix": [
+        "99 %",
+        "0 %",
+        "50 %",
+        "10 %"
+      ],
+      "bonne": 0,
+      "explication": "Il a raison sur 990 transactions sur 1000 : 99 % d'accuracy, alors qu'il ne détecte aucune fraude. Quand les classes sont déséquilibrées, l'accuracy est trompeuse : on regarde le rappel, la précision ou le F1.",
+      "pourquoi_faux": {
+        "1": "Il se trompe sur les 10 fraudes, mais a raison sur les 990 autres : l'accuracy compte toutes les prédictions."
+      }
+    },
+    {
+      "id": "ml-010",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pour dépister une maladie grave, quelle erreur coûte le plus cher ?",
+      "choix": [
+        "Rater un malade (faux négatif)",
+        "Aucune des deux",
+        "Alerter un sain (faux positif)",
+        "Les deux coûtent pareil"
+      ],
+      "bonne": 0,
+      "explication": "Rater un malade peut coûter une vie, alors qu'une fausse alerte coûte un examen de plus. On privilégie donc un rappel élevé, quitte à accepter plus de faux positifs. Le bon compromis dépend toujours du coût de chaque erreur."
+    },
+    {
+      "id": "ml-011",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nfrom sklearn.metrics import f1_score\ny = np.array([1, 1, 0, 0, 1])\np = np.array([1, 0, 0, 0, 1])\nprint(round(f1_score(y, p), 2))",
+      "choix": [
+        "0.8",
+        "1.0",
+        "0.6",
+        "0.67"
+      ],
+      "bonne": 0,
+      "explication": "Précision = 2/2 = 1.0 (aucune fausse alerte) et rappel = 2/3 (un cas raté). Le F1 est leur moyenne harmonique : 2 × 1.0 × 0.67 / (1.0 + 0.67) = 0.8. Il est bas dès que l'une des deux est basse.",
+      "pourquoi_faux": {
+        "3": "0.67 est le rappel ; le F1 combine la précision et le rappel."
+      }
+    },
+    {
+      "id": "ml-012",
+      "type": "vrai-faux",
+      "niveau": 1,
+      "enonce": "Un modèle qui obtient 100 % de bonnes réponses sur les données d'entraînement est forcément excellent.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Il a peut-être simplement appris les exemples par cœur (surapprentissage). Ce qui compte, c'est le score sur des données qu'il n'a jamais vues."
+    },
+    {
+      "id": "ml-013",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un modèle obtient 99 % à l'entraînement et 70 % au test. Que se passe-t-il ?",
+      "choix": [
+        "Les données de test sont trop faciles",
+        "Sous-apprentissage (underfitting)",
+        "Tout va bien",
+        "Surapprentissage (overfitting)"
+      ],
+      "bonne": 3,
+      "explication": "Un grand écart entre le score d'entraînement et le score de test signale un surapprentissage : le modèle a mémorisé l'entraînement au lieu de généraliser. En sous-apprentissage, les deux scores seraient mauvais.",
+      "pourquoi_faux": {
+        "1": "En sous-apprentissage, le score d'entraînement serait lui aussi mauvais."
+      }
+    },
+    {
+      "id": "ml-014",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un modèle fait 55 % à l'entraînement et 54 % au test (le hasard donnerait 50 %). Que faire ?",
+      "choix": [
+        "Ajouter de la régularisation",
+        "Un modèle plus riche ou de meilleures variables",
+        "Supprimer des variables",
+        "Arrêter l'entraînement plus tôt"
+      ],
+      "bonne": 1,
+      "explication": "Les deux scores sont faibles : le modèle est trop simple, ou les variables sont peu informatives (sous-apprentissage). Il faut un modèle plus riche ou de meilleures variables. Régularisation et arrêt précoce servent contre le surapprentissage.",
+      "pourquoi_faux": {
+        "0": "La régularisation simplifie le modèle : elle aggraverait un sous-apprentissage."
+      }
+    },
+    {
+      "id": "ml-015",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert la validation croisée à 5 plis (5-fold) ?",
+      "choix": [
+        "Éviter d'avoir un jeu de test",
+        "Fusionner 5 modèles différents",
+        "Multiplier les données par 5",
+        "Estimer la performance de façon plus fiable"
+      ],
+      "bonne": 3,
+      "explication": "On découpe les données en 5 parties : chacune sert une fois de validation pendant que les 4 autres entraînent le modèle. La moyenne des 5 scores est plus stable qu'un seul découpage. On garde quand même un jeu de test final.",
+      "pourquoi_faux": {
+        "0": "La validation croisée sert à choisir et comparer des modèles ; le test final reste à part."
+      }
+    },
+    {
+      "id": "ml-016",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi est-ce une faute de normaliser toutes les données AVANT de séparer train et test ?",
+      "choix": [
+        "Cela réduit la taille du train",
+        "Le test influence la normalisation (fuite)",
+        "La normalisation échoue sur le test",
+        "Il n'y a aucun problème"
+      ],
+      "bonne": 1,
+      "explication": "La moyenne et l'écart type calculés sur toutes les données contiennent de l'information venant du test : c'est une fuite de données (data leakage). On calcule la normalisation sur le train seul, puis on l'applique au test."
+    },
+    {
+      "id": "ml-017",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pour prédire le départ d'un client, quelle variable est une fuite de cible ?",
+      "choix": [
+        "La date de résiliation du contrat",
+        "Le nombre d'appels au support",
+        "L'âge du client",
+        "L'ancienneté du contrat"
+      ],
+      "bonne": 0,
+      "explication": "La date de résiliation n'existe que si le client est déjà parti : elle révèle la réponse, mais elle ne sera pas connue au moment de la prédiction. Le modèle paraîtrait excellent en test et serait inutile en vrai."
+    },
+    {
+      "id": "ml-018",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle métrique de régression pénalise le plus les grosses erreurs ?",
+      "choix": [
+        "RMSE (racine de l'erreur quadratique)",
+        "MAE (erreur absolue moyenne)",
+        "Aucune des deux",
+        "Les deux de la même façon"
+      ],
+      "bonne": 0,
+      "explication": "Le RMSE met les erreurs au carré avant de faire la moyenne : une erreur de 10 pèse 100 fois plus qu'une erreur de 1. Le MAE traite les erreurs proportionnellement. Le RMSE est donc plus sensible aux valeurs aberrantes."
+    },
+    {
+      "id": "ml-019",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\ny = np.array([10, 20, 30])\np = np.array([12, 18, 36])\nprint(np.abs(y - p).mean().round(2))",
+      "choix": [
+        "3.83",
+        "3.33",
+        "3.0",
+        "10.0"
+      ],
+      "bonne": 1,
+      "explication": "Les erreurs absolues sont 2, 2 et 6 : leur moyenne vaut 10 / 3 = 3.33. C'est le MAE. Le RMSE serait plus grand (3.83) à cause de l'erreur de 6, mise au carré.",
+      "pourquoi_faux": {
+        "0": "3.83 est le RMSE : il faudrait mettre les erreurs au carré avant la moyenne, ce que le code ne fait pas."
+      }
+    },
+    {
+      "id": "ml-020",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Pourquoi commencer par un modèle de référence très simple (baseline) ?",
+      "choix": [
+        "Pour juger si un modèle complexe apporte un gain",
+        "Parce que les modèles complexes sont interdits",
+        "Pour se passer du jeu de test",
+        "Seulement pour gagner du temps de calcul"
+      ],
+      "bonne": 0,
+      "explication": "La baseline (par exemple toujours prédire la moyenne, ou la classe la plus fréquente) donne un score à battre. Si un modèle sophistiqué fait à peine mieux, sa complexité ne vaut pas son coût."
+    },
+    {
+      "id": "ml-021",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Une colonne « ville » contient Paris, Lyon, Nice. Comment la donner à une régression linéaire ?",
+      "choix": [
+        "En remplaçant les villes par 1, 2, 3",
+        "En la supprimant toujours",
+        "En la laissant en texte",
+        "Avec un encodage one-hot"
+      ],
+      "bonne": 3,
+      "explication": "Remplacer par 1, 2, 3 ferait croire que Nice vaut le triple de Paris et qu'il existe un ordre entre les villes. Le one-hot crée une colonne 0/1 par ville, sans ordre artificiel.",
+      "pourquoi_faux": {
+        "0": "Cela impose un ordre et des écarts qui n'existent pas entre les villes."
+      }
+    },
+    {
+      "id": "ml-022",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel modèle est le plus sensible à l'échelle des variables (euros contre années, par exemple) ?",
+      "choix": [
+        "Le gradient boosting",
+        "La forêt aléatoire",
+        "L'arbre de décision",
+        "Les k plus proches voisins"
+      ],
+      "bonne": 3,
+      "explication": "Les k plus proches voisins comparent des distances : une variable en euros (des milliers) écrase une variable en années. Il faut mettre les variables à la même échelle. Les modèles à base d'arbres ne regardent que des seuils et n'en ont pas besoin."
+    },
+    {
+      "id": "ml-023",
+      "type": "vrai-faux",
+      "niveau": 2,
+      "enonce": "On peut utiliser le jeu de test pour choisir les meilleurs hyperparamètres.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Si on règle le modèle en regardant le test, on finit par l'adapter à ce test, qui n'est plus un juge indépendant. On règle avec la validation (ou la validation croisée) et on ne regarde le test qu'à la toute fin."
+    },
+    {
+      "id": "ml-024",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quelle est la différence entre paramètre et hyperparamètre ?",
+      "choix": [
+        "Tous deux appris à l'entraînement",
+        "Paramètres appris, hyperparamètres choisis",
+        "Hyperparamètres appris, paramètres choisis",
+        "Aucune différence"
+      ],
+      "bonne": 1,
+      "explication": "Les paramètres (par exemple les coefficients d'une régression) sont appris à partir des données. Les hyperparamètres (profondeur d'un arbre, taux d'apprentissage...) sont choisis par nous avant l'entraînement, puis réglés par essais."
+    },
+    {
+      "id": "ml-025",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle option aide face à des classes très déséquilibrées ?",
+      "choix": [
+        "Supprimer la classe rare",
+        "Pondérer les classes ou rééchantillonner",
+        "Doubler la taille du jeu de test",
+        "Utiliser seulement l'accuracy"
+      ],
+      "bonne": 1,
+      "explication": "On peut donner plus de poids à la classe rare (class_weight dans scikit-learn) ou rééquilibrer les données (sur-échantillonner la classe rare, sous-échantillonner l'autre). Et on juge le modèle avec le rappel, la précision ou le F1, pas avec l'accuracy."
+    },
+    {
+      "id": "ml-026",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pour prévoir les ventes de demain, comment séparer train et test ?",
+      "choix": [
+        "Entraîner sur le passé, tester sur le futur",
+        "Garder seulement les week-ends",
+        "Mélanger les jours au hasard",
+        "Entraîner sur le futur, tester sur le passé"
+      ],
+      "bonne": 0,
+      "explication": "Un mélange aléatoire laisserait le modèle voir des jours qui suivent ceux qu'il doit prédire : c'est une fuite d'information temporelle. Le test doit reproduire la réalité : on prédit toujours le futur à partir du passé."
+    },
+    {
+      "id": "ml-027",
+      "type": "vrai-faux",
+      "niveau": 1,
+      "enonce": "Une forte corrélation entre deux variables prouve que l'une cause l'autre.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Deux variables peuvent évoluer ensemble à cause d'une troisième (les ventes de glaces et les noyades montent avec la chaleur). Un modèle prédictif s'appuie sur des corrélations, mais seule une expérience permet de parler de cause."
+    },
+    {
+      "id": "ml-028",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "import numpy as np\nimport sklearn.model_selection as ms\nX = np.arange(10).reshape(5, 2)\ny = np.arange(5)\na, b, c, d = ms.train_test_split(\n    X, y, test_size=0.4)\nprint(___.shape)",
+      "attendu": "(2, 2)",
+      "choix": [
+        "d",
+        "b",
+        "c",
+        "a"
+      ],
+      "bonne": 1,
+      "explication": "train_test_split renvoie toujours dans cet ordre : X_train, X_test, y_train, y_test. X_test est donc la deuxième variable (b) : 2 lignes (40 % de 5) et 2 colonnes.",
+      "pourquoi_faux": {
+        "3": "a est X_train : 3 lignes, 2 colonnes."
+      }
+    },
+    {
+      "id": "ml-029",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que signifie une AUC de 0.5 ?",
+      "choix": [
+        "Le modèle se trompe exactement une fois sur deux",
+        "Le modèle est parfait",
+        "Le modèle ne prédit qu'une seule classe",
+        "Le modèle ne fait pas mieux que le hasard"
+      ],
+      "bonne": 3,
+      "explication": "L'AUC mesure la capacité du modèle à classer les cas positifs avant les négatifs : 1.0 est parfait, 0.5 équivaut au hasard. Elle ne dépend pas d'un seuil de décision particulier.",
+      "pourquoi_faux": {
+        "1": "Un modèle parfait a une AUC de 1.0."
+      }
+    },
+    {
+      "id": "ml-030",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Un modèle donne une probabilité de départ. On baisse le seuil de 0.5 à 0.3. Que se passe-t-il ?",
+      "choix": [
+        "Plus de rappel, moins de précision en général",
+        "Plus de précision, moins de rappel en général",
+        "Le modèle est réentraîné",
+        "Rien ne change"
+      ],
+      "bonne": 0,
+      "explication": "Avec un seuil plus bas, le modèle déclare « positif » plus facilement : il trouve davantage de vrais positifs (rappel en hausse) mais fait aussi plus de fausses alertes (précision en baisse). Le seuil se règle selon le coût de chaque erreur."
+    }
+  ]
+}

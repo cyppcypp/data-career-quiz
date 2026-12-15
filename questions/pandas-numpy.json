@@ -1,0 +1,421 @@
+{
+  "theme": "pandas-numpy",
+  "titre": "Pandas et NumPy",
+  "questions": [
+    {
+      "id": "pd-001",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\n    \"a\": [1, 2, 3],\n    \"b\": [4, 5, 6]})\nprint(df.shape)",
+      "choix": [
+        "(3, 2)",
+        "6",
+        "3",
+        "(2, 3)"
+      ],
+      "bonne": 0,
+      "explication": "shape renvoie (nombre de lignes, nombre de colonnes). Ici : 3 lignes et 2 colonnes.",
+      "pourquoi_faux": {
+        "3": "L'ordre est lignes puis colonnes, pas l'inverse."
+      }
+    },
+    {
+      "id": "pd-002",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\ns = pd.Series([5, 12, 8, 20])\nprint(s[s > 7].tolist())",
+      "choix": [
+        "[5]",
+        "[12, 8, 20]",
+        "[False, True, True, True]",
+        "[0, 1, 2, 3]"
+      ],
+      "bonne": 1,
+      "explication": "`s > 7` crée un masque de booléens, et `s[masque]` ne garde que les valeurs où il est vrai. C'est l'équivalent du WHERE en SQL.",
+      "pourquoi_faux": {
+        "2": "C'est le masque lui-même ; s[masque] garde les valeurs correspondantes, pas les booléens."
+      }
+    },
+    {
+      "id": "pd-003",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quel est l'équivalent pandas du WHERE de SQL ?",
+      "choix": [
+        "df.where(\"prix > 10\")",
+        "df[df[\"prix\"] > 10]",
+        "df.groupby(\"prix\") > 10",
+        "df.filter(\"prix > 10\")"
+      ],
+      "bonne": 1,
+      "explication": "Pour filtrer des lignes, on écrit df[condition] : la condition produit un masque de booléens. df.where garde toutes les lignes en remplaçant le reste par NaN, et df.filter sert à choisir des colonnes par leur nom.",
+      "pourquoi_faux": {
+        "3": "filter sélectionne des colonnes ou des index par leur nom, pas des lignes selon leurs valeurs."
+      }
+    },
+    {
+      "id": "pd-004",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\n    \"ville\": [\"A\", \"B\", \"A\", \"B\"],\n    \"ca\": [10, 20, 30, 40]})\nt = df.groupby(\"ville\")[\"ca\"].sum()\nprint(t[\"A\"])",
+      "choix": [
+        "60",
+        "40",
+        "100",
+        "10"
+      ],
+      "bonne": 1,
+      "explication": "groupby(\"ville\") regroupe les lignes par ville, puis sum() additionne le chiffre d'affaires de chaque groupe : A vaut 10 + 30 = 40. C'est l'équivalent de GROUP BY ville avec SUM(ca).",
+      "pourquoi_faux": {
+        "2": "100 est le total de toutes les villes ; ici on lit seulement le groupe A."
+      }
+    },
+    {
+      "id": "pd-005",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\nimport numpy as np\ns = pd.Series([1, np.nan, 3, np.nan])\nprint(s.isna().sum())",
+      "choix": [
+        "1",
+        "2",
+        "4",
+        "0"
+      ],
+      "bonne": 1,
+      "explication": "isna() renvoie True pour chaque valeur manquante (NaN), et sum() compte les True : il y en a 2. `df.isna().sum()` est le réflexe pour compter les valeurs manquantes colonne par colonne."
+    },
+    {
+      "id": "pd-006",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "import pandas as pd\nimport numpy as np\ns = pd.Series([1.0, np.nan, 3.0])\nprint(s.___(0).tolist())",
+      "attendu": "[1.0, 0.0, 3.0]",
+      "choix": [
+        "dropna",
+        "isna",
+        "replace_na",
+        "fillna"
+      ],
+      "bonne": 3,
+      "explication": "`fillna(valeur)` remplace les valeurs manquantes par la valeur donnée. dropna supprimerait les éléments concernés au lieu de les remplacer.",
+      "pourquoi_faux": {
+        "0": "dropna retirerait le NaN : on obtiendrait [1.0, 3.0], sans le 0.0."
+      }
+    },
+    {
+      "id": "pd-007",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\ns = pd.Series([10, 20, 30],\n              index=[2, 1, 0])\nprint(s.loc[0], s.iloc[0])",
+      "choix": [
+        "10 30",
+        "30 30",
+        "10 10",
+        "30 10"
+      ],
+      "bonne": 3,
+      "explication": "loc cherche par étiquette d'index : l'étiquette 0 correspond à la valeur 30. iloc cherche par position : la position 0 est la première valeur, 10.",
+      "pourquoi_faux": {
+        "0": "C'est l'inverse : loc lit l'étiquette, iloc lit la position."
+      }
+    },
+    {
+      "id": "pd-008",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Comment afficher les premières lignes d'un DataFrame df ?",
+      "choix": [
+        "df.head()",
+        "df.start()",
+        "df.show()",
+        "df.top()"
+      ],
+      "bonne": 0,
+      "explication": "head() renvoie les 5 premières lignes (head(10) pour 10) et tail() les dernières. C'est le premier réflexe pour jeter un œil à des données."
+    },
+    {
+      "id": "pd-009",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\n    \"prix\": [10, 20],\n    \"qte\": [3, 2]})\ndf[\"total\"] = df[\"prix\"] * df[\"qte\"]\nprint(df[\"total\"].tolist())",
+      "choix": [
+        "[30, 40]",
+        "[13, 22]",
+        "[70]",
+        "[30, 20]"
+      ],
+      "bonne": 0,
+      "explication": "L'opération se fait ligne par ligne, sans boucle : 10 × 3 = 30 et 20 × 2 = 40. On appelle ça une opération vectorisée.",
+      "pourquoi_faux": {
+        "2": "70 serait la somme des deux totaux ; ici chaque ligne garde son propre total."
+      }
+    },
+    {
+      "id": "pd-010",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2, 3]})\nb = pd.DataFrame({\"id\": [1, 2],\n                  \"n\": [\"x\", \"y\"]})\nm = a.merge(b, on=\"id\", how=\"left\")\nprint(m[\"n\"].isna().sum())",
+      "choix": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "bonne": 0,
+      "explication": "how=\"left\" garde toutes les lignes de a, comme un LEFT JOIN. L'id 3 n'a pas de correspondance dans b : sa colonne n est donc manquante (NaN), soit 1 valeur manquante. Avec how=\"inner\", la ligne 3 aurait disparu.",
+      "pourquoi_faux": {
+        "2": "0 serait le cas avec un inner join, qui supprimerait la ligne sans correspondance."
+      }
+    },
+    {
+      "id": "pd-011",
+      "type": "vrai-faux",
+      "niveau": 2,
+      "enonce": "`df.sort_values(\"prix\")` trie df lui-même et le modifie.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "sort_values renvoie un nouveau DataFrame trié et laisse df inchangé. Pour garder le tri, on range le résultat : df = df.sort_values(\"prix\")."
+    },
+    {
+      "id": "pd-012",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "import pandas as pd\ns = pd.Series([\"a\", \"b\", \"a\", \"a\"])\nprint(s.___()[\"a\"])",
+      "attendu": "3",
+      "choix": [
+        "value_counts",
+        "sum",
+        "count",
+        "unique"
+      ],
+      "bonne": 0,
+      "explication": "`value_counts()` compte combien de fois apparaît chaque valeur : « a » apparaît 3 fois. count() ne renvoie qu'un nombre total de valeurs non manquantes, sans détail par valeur.",
+      "pourquoi_faux": {
+        "2": "count() renvoie un seul nombre (4), qu'on ne peut pas indexer par « a »."
+      }
+    },
+    {
+      "id": "pd-013",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle méthode résume d'un coup moyenne, min, max et quartiles ?",
+      "choix": [
+        "df.summary()",
+        "df.describe()",
+        "df.info()",
+        "df.stats()"
+      ],
+      "bonne": 1,
+      "explication": "describe() résume chaque colonne numérique : effectif, moyenne, écart type, min, quartiles et max. info() montre plutôt les types et le nombre de valeurs non nulles.",
+      "pourquoi_faux": {
+        "2": "info() liste les colonnes, leurs types et les valeurs non nulles, mais pas les statistiques."
+      }
+    },
+    {
+      "id": "pd-014",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\ns = pd.Series([\"3\", \"10\", \"2\"])\nprint(s.max(), s.astype(int).max())",
+      "choix": [
+        "3 3",
+        "10 10",
+        "3 10",
+        "10 3"
+      ],
+      "bonne": 2,
+      "explication": "Des nombres stockés comme du texte se comparent caractère par caractère : « 3 » est plus grand que « 10 ». Après astype(int), ce sont de vrais nombres et le maximum vaut 10. D'où l'importance de vérifier les types après la lecture d'un CSV."
+    },
+    {
+      "id": "pd-015",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\nimport numpy as np\ns = pd.Series([2, 4, np.nan])\nprint(s.mean(), s.sum())",
+      "choix": [
+        "3.0 nan",
+        "3.0 6.0",
+        "nan nan",
+        "2.0 6.0"
+      ],
+      "bonne": 1,
+      "explication": "Par défaut, pandas ignore les valeurs manquantes dans mean() et sum() : la moyenne porte sur 2 valeurs (donc 3.0), pas sur 3. C'est pratique mais cela peut cacher un problème de données. Sur un tableau NumPy, np.mean renverrait nan.",
+      "pourquoi_faux": {
+        "3": "La moyenne ne divise pas par 3 : le NaN est ignoré, pas compté comme un zéro."
+      }
+    },
+    {
+      "id": "pd-016",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\na = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(a.shape, a.sum(axis=0).tolist())",
+      "choix": [
+        "(3, 2) [5, 7, 9]",
+        "(2, 3) [5, 7, 9]",
+        "(2, 3) 21",
+        "(2, 3) [6, 15]"
+      ],
+      "bonne": 1,
+      "explication": "shape vaut (2, 3) : 2 lignes, 3 colonnes. axis=0 additionne le long des lignes, donc colonne par colonne : 1+4, 2+5, 3+6 = [5, 7, 9]. axis=1 donnerait les sommes par ligne : [6, 15].",
+      "pourquoi_faux": {
+        "3": "C'est la somme par ligne, obtenue avec axis=1."
+      }
+    },
+    {
+      "id": "pd-017",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\na = np.arange(6).reshape(2, 3)\nprint(a[1, 2], a[0].tolist())",
+      "choix": [
+        "5 [0, 1, 2]",
+        "2 [3, 4, 5]",
+        "5 [3, 4, 5]",
+        "4 [0, 1, 2]"
+      ],
+      "bonne": 0,
+      "explication": "reshape(2, 3) range les nombres 0 à 5 sur 2 lignes de 3. a[1, 2] est la ligne 1, colonne 2 : 5. a[0] est la première ligne entière."
+    },
+    {
+      "id": "pd-018",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\na = np.array([1, 2, 3])\nprint((a * 2 + 1).tolist())",
+      "choix": [
+        "[2, 4, 6]",
+        "[3, 5, 7]",
+        "[4, 5, 6]",
+        "TypeError"
+      ],
+      "bonne": 1,
+      "explication": "NumPy applique l'opération à chaque élément (vectorisation) : 1×2+1, 2×2+1, 3×2+1. Sur une liste Python classique, `[1, 2, 3] * 2` répéterait la liste au lieu de multiplier ses éléments.",
+      "pourquoi_faux": {
+        "0": "Ce serait le résultat de a * 2 seulement ; le + 1 s'applique ensuite à chaque élément."
+      }
+    },
+    {
+      "id": "pd-019",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\na = np.array([4, 8, 15, 16])\nn = (a > 10).sum()\npairs = a[a % 2 == 0].tolist()\nprint(n, pairs)",
+      "choix": [
+        "2 [15]",
+        "2 [4, 8, 16]",
+        "3 [4, 8, 16]",
+        "2 [8, 16]"
+      ],
+      "bonne": 1,
+      "explication": "`(a > 10)` donne un tableau de True/False ; sum() compte les True (True vaut 1) : 15 et 16, donc 2. `a[a % 2 == 0]` garde les éléments pairs : 4, 8 et 16."
+    },
+    {
+      "id": "pd-020",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nx = np.nan\nprint(x == x, np.isnan(x))",
+      "choix": [
+        "False False",
+        "True True",
+        "False True",
+        "True False"
+      ],
+      "bonne": 2,
+      "explication": "NaN n'est égal à rien, même pas à lui-même : `nan == nan` est False. Pour tester une valeur manquante, on utilise np.isnan(x) (ou isna() dans pandas), jamais ==."
+    },
+    {
+      "id": "pd-021",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Pourquoi préférer une opération NumPy ou pandas à une boucle for sur un million de valeurs ?",
+      "choix": [
+        "La boucle for est interdite",
+        "Le résultat est plus précis",
+        "C'est beaucoup plus rapide",
+        "Cela évite d'importer des modules"
+      ],
+      "bonne": 2,
+      "explication": "Les opérations vectorisées s'exécutent en code compilé sur tout le tableau d'un coup, bien plus vite qu'une boucle Python valeur par valeur. Le résultat, lui, est le même.",
+      "pourquoi_faux": {
+        "1": "Les deux méthodes donnent le même résultat ; seule la vitesse change."
+      }
+    },
+    {
+      "id": "pd-022",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "import numpy as np\na = np.array([[1, 2],\n              [3, 4]])\nprint(a.mean(axis=___).tolist())",
+      "attendu": "[2.0, 3.0]",
+      "choix": [
+        "None",
+        "2",
+        "0",
+        "1"
+      ],
+      "bonne": 2,
+      "explication": "`axis=0` calcule la moyenne le long des lignes, donc une moyenne par colonne : (1+3)/2 = 2.0 et (2+4)/2 = 3.0. `axis=1` donnerait une moyenne par ligne : [1.5, 3.5].",
+      "pourquoi_faux": {
+        "3": "axis=1 donnerait [1.5, 3.5], une moyenne par ligne."
+      }
+    },
+    {
+      "id": "pd-023",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\nages = [15, 30, 70]\ndf = pd.DataFrame({\"age\": ages})\ndf.loc[df[\"age\"] < 18, \"age\"] = 18\nprint(df[\"age\"].tolist())",
+      "choix": [
+        "[15, 30, 70]",
+        "[18, 18, 18]",
+        "[18, 30, 70]",
+        "[18]"
+      ],
+      "bonne": 2,
+      "explication": "`df.loc[condition, colonne] = valeur` modifie seulement les lignes où la condition est vraie. Ici l'âge 15 devient 18, les autres restent inchangés."
+    },
+    {
+      "id": "pd-024",
+      "type": "vrai-faux",
+      "niveau": 3,
+      "enonce": "df.groupby(\"ville\")[\"ca\"].mean() renvoie une seule valeur par ville, pas une par ligne de df.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 0,
+      "explication": "groupby regroupe les lignes : le résultat contient une ligne par valeur distincte de la colonne de regroupement, comme un GROUP BY en SQL. Pour garder une valeur par ligne d'origine, on utilise transform."
+    },
+    {
+      "id": "pd-025",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quelle requête SQL correspond à df.groupby(\"ville\")[\"ca\"].sum() ?",
+      "choix": [
+        "SELECT SUM(ca) FROM t ORDER BY ville",
+        "SELECT ville, SUM(ca) FROM t GROUP BY ville",
+        "SELECT DISTINCT ville, ca FROM t",
+        "SELECT ville, SUM(ca) FROM t WHERE ville"
+      ],
+      "bonne": 1,
+      "explication": "groupby suivi de sum correspond à GROUP BY avec SUM : une ligne par ville avec la somme de ca. Sans GROUP BY, SUM(ca) donnerait un seul total pour toute la table.",
+      "pourquoi_faux": {
+        "2": "DISTINCT supprime les doublons mais n'additionne rien."
+      }
+    }
+  ]
+}

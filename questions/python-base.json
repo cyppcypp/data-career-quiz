@@ -1,0 +1,667 @@
+{
+  "theme": "python-base",
+  "titre": "Python de base",
+  "questions": [
+    {
+      "id": "py-001",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "x = 7\ny = 2\nprint(x / y)",
+      "choix": [
+        "3.5",
+        "3",
+        "3.0",
+        "4"
+      ],
+      "bonne": 0,
+      "explication": "Avec `/`, Python renvoie toujours un nombre à virgule : 7 / 2 vaut 3.5. Pour la division entière, on utilise `//`.",
+      "pourquoi_faux": {
+        "1": "3 serait le résultat de x // y, la division entière."
+      }
+    },
+    {
+      "id": "py-002",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "x = 7\ny = 2\nprint(x // y, x % y)",
+      "choix": [
+        "3 3",
+        "4 -1",
+        "3 1",
+        "3.5 1"
+      ],
+      "bonne": 2,
+      "explication": "`//` donne le quotient entier (7 // 2 = 3) et `%` le reste (7 % 2 = 1). Le reste sert souvent à tester si un nombre est pair : n % 2 == 0.",
+      "pourquoi_faux": {
+        "3": "3.5 serait le résultat de `/`, pas de `//`."
+      }
+    },
+    {
+      "id": "py-003",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "a = \"12\"\nb = 3\nprint(a * b)",
+      "choix": [
+        "121212",
+        "36",
+        "12 12 12",
+        "TypeError"
+      ],
+      "bonne": 0,
+      "explication": "Multiplier un texte par un entier le répète : « 12 » * 3 donne « 121212 ». Python ne convertit pas le texte en nombre tout seul.",
+      "pourquoi_faux": {
+        "1": "Pour obtenir 36, il faudrait écrire int(a) * b."
+      }
+    },
+    {
+      "id": "py-004",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "a = \"12\"\nb = 3\nprint(a + b)",
+      "choix": [
+        "123",
+        "TypeError",
+        "15",
+        "NameError"
+      ],
+      "bonne": 1,
+      "explication": "On ne peut pas additionner un texte et un nombre : Python lève une TypeError. Il faut convertir : int(a) + b donne 15, ou a + str(b) donne « 123 ».",
+      "pourquoi_faux": {
+        "2": "Python ne convertit pas le texte tout seul, il s'arrête sur une erreur."
+      }
+    },
+    {
+      "id": "py-005",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quel nom de variable est valide ?",
+      "choix": [
+        "prix total",
+        "prix-total",
+        "prix_total",
+        "2nd_prix"
+      ],
+      "bonne": 2,
+      "explication": "Un nom de variable ne commence pas par un chiffre et ne contient ni espace ni tiret. On utilise des lettres, des chiffres et le tiret bas (_).",
+      "pourquoi_faux": {
+        "1": "Le tiret est lu comme une soustraction : prix moins total."
+      }
+    },
+    {
+      "id": "py-006",
+      "type": "vrai-faux",
+      "niveau": 1,
+      "enonce": "En Python, il faut déclarer le type d'une variable avant de s'en servir, comme `int x`.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Python devine le type à partir de la valeur : x = 5 crée un entier, et on peut ensuite ranger un texte dans x. On vérifie le type avec type(x)."
+    },
+    {
+      "id": "py-007",
+      "type": "code-completer",
+      "niveau": 1,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "saisie = \"42\"\nnombre = ___(saisie) + 1\nprint(nombre)",
+      "attendu": "43",
+      "choix": [
+        "len",
+        "str",
+        "int",
+        "type"
+      ],
+      "bonne": 2,
+      "explication": "int() convertit un texte en entier : int(« 42 ») vaut 42, donc + 1 donne 43. Les autres choix donnent une erreur ou un autre résultat.",
+      "pourquoi_faux": {
+        "0": "len(saisie) compte les caractères (2), pas la valeur du nombre."
+      }
+    },
+    {
+      "id": "py-008",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "print(round(2.5), round(3.5))",
+      "choix": [
+        "3 3",
+        "2 4",
+        "2 3",
+        "3 4"
+      ],
+      "bonne": 1,
+      "explication": "Python arrondit les valeurs en .5 vers l'entier pair le plus proche : 2.5 donne 2 et 3.5 donne 4. Cela évite de pencher toujours du même côté sur beaucoup de données.",
+      "pourquoi_faux": {
+        "3": "C'est l'arrondi appris à l'école (vers le haut), mais Python n'arrondit pas comme ça."
+      }
+    },
+    {
+      "id": "py-009",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "nom = \"Lea\"\nage = 25\nprint(f\"{nom} a {age} ans\")",
+      "choix": [
+        "nom a age ans",
+        "{nom} a {age} ans",
+        "Lea a 25 ans",
+        "Lea a {age} ans"
+      ],
+      "bonne": 2,
+      "explication": "Le f devant les guillemets active le f-string : ce qui est entre accolades est remplacé par la valeur de la variable.",
+      "pourquoi_faux": {
+        "1": "Ce serait le résultat sans le f devant les guillemets."
+      }
+    },
+    {
+      "id": "py-010",
+      "type": "code-completer",
+      "niveau": 1,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "prix = 12.5\nprint(f\"Prix : {___} €\")",
+      "attendu": "Prix : 12.5 €",
+      "choix": [
+        "{prix}",
+        "'prix'",
+        "prix",
+        "f.prix"
+      ],
+      "bonne": 2,
+      "explication": "Dans un f-string, les accolades entourent le nom de la variable. Elles sont déjà dans le code : il manque seulement prix.",
+      "pourquoi_faux": {
+        "0": "Doubler les accolades afficherait le texte brut « {prix} » au lieu de la valeur."
+      }
+    },
+    {
+      "id": "py-011",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "t = \"  Ventes 2026  \"\nprint(t.strip().upper())",
+      "choix": [
+        "ventes 2026",
+        "VENTES 2026",
+        "Ventes 2026",
+        "VENTES2026"
+      ],
+      "bonne": 1,
+      "explication": "strip() retire les espaces au début et à la fin, puis upper() met tout en majuscules. Les méthodes s'enchaînent de gauche à droite."
+    },
+    {
+      "id": "py-012",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "ligne = \"a,b,c\"\nprint(ligne.split(\",\"))",
+      "choix": [
+        "['a', 'b', 'c']",
+        "('a', 'b', 'c')",
+        "['a,b,c']",
+        "a b c"
+      ],
+      "bonne": 0,
+      "explication": "split(\",\") coupe le texte à chaque virgule et renvoie une liste de morceaux. C'est la base pour lire une ligne d'un fichier CSV.",
+      "pourquoi_faux": {
+        "1": "Les crochets indiquent une liste ; les parenthèses seraient un tuple."
+      }
+    },
+    {
+      "id": "py-013",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "mot = \"python\"\nprint(mot[1:4], mot[-1])",
+      "choix": [
+        "yth p",
+        "ytho n",
+        "pyth n",
+        "yth n"
+      ],
+      "bonne": 3,
+      "explication": "mot[1:4] prend les positions 1, 2 et 3 (la position 4 est exclue) : « yth ». mot[-1] est le dernier caractère : « n ».",
+      "pourquoi_faux": {
+        "1": "La borne de fin est exclue : la position 4 (le « o ») n'est pas prise."
+      }
+    },
+    {
+      "id": "py-014",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "ventes = 100\nif ventes > 100:\n    print(\"ok\")\nelse:\n    print(\"non\")",
+      "choix": [
+        "non",
+        "ok",
+        "rien",
+        "ok non"
+      ],
+      "bonne": 0,
+      "explication": "100 > 100 est faux, car `>` exclut l'égalité. Le programme passe donc dans le else. Pour inclure 100, il faut écrire `>=`."
+    },
+    {
+      "id": "py-015",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quelle ligne teste si x est égal à 5 ?",
+      "choix": [
+        "if x == 5:",
+        "if (x = 5)",
+        "if x equals 5:",
+        "if x = 5:"
+      ],
+      "bonne": 0,
+      "explication": "`==` compare deux valeurs, alors que `=` range une valeur dans une variable. `if x = 5:` provoque une erreur de syntaxe.",
+      "pourquoi_faux": {
+        "3": "Un seul = sert à affecter, pas à comparer."
+      }
+    },
+    {
+      "id": "py-016",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "note = 14\nif note >= 16:\n    print(\"A\")\nelif note >= 12:\n    print(\"B\")\nelse:\n    print(\"C\")",
+      "choix": [
+        "B",
+        "B C",
+        "C",
+        "A"
+      ],
+      "bonne": 0,
+      "explication": "Python teste les conditions dans l'ordre et s'arrête à la première vraie. 14 >= 16 est faux, 14 >= 12 est vrai : il affiche B et ignore le reste."
+    },
+    {
+      "id": "py-017",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "a = 5\nprint(a > 3 and a < 5, a > 3 or a < 5)",
+      "choix": [
+        "True True",
+        "False False",
+        "False True",
+        "True False"
+      ],
+      "bonne": 2,
+      "explication": "`and` exige que les deux conditions soient vraies : a < 5 est faux, donc False. `or` se contente d'une seule : a > 3 est vrai, donc True."
+    },
+    {
+      "id": "py-018",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "print(bool(0), bool(\"0\"), bool([]))",
+      "choix": [
+        "True True False",
+        "False False False",
+        "False True True",
+        "False True False"
+      ],
+      "bonne": 3,
+      "explication": "Sont faux : 0, une liste vide, un texte vide et None. Tout le reste est vrai, même le texte « 0 » qui n'est pas vide.",
+      "pourquoi_faux": {
+        "1": "Le texte « 0 » n'est pas vide, donc il est vrai (ce n'est pas le nombre 0)."
+      }
+    },
+    {
+      "id": "py-019",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "print(list(range(3)))",
+      "choix": [
+        "[0, 1, 2, 3]",
+        "[0, 1, 2]",
+        "[1, 2, 3]",
+        "[3]"
+      ],
+      "bonne": 1,
+      "explication": "range(3) démarre à 0 et s'arrête avant 3 : 0, 1, 2. La borne de fin est toujours exclue."
+    },
+    {
+      "id": "py-020",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
+      "choix": [
+        "4",
+        "10",
+        "6",
+        "3"
+      ],
+      "bonne": 2,
+      "explication": "range(1, 4) donne 1, 2, 3 (4 est exclu), donc total vaut 0 + 1 + 2 + 3 = 6. `total += i` est une écriture courte de `total = total + i`.",
+      "pourquoi_faux": {
+        "1": "Ce serait la somme de 1 à 4 ; la borne 4 est exclue."
+      }
+    },
+    {
+      "id": "py-021",
+      "type": "code-completer",
+      "niveau": 1,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "for i in ___(5):\n    print(i, end=\" \")",
+      "attendu": "0 1 2 3 4",
+      "choix": [
+        "range",
+        "len",
+        "enumerate",
+        "list"
+      ],
+      "bonne": 0,
+      "explication": "range(5) fournit les nombres de 0 à 4 à la boucle for. list, len et enumerate attendent une liste ou un texte, pas un nombre : ils lèvent une erreur."
+    },
+    {
+      "id": "py-022",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "n = 0\nwhile True:\n    n += 2\n    if n > 5:\n        break\nprint(n)",
+      "choix": [
+        "5",
+        "6",
+        "8",
+        "4"
+      ],
+      "bonne": 1,
+      "explication": "n prend les valeurs 2, 4, 6. Dès que n > 5 (donc à 6), break sort de la boucle et print affiche 6. Sans break, la boucle `while True` ne s'arrêterait jamais."
+    },
+    {
+      "id": "py-023",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "for i in range(5):\n    if i % 2 == 0:\n        continue\n    print(i, end=\" \")",
+      "choix": [
+        "1 3",
+        "0 2 4",
+        "0 1 2 3 4",
+        "1 2 3 4"
+      ],
+      "bonne": 0,
+      "explication": "`continue` saute le reste du tour de boucle. Les nombres pairs (reste 0 quand on divise par 2) sont sautés : seuls 1 et 3 sont affichés."
+    },
+    {
+      "id": "py-024",
+      "type": "vrai-faux",
+      "niveau": 1,
+      "enonce": "L'index du premier élément d'une liste Python est 1.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Les index démarrent à 0 : l[0] est le premier élément, l[1] le deuxième. L'index -1 désigne le dernier."
+    },
+    {
+      "id": "py-025",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "a = [1, 2]\na.append([3, 4])\nprint(len(a))",
+      "choix": [
+        "3",
+        "4",
+        "TypeError",
+        "2"
+      ],
+      "bonne": 0,
+      "explication": "append ajoute son argument comme UN seul élément : la liste [3, 4] devient le troisième élément de a. Pour ajouter 3 et 4 séparément, on utilise extend.",
+      "pourquoi_faux": {
+        "1": "Ce serait le résultat de extend, qui ajoute les éléments un par un."
+      }
+    },
+    {
+      "id": "py-026",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "a = [1, 2]\na.___([3, 4])\nprint(len(a))",
+      "attendu": "4",
+      "choix": [
+        "extend",
+        "insert",
+        "add",
+        "append"
+      ],
+      "bonne": 0,
+      "explication": "extend ajoute les éléments d'une liste un par un : a devient [1, 2, 3, 4], de longueur 4. append aurait ajouté la liste entière comme un seul élément (longueur 3).",
+      "pourquoi_faux": {
+        "3": "append donnerait une longueur de 3 : la liste [3, 4] serait un seul élément."
+      }
+    },
+    {
+      "id": "py-027",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+      "choix": [
+        "[1, 2, 3]",
+        "[1, 2, [3]]",
+        "[1, 2]",
+        "[3]"
+      ],
+      "bonne": 0,
+      "explication": "`b = a` ne copie pas la liste : a et b désignent la même liste en mémoire. Modifier b modifie donc a. Pour une vraie copie, on écrit `b = a.copy()`.",
+      "pourquoi_faux": {
+        "2": "Ce serait vrai avec b = a.copy() ; ici b et a sont la même liste."
+      }
+    },
+    {
+      "id": "py-028",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "c = [x * x for x in range(4)]\nprint(c)",
+      "choix": [
+        "[1, 4, 9, 16]",
+        "[0, 2, 4, 6]",
+        "[0, 1, 4, 9]",
+        "[0, 1, 2, 3]"
+      ],
+      "bonne": 2,
+      "explication": "La compréhension de liste construit une liste en élevant chaque x de 0 à 3 au carré : 0, 1, 4, 9. C'est une écriture compacte d'une boucle for avec append."
+    },
+    {
+      "id": "py-029",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "l = [3, 1, 2]\nr = l.sort()\nprint(r, l)",
+      "choix": [
+        "[1, 2, 3] [1, 2, 3]",
+        "[1, 2, 3] [3, 1, 2]",
+        "None [3, 1, 2]",
+        "None [1, 2, 3]"
+      ],
+      "bonne": 3,
+      "explication": "`l.sort()` trie la liste sur place et renvoie None. r vaut donc None et l est triée. Pour obtenir une nouvelle liste triée sans toucher à l'originale, on utilise `sorted(l)`."
+    },
+    {
+      "id": "py-030",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quelle structure choisir pour associer chaque produit à son prix ?",
+      "choix": [
+        "Une chaîne de caractères",
+        "Une liste",
+        "Un tuple",
+        "Un dictionnaire"
+      ],
+      "bonne": 3,
+      "explication": "Un dictionnaire associe une clé (le produit) à une valeur (le prix) : prix[\"pomme\"] retrouve directement la valeur. Avec une liste, il faudrait parcourir les éléments pour la chercher.",
+      "pourquoi_faux": {
+        "1": "Une liste range des éléments par position, pas par nom de produit."
+      }
+    },
+    {
+      "id": "py-031",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "d = {\"a\": 1}\nprint(d[\"z\"])",
+      "choix": [
+        "KeyError",
+        "None",
+        "IndexError",
+        "0"
+      ],
+      "bonne": 0,
+      "explication": "Lire une clé qui n'existe pas avec d[\"z\"] lève une KeyError. Pour obtenir une valeur par défaut au lieu d'une erreur, on utilise d.get(\"z\").",
+      "pourquoi_faux": {
+        "2": "IndexError concerne les listes (position hors limites) ; pour un dictionnaire, c'est KeyError."
+      }
+    },
+    {
+      "id": "py-032",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "d = {\"a\": 1}\nprint(d.___(\"z\", 0))",
+      "attendu": "0",
+      "choix": [
+        "fetch",
+        "index",
+        "find",
+        "get"
+      ],
+      "bonne": 3,
+      "explication": "`d.get(clé, défaut)` renvoie la valeur de la clé, ou la valeur par défaut si elle n'existe pas : ici 0. Les méthodes find, index et fetch n'existent pas sur un dictionnaire."
+    },
+    {
+      "id": "py-033",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "d = {\"x\": 1, \"y\": 2}\nfor k, v in d.items():\n    print(k + str(v), end=\" \")",
+      "choix": [
+        "x1 y2",
+        "('x', 1) ('y', 2)",
+        "1 2",
+        "x y"
+      ],
+      "bonne": 0,
+      "explication": "items() fournit les paires (clé, valeur). k vaut x puis y, v vaut 1 puis 2, et `k + str(v)` colle les deux textes : x1 puis y2."
+    },
+    {
+      "id": "py-034",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "À quoi sert return dans une fonction ?",
+      "choix": [
+        "À répéter la fonction",
+        "À afficher une valeur à l'écran",
+        "À renvoyer une valeur à l'appelant",
+        "À créer une variable globale"
+      ],
+      "bonne": 2,
+      "explication": "return envoie un résultat que l'on peut ranger dans une variable ou réutiliser ailleurs, et il termine la fonction. Afficher à l'écran, c'est le rôle de print.",
+      "pourquoi_faux": {
+        "1": "C'est le rôle de print : return ne montre rien, il renvoie un résultat."
+      }
+    },
+    {
+      "id": "py-035",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "def carre(x):\n    print(x * x)\nr = carre(3)\nprint(r)",
+      "choix": [
+        "9\nNone",
+        "9\n9",
+        "None",
+        "9"
+      ],
+      "bonne": 0,
+      "explication": "carre(3) affiche 9 mais n'a pas de return : elle renvoie None. r vaut donc None, et le second print affiche None. Pour réutiliser le résultat, il faut écrire `return x * x`.",
+      "pourquoi_faux": {
+        "1": "r ne contient pas 9 : la fonction affiche le résultat mais ne le renvoie pas."
+      }
+    },
+    {
+      "id": "py-036",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "def salut(nom___):\n    return \"Salut \" + nom\nprint(salut())",
+      "attendu": "Salut toi",
+      "choix": [
+        "= toi",
+        "=\"toi\"",
+        ": \"toi\"",
+        "== \"toi\""
+      ],
+      "bonne": 1,
+      "explication": "Un paramètre peut avoir une valeur par défaut : def salut(nom=\"toi\"). Si on appelle salut() sans argument, nom vaut « toi ».",
+      "pourquoi_faux": {
+        "0": "Sans guillemets, toi est lu comme un nom de variable, qui n'existe pas."
+      }
+    },
+    {
+      "id": "py-037",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "def ajoute(x, l=[]):\n    l.append(x)\n    return l\najoute(1)\nprint(ajoute(2))",
+      "choix": [
+        "[2]",
+        "[1]",
+        "[]",
+        "[1, 2]"
+      ],
+      "bonne": 3,
+      "explication": "La liste par défaut est créée une seule fois, à la définition de la fonction, puis réutilisée à chaque appel : elle garde donc le 1. La bonne pratique est `l=None`, puis `if l is None: l = []`.",
+      "pourquoi_faux": {
+        "0": "Ce serait le cas si une nouvelle liste était créée à chaque appel, ce qui n'est pas le cas."
+      }
+    },
+    {
+      "id": "py-038",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "x = 1\ndef f():\n    x = 5\nf()\nprint(x)",
+      "choix": [
+        "5",
+        "None",
+        "UnboundLocalError",
+        "1"
+      ],
+      "bonne": 3,
+      "explication": "Dans f, `x = 5` crée une variable locale qui disparaît à la fin de la fonction. Le x global n'est pas modifié : il vaut toujours 1."
+    },
+    {
+      "id": "py-039",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Que signifie l'erreur NameError: name 'total' is not defined ?",
+      "choix": [
+        "La variable total n'existe pas ici",
+        "total est une liste vide",
+        "Python manque de mémoire",
+        "total n'a pas le bon type"
+      ],
+      "bonne": 0,
+      "explication": "Python ne connaît pas ce nom : la variable n'a pas été créée avant, ou le nom est mal orthographié (Total et total sont deux noms différents)."
+    },
+    {
+      "id": "py-040",
+      "type": "vrai-faux",
+      "niveau": 3,
+      "enonce": "`a == b` et `a is b` veulent dire la même chose.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "`==` compare les valeurs, `is` compare l'identité (est-ce le même objet en mémoire ?). Deux listes [1] et [1] sont égales, mais ce sont deux objets distincts. On réserve `is` aux tests comme `x is None`."
+    }
+  ]
+}
