@@ -1,0 +1,30 @@
+# Dépendances et build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Journaux
+npm-debug.log*
+*.log
+
+# Environnement et secrets
+.env
+.env.*
+
+# Sauvegardes de progression : données personnelles, jamais dans le dépôt public
+*-sauvegarde*.json
+data-career-quiz-*.json
+
+# Éditeurs et système
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+
+# Cahier des charges : gardé en local, hors du dépôt public
+Data Career Quiz - Cahier des charges.md
