@@ -13,7 +13,7 @@ export interface Theme {
 }
 
 /** Ordre des thèmes du cahier des charges ; un thème ajouté plus tard se place à la fin. */
-const ORDRE = ['python-base', 'pandas-numpy', 'ml-bases', 'ml-modeles', 'deep-learning']
+const ORDRE = ['python-base', 'pandas-numpy', 'ml-bases', 'ml-modeles', 'ml-cas', 'deep-learning']
 
 const fichiers = Object.values(
   import.meta.glob<ThemeFile>('../questions/*.json', { eager: true, import: 'default' }),

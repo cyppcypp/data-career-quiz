@@ -1,6 +1,6 @@
 import './style.css'
 import { PAR_ID, QUESTIONS, THEMES, titreTheme, type QuestionApp } from './content'
-import { blocCode, h, texteRiche, type Enfant } from './dom'
+import { blocCode, blocDonnees, h, texteRiche, type Enfant } from './dom'
 import { bilan, creerSeance, enregistrer as enregistrerReponse, estTerminee, etapeCourante, type Seance } from './session'
 import {
   choisirSeance,
@@ -231,6 +231,7 @@ function question(): void {
         h('p', { class: 'etiquette' }, etape.repetition ? 'Deuxième essai · ' + titreTheme(q.theme) : titreTheme(q.theme)),
         h('h2', { class: 'enonce' }, ...texteRiche(q.enonce)),
         q.code ? blocCode(q.code) : null,
+        q.donnees ? blocDonnees(q.donnees) : null,
         h('div', { class: 'choix' }, ...boutons),
       ],
       [],
@@ -253,6 +254,7 @@ function correction(q: QuestionApp, choisi: number, numero: number): void {
         h('h1', { class: 'verdict ' + (juste ? 'juste' : 'faux') }, juste ? 'Juste' : 'Faux'),
         h('p', { class: 'rappel-enonce' }, ...texteRiche(q.enonce)),
         q.code ? blocCode(q.code, q.type === 'code-completer' ? q.choix[q.bonne] : undefined) : null,
+        q.donnees ? blocDonnees(q.donnees) : null,
         h('section', { class: 'bloc juste' },
           h('p', { class: 'etiquette' }, 'Bonne réponse'),
           h('p', { class: classeReponse }, q.choix[q.bonne]),
@@ -293,6 +295,7 @@ function bilanSeance(): void {
             h('p', { class: 'etiquette' }, titreTheme(q.theme)),
             h('p', {}, ...texteRiche(q.enonce)),
             q.code ? blocCode(q.code) : null,
+            q.donnees ? blocDonnees(q.donnees) : null,
             h('p', { class: 'secondaire' }, 'Réponse : ', h('span', { class: estCode(q) ? 'mono' : '' }, q.choix[q.bonne])),
           ),
         ),

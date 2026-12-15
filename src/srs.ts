@@ -153,17 +153,27 @@ export function questionsDues<Q extends QuestionRef>(questions: Q[], cartes: Rec
 
 /**
  * Questions jamais vues, dans l'ordre où les proposer : niveau 1, puis 2, puis 3 ;
- * dans un niveau, on alterne les thèmes (dans l'ordre où ils apparaissent dans `questions`).
+ * dans un niveau, on alterne les thèmes. Pour qu'aucun thème ne pèse plus qu'un autre,
+ * le prochain thème servi est toujours celui qui compte le moins de questions déjà vues
+ * (en comptant celles déjà placées dans la liste) ; à égalité, l'ordre des thèmes de `questions`.
+ * Sans ce compte, le premier thème de la liste passerait en tête chaque jour.
  */
 export function ordreNouvelles<Q extends QuestionRef>(questions: Q[], cartes: Record<string, Carte>): Q[] {
   const nouvelles = questions.filter((q) => !cartes[q.id])
   const themes = [...new Set(questions.map((q) => q.theme))]
+  const vues = new Map(themes.map((t) => [t, questions.filter((q) => q.theme === t && cartes[q.id]).length]))
   const niveaux = [...new Set(nouvelles.map((q) => q.niveau))].sort((a, b) => a - b)
   const resultat: Q[] = []
   for (const niveau of niveaux) {
-    const files = themes.map((t) => nouvelles.filter((q) => q.niveau === niveau && q.theme === t))
-    for (let i = 0; files.some((f) => i < f.length); i++) {
-      for (const f of files) if (i < f.length) resultat.push(f[i])
+    const files = new Map(themes.map((t) => [t, nouvelles.filter((q) => q.niveau === niveau && q.theme === t)]))
+    for (;;) {
+      let choisi: string | undefined
+      for (const t of themes) {
+        if (files.get(t)!.length && (choisi === undefined || vues.get(t)! < vues.get(choisi)!)) choisi = t
+      }
+      if (choisi === undefined) break
+      resultat.push(files.get(choisi)!.shift()!)
+      vues.set(choisi, vues.get(choisi)! + 1)
     }
   }
   return resultat

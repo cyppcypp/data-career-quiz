@@ -41,6 +41,11 @@ describe('validation des questions', () => {
         { ...base, id: 'x-006', pourquoi_faux: { '0': 'c’est la bonne', '9': 'aucun choix' } },
         { ...base, id: 'x-007', niveau: 4, choix: ['a', 'a', 'b', 'c'] },
         { ...base, id: 'x-008', explications: 'faute de frappe' },
+        { ...base, id: 'x-009', donnees: 'a  b\n' + 'x'.repeat(39) },
+        { ...base, id: 'x-010', donnees: Array.from({ length: 9 }, () => 'l').join('\n') },
+        { ...base, id: 'x-011', type: 'code-sortie', code: 'print(1)', donnees: 'a' },
+        { ...base, id: 'x-012', donnees: 'a\tb' },
+        { ...base, id: 'x-013', type: 'vrai-faux', choix: ['Vrai', 'Faux'], donnees: 'a  b\n1  2' },
       ),
     ).join('\n')
     expect(erreurs).toMatch(/x-001 : id en double/)
@@ -53,6 +58,11 @@ describe('validation des questions', () => {
     expect(erreurs).toMatch(/x-007 : niveau 4/)
     expect(erreurs).toMatch(/x-007 : deux choix identiques/)
     expect(erreurs).toMatch(/x-008 : clé inconnue « explications »/)
+    expect(erreurs).toMatch(/x-009 : donnees : ligne 2 de 39 caractères/)
+    expect(erreurs).toMatch(/x-010 : donnees : 9 lignes/)
+    expect(erreurs).toMatch(/x-011 : donnees réservé aux types qcm et vrai-faux/)
+    expect(erreurs).toMatch(/x-012 : donnees : tabulation/)
+    expect(erreurs).not.toMatch(/x-013/)
   })
 
   it('vérifie que le thème correspond au nom du fichier', () => {

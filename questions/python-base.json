@@ -21,42 +21,6 @@
       }
     },
     {
-      "id": "py-002",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "x = 7\ny = 2\nprint(x // y, x % y)",
-      "choix": [
-        "3 3",
-        "4 -1",
-        "3 1",
-        "3.5 1"
-      ],
-      "bonne": 2,
-      "explication": "`//` donne le quotient entier (7 // 2 = 3) et `%` le reste (7 % 2 = 1). Le reste sert souvent à tester si un nombre est pair : n % 2 == 0.",
-      "pourquoi_faux": {
-        "3": "3.5 serait le résultat de `/`, pas de `//`."
-      }
-    },
-    {
-      "id": "py-003",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "a = \"12\"\nb = 3\nprint(a * b)",
-      "choix": [
-        "121212",
-        "36",
-        "12 12 12",
-        "TypeError"
-      ],
-      "bonne": 0,
-      "explication": "Multiplier un texte par un entier le répète : « 12 » * 3 donne « 121212 ». Python ne convertit pas le texte en nombre tout seul.",
-      "pourquoi_faux": {
-        "1": "Pour obtenir 36, il faudrait écrire int(a) * b."
-      }
-    },
-    {
       "id": "py-004",
       "type": "code-sortie",
       "niveau": 1,
@@ -73,35 +37,6 @@
       "pourquoi_faux": {
         "2": "Python ne convertit pas le texte tout seul, il s'arrête sur une erreur."
       }
-    },
-    {
-      "id": "py-005",
-      "type": "qcm",
-      "niveau": 1,
-      "enonce": "Quel nom de variable est valide ?",
-      "choix": [
-        "prix total",
-        "prix-total",
-        "prix_total",
-        "2nd_prix"
-      ],
-      "bonne": 2,
-      "explication": "Un nom de variable ne commence pas par un chiffre et ne contient ni espace ni tiret. On utilise des lettres, des chiffres et le tiret bas (_).",
-      "pourquoi_faux": {
-        "1": "Le tiret est lu comme une soustraction : prix moins total."
-      }
-    },
-    {
-      "id": "py-006",
-      "type": "vrai-faux",
-      "niveau": 1,
-      "enonce": "En Python, il faut déclarer le type d'une variable avant de s'en servir, comme `int x`.",
-      "choix": [
-        "Vrai",
-        "Faux"
-      ],
-      "bonne": 1,
-      "explication": "Python devine le type à partir de la valeur : x = 5 crée un entier, et on peut ensuite ranger un texte dans x. On vérifie le type avec type(x)."
     },
     {
       "id": "py-007",
@@ -138,43 +73,6 @@
       "explication": "Python arrondit les valeurs en .5 vers l'entier pair le plus proche : 2.5 donne 2 et 3.5 donne 4. Cela évite de pencher toujours du même côté sur beaucoup de données.",
       "pourquoi_faux": {
         "3": "C'est l'arrondi appris à l'école (vers le haut), mais Python n'arrondit pas comme ça."
-      }
-    },
-    {
-      "id": "py-009",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "nom = \"Lea\"\nage = 25\nprint(f\"{nom} a {age} ans\")",
-      "choix": [
-        "nom a age ans",
-        "{nom} a {age} ans",
-        "Lea a 25 ans",
-        "Lea a {age} ans"
-      ],
-      "bonne": 2,
-      "explication": "Le f devant les guillemets active le f-string : ce qui est entre accolades est remplacé par la valeur de la variable.",
-      "pourquoi_faux": {
-        "1": "Ce serait le résultat sans le f devant les guillemets."
-      }
-    },
-    {
-      "id": "py-010",
-      "type": "code-completer",
-      "niveau": 1,
-      "enonce": "Quel morceau complète le code ?",
-      "code": "prix = 12.5\nprint(f\"Prix : {___} €\")",
-      "attendu": "Prix : 12.5 €",
-      "choix": [
-        "{prix}",
-        "'prix'",
-        "prix",
-        "f.prix"
-      ],
-      "bonne": 2,
-      "explication": "Dans un f-string, les accolades entourent le nom de la variable. Elles sont déjà dans le code : il manque seulement prix.",
-      "pourquoi_faux": {
-        "0": "Doubler les accolades afficherait le texte brut « {prix} » au lieu de la valeur."
       }
     },
     {
@@ -229,38 +127,6 @@
       }
     },
     {
-      "id": "py-014",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "ventes = 100\nif ventes > 100:\n    print(\"ok\")\nelse:\n    print(\"non\")",
-      "choix": [
-        "non",
-        "ok",
-        "rien",
-        "ok non"
-      ],
-      "bonne": 0,
-      "explication": "100 > 100 est faux, car `>` exclut l'égalité. Le programme passe donc dans le else. Pour inclure 100, il faut écrire `>=`."
-    },
-    {
-      "id": "py-015",
-      "type": "qcm",
-      "niveau": 1,
-      "enonce": "Quelle ligne teste si x est égal à 5 ?",
-      "choix": [
-        "if x == 5:",
-        "if (x = 5)",
-        "if x equals 5:",
-        "if x = 5:"
-      ],
-      "bonne": 0,
-      "explication": "`==` compare deux valeurs, alors que `=` range une valeur dans une variable. `if x = 5:` provoque une erreur de syntaxe.",
-      "pourquoi_faux": {
-        "3": "Un seul = sert à affecter, pas à comparer."
-      }
-    },
-    {
       "id": "py-016",
       "type": "code-sortie",
       "niveau": 2,
@@ -309,39 +175,6 @@
       }
     },
     {
-      "id": "py-019",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "print(list(range(3)))",
-      "choix": [
-        "[0, 1, 2, 3]",
-        "[0, 1, 2]",
-        "[1, 2, 3]",
-        "[3]"
-      ],
-      "bonne": 1,
-      "explication": "range(3) démarre à 0 et s'arrête avant 3 : 0, 1, 2. La borne de fin est toujours exclue."
-    },
-    {
-      "id": "py-020",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
-      "choix": [
-        "4",
-        "10",
-        "6",
-        "3"
-      ],
-      "bonne": 2,
-      "explication": "range(1, 4) donne 1, 2, 3 (4 est exclu), donc total vaut 0 + 1 + 2 + 3 = 6. `total += i` est une écriture courte de `total = total + i`.",
-      "pourquoi_faux": {
-        "1": "Ce serait la somme de 1 à 4 ; la borne 4 est exclue."
-      }
-    },
-    {
       "id": "py-021",
       "type": "code-completer",
       "niveau": 1,
@@ -386,18 +219,6 @@
       ],
       "bonne": 0,
       "explication": "`continue` saute le reste du tour de boucle. Les nombres pairs (reste 0 quand on divise par 2) sont sautés : seuls 1 et 3 sont affichés."
-    },
-    {
-      "id": "py-024",
-      "type": "vrai-faux",
-      "niveau": 1,
-      "enonce": "L'index du premier élément d'une liste Python est 1.",
-      "choix": [
-        "Vrai",
-        "Faux"
-      ],
-      "bonne": 1,
-      "explication": "Les index démarrent à 0 : l[0] est le premier élément, l[1] le deuxième. L'index -1 désigne le dernier."
     },
     {
       "id": "py-025",
@@ -499,24 +320,6 @@
       "explication": "Un dictionnaire associe une clé (le produit) à une valeur (le prix) : prix[\"pomme\"] retrouve directement la valeur. Avec une liste, il faudrait parcourir les éléments pour la chercher.",
       "pourquoi_faux": {
         "1": "Une liste range des éléments par position, pas par nom de produit."
-      }
-    },
-    {
-      "id": "py-031",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "d = {\"a\": 1}\nprint(d[\"z\"])",
-      "choix": [
-        "KeyError",
-        "None",
-        "IndexError",
-        "0"
-      ],
-      "bonne": 0,
-      "explication": "Lire une clé qui n'existe pas avec d[\"z\"] lève une KeyError. Pour obtenir une valeur par défaut au lieu d'une erreur, on utilise d.get(\"z\").",
-      "pourquoi_faux": {
-        "2": "IndexError concerne les listes (position hors limites) ; pour un dictionnaire, c'est KeyError."
       }
     },
     {
@@ -636,20 +439,6 @@
       ],
       "bonne": 3,
       "explication": "Dans f, `x = 5` crée une variable locale qui disparaît à la fin de la fonction. Le x global n'est pas modifié : il vaut toujours 1."
-    },
-    {
-      "id": "py-039",
-      "type": "qcm",
-      "niveau": 1,
-      "enonce": "Que signifie l'erreur NameError: name 'total' is not defined ?",
-      "choix": [
-        "La variable total n'existe pas ici",
-        "total est une liste vide",
-        "Python manque de mémoire",
-        "total n'a pas le bon type"
-      ],
-      "bonne": 0,
-      "explication": "Python ne connaît pas ce nom : la variable n'a pas été créée avant, ou le nom est mal orthographié (Total et total sont deux noms différents)."
     },
     {
       "id": "py-040",

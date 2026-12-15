@@ -137,15 +137,41 @@ describe('choix des questions', () => {
   it('ordonne les nouvelles par niveau, puis en alternant les thèmes', () => {
     expect(ordreNouvelles(Q, {}).map((q) => q.id)).toEqual([
       'py1', 'pd2', 'ml1', 'py3', 'ml2', 'ml3', // niveau 1
-      'py2', 'pd1', 'ml4', // niveau 2
+      'pd1', 'py2', 'ml4', // niveau 2 : pd, le moins vu, passe d'abord
       'py4', // niveau 3
     ])
   })
 
   it('les questions déjà vues ne sont plus nouvelles', () => {
     expect(ordreNouvelles(Q, { py1: carte(1, '2027-01-01'), ml1: carte(2, '2027-01-01') }).map((q) => q.id).slice(0, 3)).toEqual([
-      'py3', 'pd2', 'ml2',
+      'pd2', 'py3', 'ml2',
     ])
+  })
+
+  it('ne donne pas plus de poids aux premiers thèmes, jour après jour', () => {
+    // 6 thèmes de 20 questions de niveau 1 ; 10 nouvelles par jour pendant 6 jours
+    const themes = ['a', 'b', 'c', 'd', 'e', 'f']
+    const qs: QuestionRef[] = themes.flatMap((t) => Array.from({ length: 20 }, (_, i) => ({ id: `${t}${i}`, theme: t, niveau: 1 })))
+    let p = prog()
+    let jour = J
+    for (let d = 0; d < 6; d++) {
+      for (const q of ordreNouvelles(qs, p.cartes).slice(0, 10)) {
+        p = noterReponse(p, q.id, true, jour)
+      }
+      const parTheme = themes.map((t) => Object.keys(p.cartes).filter((id) => id.startsWith(t)).length)
+      expect(Math.max(...parTheme) - Math.min(...parTheme)).toBeLessThanOrEqual(1)
+      jour = ajouterJours(jour, 1)
+    }
+    expect(Object.keys(p.cartes)).toHaveLength(60)
+  })
+
+  it('un thème vide au niveau 1 rattrape les autres au niveau 2, puis on alterne', () => {
+    const qs: QuestionRef[] = [
+      { id: 'a1', theme: 'a', niveau: 1 }, { id: 'a2', theme: 'a', niveau: 1 },
+      { id: 'a3', theme: 'a', niveau: 2 }, { id: 'a4', theme: 'a', niveau: 2 },
+      { id: 'b1', theme: 'b', niveau: 2 }, { id: 'b2', theme: 'b', niveau: 2 }, { id: 'b3', theme: 'b', niveau: 2 },
+    ]
+    expect(ordreNouvelles(qs, {}).map((q) => q.id)).toEqual(['a1', 'a2', 'b1', 'b2', 'a3', 'b3', 'a4'])
   })
 
   it('prend les dues d’abord, les plus en retard en premier', () => {
@@ -159,7 +185,8 @@ describe('choix des questions', () => {
     expect(s.map((q) => q.id).slice(0, 3)).toEqual(['pd1', 'ml4', 'py4'])
     expect(s.map((q) => q.id)).not.toContain('py2')
     // puis complète avec des nouvelles, jusqu'à 10 questions au plus
-    expect(s.map((q) => q.id).slice(3)).toEqual(['py1', 'pd2', 'ml1', 'py3', 'ml2', 'ml3'])
+    // pd et ml (1 vue chacun) passent avant py (2 vues)
+    expect(s.map((q) => q.id).slice(3)).toEqual(['pd2', 'ml1', 'py1', 'ml2', 'py3', 'ml3'])
   })
 
   it('à retard égal, la boîte la plus basse passe d’abord', () => {

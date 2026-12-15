@@ -48,3 +48,8 @@ export function blocCode(code: string, remplissage?: string): HTMLElement {
   })
   return h('pre', { class: 'code', tabindex: '0' }, h('code', {}, ...enfants))
 }
+
+/** Un petit tableau en texte brut (champ « donnees »), dans une carte en chasse fixe. */
+export function blocDonnees(donnees: string): HTMLElement {
+  return h('pre', { class: 'code donnees', tabindex: '0', 'aria-label': 'Données' }, donnees)
+}

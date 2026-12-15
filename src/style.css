@@ -337,12 +337,13 @@ h2 code {
 /* Code : chasse fixe, mise en page conservée, défilement horizontal si besoin */
 .code {
   margin: 0;
-  padding: 14px 16px;
+  padding: 14px 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-family: var(--mono);
-  font-size: 14px;
+  /* 38 caractères tiennent sans défilement sur un iPhone de 375 px de large */
+  font-size: 13.5px;
   line-height: 1.5;
   white-space: pre;
   overflow-x: auto;
@@ -351,6 +352,12 @@ h2 code {
 
 .code code {
   font-size: inherit;
+}
+
+/* Données : colonnes alignées, sans tabulation ; défilement horizontal si besoin */
+.donnees {
+  color: var(--text);
+  font-variant-ligatures: none;
 }
 
 .trou {

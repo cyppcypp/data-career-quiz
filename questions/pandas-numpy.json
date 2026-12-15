@@ -21,41 +21,6 @@
       }
     },
     {
-      "id": "pd-002",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import pandas as pd\ns = pd.Series([5, 12, 8, 20])\nprint(s[s > 7].tolist())",
-      "choix": [
-        "[5]",
-        "[12, 8, 20]",
-        "[False, True, True, True]",
-        "[0, 1, 2, 3]"
-      ],
-      "bonne": 1,
-      "explication": "`s > 7` crée un masque de booléens, et `s[masque]` ne garde que les valeurs où il est vrai. C'est l'équivalent du WHERE en SQL.",
-      "pourquoi_faux": {
-        "2": "C'est le masque lui-même ; s[masque] garde les valeurs correspondantes, pas les booléens."
-      }
-    },
-    {
-      "id": "pd-003",
-      "type": "qcm",
-      "niveau": 1,
-      "enonce": "Quel est l'équivalent pandas du WHERE de SQL ?",
-      "choix": [
-        "df.where(\"prix > 10\")",
-        "df[df[\"prix\"] > 10]",
-        "df.groupby(\"prix\") > 10",
-        "df.filter(\"prix > 10\")"
-      ],
-      "bonne": 1,
-      "explication": "Pour filtrer des lignes, on écrit df[condition] : la condition produit un masque de booléens. df.where garde toutes les lignes en remplaçant le reste par NaN, et df.filter sert à choisir des colonnes par leur nom.",
-      "pourquoi_faux": {
-        "3": "filter sélectionne des colonnes ou des index par leur nom, pas des lignes selon leurs valeurs."
-      }
-    },
-    {
       "id": "pd-004",
       "type": "code-sortie",
       "niveau": 2,
@@ -124,20 +89,6 @@
       "pourquoi_faux": {
         "0": "C'est l'inverse : loc lit l'étiquette, iloc lit la position."
       }
-    },
-    {
-      "id": "pd-008",
-      "type": "qcm",
-      "niveau": 1,
-      "enonce": "Comment afficher les premières lignes d'un DataFrame df ?",
-      "choix": [
-        "df.head()",
-        "df.start()",
-        "df.show()",
-        "df.top()"
-      ],
-      "bonne": 0,
-      "explication": "head() renvoie les 5 premières lignes (head(10) pour 10) et tail() les dernières. C'est le premier réflexe pour jeter un œil à des données."
     },
     {
       "id": "pd-009",
@@ -257,24 +208,6 @@
       }
     },
     {
-      "id": "pd-016",
-      "type": "code-sortie",
-      "niveau": 1,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import numpy as np\na = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(a.shape, a.sum(axis=0).tolist())",
-      "choix": [
-        "(3, 2) [5, 7, 9]",
-        "(2, 3) [5, 7, 9]",
-        "(2, 3) 21",
-        "(2, 3) [6, 15]"
-      ],
-      "bonne": 1,
-      "explication": "shape vaut (2, 3) : 2 lignes, 3 colonnes. axis=0 additionne le long des lignes, donc colonne par colonne : 1+4, 2+5, 3+6 = [5, 7, 9]. axis=1 donnerait les sommes par ligne : [6, 15].",
-      "pourquoi_faux": {
-        "3": "C'est la somme par ligne, obtenue avec axis=1."
-      }
-    },
-    {
       "id": "pd-017",
       "type": "code-sortie",
       "niveau": 2,
@@ -338,23 +271,6 @@
       "explication": "NaN n'est égal à rien, même pas à lui-même : `nan == nan` est False. Pour tester une valeur manquante, on utilise np.isnan(x) (ou isna() dans pandas), jamais ==."
     },
     {
-      "id": "pd-021",
-      "type": "qcm",
-      "niveau": 1,
-      "enonce": "Pourquoi préférer une opération NumPy ou pandas à une boucle for sur un million de valeurs ?",
-      "choix": [
-        "La boucle for est interdite",
-        "Le résultat est plus précis",
-        "C'est beaucoup plus rapide",
-        "Cela évite d'importer des modules"
-      ],
-      "bonne": 2,
-      "explication": "Les opérations vectorisées s'exécutent en code compilé sur tout le tableau d'un coup, bien plus vite qu'une boucle Python valeur par valeur. Le résultat, lui, est le même.",
-      "pourquoi_faux": {
-        "1": "Les deux méthodes donnent le même résultat ; seule la vitesse change."
-      }
-    },
-    {
       "id": "pd-022",
       "type": "code-completer",
       "niveau": 2,
@@ -399,23 +315,6 @@
       ],
       "bonne": 0,
       "explication": "groupby regroupe les lignes : le résultat contient une ligne par valeur distincte de la colonne de regroupement, comme un GROUP BY en SQL. Pour garder une valeur par ligne d'origine, on utilise transform."
-    },
-    {
-      "id": "pd-025",
-      "type": "qcm",
-      "niveau": 3,
-      "enonce": "Quelle requête SQL correspond à df.groupby(\"ville\")[\"ca\"].sum() ?",
-      "choix": [
-        "SELECT SUM(ca) FROM t ORDER BY ville",
-        "SELECT ville, SUM(ca) FROM t GROUP BY ville",
-        "SELECT DISTINCT ville, ca FROM t",
-        "SELECT ville, SUM(ca) FROM t WHERE ville"
-      ],
-      "bonne": 1,
-      "explication": "groupby suivi de sum correspond à GROUP BY avec SUM : une ligne par ville avec la somme de ca. Sans GROUP BY, SUM(ca) donnerait un seul total pour toute la table.",
-      "pourquoi_faux": {
-        "2": "DISTINCT supprime les doublons mais n'additionne rien."
-      }
     }
   ]
 }

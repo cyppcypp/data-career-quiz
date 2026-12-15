@@ -136,6 +136,21 @@ def verifier_format(question, theme, erreurs):
                 err("champ « attendu » manquant")
     elif "code" in question:
         err("« code » n'est permis que pour les questions de code")
+    if "donnees" in question:
+        if t in TYPES_CODE:
+            err("« donnees » n'est permis que pour les qcm et vrai-faux")
+        donnees = question["donnees"]
+        if not isinstance(donnees, str) or not donnees.strip():
+            err("« donnees » doit être un texte non vide")
+        else:
+            lignes = donnees.split("\n")
+            if len(lignes) > LIGNES_CODE_MAX:
+                err(f"donnees de {len(lignes)} lignes (maximum {LIGNES_CODE_MAX})")
+            for ligne in lignes:
+                if len(ligne) > LARGEUR_CODE_MAX:
+                    err(f"ligne de donnees trop large ({len(ligne)}) : {ligne}")
+                if "\t" in ligne:
+                    err("tabulation dans donnees")
     if question.get("verif", "auto") not in ("auto", "manuel"):
         err("« verif » doit valoir auto ou manuel")
 
@@ -207,7 +222,7 @@ def main():
             if q.get("id") in ids_vus:
                 erreurs.append(f"{q.get('id')} : identifiant en double")
             ids_vus.add(q.get("id"))
-            e = q.get("enonce", "").strip().lower() + "|" + q.get("code", "")
+            e = q.get("enonce", "").strip().lower() + "|" + q.get("code", "") + "|" + q.get("donnees", "")
             if e in enonces_vus:
                 erreurs.append(f"{q.get('id')} : énoncé en double")
             enonces_vus.add(e)

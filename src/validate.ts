@@ -11,6 +11,8 @@ export interface Question {
   niveau: 1 | 2 | 3
   enonce: string
   code?: string
+  /** Petit tableau en texte brut (qcm et vrai-faux), affiché en chasse fixe. */
+  donnees?: string
   choix: string[]
   bonne: number
   explication: string
@@ -27,9 +29,12 @@ export interface ThemeFile {
 }
 
 const TYPES: QuestionType[] = ['qcm', 'code-sortie', 'code-completer', 'vrai-faux']
+/** Même limite que les extraits de code : lisible sans défilement sur un iPhone. */
+export const DONNEES_LIGNES_MAX = 8
+export const DONNEES_LARGEUR_MAX = 38
 const CLES_FICHIER = new Set(['theme', 'titre', 'questions'])
 const CLES_QUESTION = new Set([
-  'id', 'type', 'niveau', 'enonce', 'code', 'choix', 'bonne',
+  'id', 'type', 'niveau', 'enonce', 'code', 'donnees', 'choix', 'bonne',
   'explication', 'pourquoi_faux', 'attendu', 'verif',
 ])
 
@@ -64,6 +69,26 @@ export function problemesQuestion(q: unknown): string[] {
   if (typeCode && !estTexte(q.code)) p.push(`code obligatoire pour le type ${String(q.type)}`)
   if (q.type === 'code-completer' && estTexte(q.code) && !q.code.includes('___')) {
     p.push('code-completer sans trou « ___ » dans le code')
+  }
+
+  if (q.donnees !== undefined) {
+    if (q.type !== 'qcm' && q.type !== 'vrai-faux') {
+      p.push(`donnees réservé aux types qcm et vrai-faux (type ${String(q.type)})`)
+    }
+    if (!estTexte(q.donnees)) {
+      p.push('donnees vide ou pas un texte')
+    } else {
+      const lignes = q.donnees.split('\n')
+      if (lignes.length > DONNEES_LIGNES_MAX) {
+        p.push(`donnees : ${lignes.length} lignes (${DONNEES_LIGNES_MAX} au maximum)`)
+      }
+      lignes.forEach((ligne, i) => {
+        if (ligne.length > DONNEES_LARGEUR_MAX) {
+          p.push(`donnees : ligne ${i + 1} de ${ligne.length} caractères (${DONNEES_LARGEUR_MAX} au maximum)`)
+        }
+      })
+      if (q.donnees.includes('\t')) p.push('donnees : tabulation interdite (les colonnes se décaleraient), utiliser des espaces')
+    }
   }
 
   const choix = q.choix
