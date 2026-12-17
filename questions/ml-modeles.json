@@ -300,6 +300,449 @@
       "pourquoi_faux": {
         "1": "n_estimators est le nombre d'arbres d'une forêt, pas un réglage d'un arbre seul."
       }
+    },
+    {
+      "id": "mm-021",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que cherche un SVM linéaire ?",
+      "choix": [
+        "La frontière qui maximise la marge entre classes",
+        "Les k plus proches voisins",
+        "Des groupes sans étiquette",
+        "La moyenne de chaque classe"
+      ],
+      "bonne": 0,
+      "explication": "Un SVM trace la frontière la plus éloignée possible des exemples les plus proches de chaque classe. Cette marge maximale rend la frontière plus robuste à de petites variations des données."
+    },
+    {
+      "id": "mm-022",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "À quoi sert un noyau (kernel) RBF dans un SVM ?",
+      "choix": [
+        "Choisir k",
+        "Remplacer la normalisation",
+        "Séparer des classes non séparables par une droite",
+        "Accélérer toujours le calcul"
+      ],
+      "bonne": 2,
+      "explication": "Le noyau permet de tracer des frontières courbes en travaillant, sans le calculer, dans un espace de dimension plus grande où les classes deviennent séparables. Il reste à régler C et gamma, et à normaliser les variables."
+    },
+    {
+      "id": "mm-023",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi appelle-t-on Naive Bayes « naïf » ?",
+      "choix": [
+        "Il suppose les variables indépendantes entre elles",
+        "Il ignore la cible",
+        "Il n'utilise qu'une variable",
+        "Il est peu précis par nature"
+      ],
+      "bonne": 0,
+      "explication": "Il applique le théorème de Bayes en supposant que les variables sont indépendantes sachant la classe : une hypothèse rarement vraie. Pourtant, il marche souvent bien et s'entraîne en un instant."
+    },
+    {
+      "id": "mm-024",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Naive Bayes sert souvent de baseline pour…",
+      "choix": [
+        "faire du clustering",
+        "prévoir des prix",
+        "classer du texte (spam, thèmes)",
+        "traiter des images en haute définition"
+      ],
+      "bonne": 2,
+      "explication": "Avec des mots comptés ou pondérés en entrée, Naive Bayes est rapide et robuste, même avec peu de données. C'est une référence classique en classification de texte."
+    },
+    {
+      "id": "mm-025",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quel avantage a DBSCAN sur k-means ?",
+      "choix": [
+        "Il utilise les étiquettes",
+        "Formes libres, et points isolés détectés",
+        "Il est toujours plus rapide",
+        "Il demande de fixer k"
+      ],
+      "bonne": 1,
+      "explication": "DBSCAN forme des groupes à partir de zones denses : il trouve des formes quelconques, ne demande pas de choisir k, et marque comme bruit les points isolés. k-means ne produit que des groupes compacts et arrondis."
+    },
+    {
+      "id": "mm-026",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que montre un dendrogramme ?",
+      "choix": [
+        "Les erreurs d'un modèle",
+        "Les fusions successives d'un clustering",
+        "La perte par époque",
+        "L'importance des variables"
+      ],
+      "bonne": 1,
+      "explication": "Le clustering hiérarchique fusionne pas à pas les points ou groupes les plus proches. Le dendrogramme est l'arbre de ces fusions : en le coupant à une hauteur, on obtient le nombre de groupes voulu."
+    },
+    {
+      "id": "mm-027",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "def gini(p):\n    return 1 - sum(x * x for x in p)\nprint(gini([1.0, 0.0]),\n      gini([0.5, 0.5]))",
+      "choix": [
+        "0.5 0.0",
+        "0.0 0.5",
+        "0.0 1.0",
+        "1.0 0.5"
+      ],
+      "bonne": 1,
+      "explication": "L'impureté de Gini vaut 0 pour un groupe pur (une seule classe) et atteint 0.5 pour un groupe mélangé à égalité entre deux classes. Un arbre choisit les découpages qui la font baisser le plus.",
+      "pourquoi_faux": {
+        "0": "C'est inversé : un groupe pur a une impureté de 0."
+      }
+    },
+    {
+      "id": "mm-028",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que cherche un arbre à chaque découpage ?",
+      "choix": [
+        "Des sous-groupes plus homogènes (moins impurs)",
+        "Le plus grand groupe possible",
+        "À mélanger les classes",
+        "À maximiser la profondeur"
+      ],
+      "bonne": 0,
+      "explication": "Pour chaque variable et chaque seuil, il évalue la baisse d'impureté (Gini, entropie) et garde le meilleur découpage. Il répète ensuite sur chaque sous-groupe jusqu'à une condition d'arrêt."
+    },
+    {
+      "id": "mm-029",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Augmenter min_samples_leaf (exemples minimum par feuille) a pour effet…",
+      "choix": [
+        "Un arbre plus simple, moins de surapprentissage",
+        "Un arbre plus profond",
+        "Plus de variables utilisées",
+        "Aucun effet"
+      ],
+      "bonne": 0,
+      "explication": "Interdire les feuilles de 1 ou 2 exemples empêche l'arbre d'isoler chaque point. Il fait des règles plus générales et moins sensibles au bruit."
+    },
+    {
+      "id": "mm-030",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi chaque découpage d'une forêt ne regarde-t-il qu'une partie des variables ?",
+      "choix": [
+        "Pour réduire le nombre de lignes",
+        "Uniquement pour aller plus vite",
+        "Pour éviter le jeu de test",
+        "Pour rendre les arbres moins semblables"
+      ],
+      "bonne": 3,
+      "explication": "Si tous les arbres voyaient toutes les variables, ils choisiraient les mêmes découpages et se ressembleraient. Des arbres différents font des erreurs différentes, et la moyenne de leurs prédictions gagne en stabilité."
+    },
+    {
+      "id": "mm-031",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que mesure le score « out-of-bag » d'une forêt ?",
+      "choix": [
+        "La profondeur moyenne",
+        "La perte sur l'entraînement",
+        "Le score sur les lignes non tirées par l'arbre",
+        "Le temps de calcul"
+      ],
+      "bonne": 2,
+      "explication": "Chaque arbre est entraîné sur un échantillon bootstrap qui laisse environ 37 % des lignes de côté. Chaque ligne est donc prédite par les arbres qui ne l'ont jamais vue : on obtient une estimation de performance sans jeu de validation séparé."
+    },
+    {
+      "id": "mm-032",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Lequel risque de surapprendre quand on ajoute beaucoup d'arbres ?",
+      "choix": [
+        "La forêt aléatoire",
+        "Les deux de la même façon",
+        "Le gradient boosting",
+        "Aucun des deux"
+      ],
+      "bonne": 2,
+      "explication": "Dans une forêt, ajouter des arbres stabilise la moyenne sans trop surapprendre. En boosting, chaque arbre corrige encore les erreurs restantes, y compris le bruit : au bout d'un moment, il s'ajuste trop aux données d'entraînement."
+    },
+    {
+      "id": "mm-033",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Comment choisir le nombre d'arbres d'un boosting sans deviner ?",
+      "choix": [
+        "Le choisir au hasard",
+        "Le fixer à 1",
+        "Le doubler à chaque essai",
+        "Arrêt précoce guidé par la validation"
+      ],
+      "bonne": 3,
+      "explication": "On entraîne en surveillant l'erreur de validation et on arrête quand elle cesse de s'améliorer pendant quelques tours. Le nombre d'arbres est alors choisi par les données plutôt que par intuition."
+    },
+    {
+      "id": "mm-034",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Dans le gradient boosting, chaque nouvel arbre est entraîné à prédire…",
+      "choix": [
+        "Les variables inutiles",
+        "Les erreurs restantes du modèle actuel",
+        "La cible d'origine seule",
+        "Le jeu de test"
+      ],
+      "bonne": 1,
+      "explication": "Pour une perte quadratique, le gradient est simplement l'écart entre la cible et la prédiction actuelle (le résidu). Chaque arbre apprend ces résidus, et le taux d'apprentissage dose la part qu'on en ajoute."
+    },
+    {
+      "id": "mm-035",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "y = [10, 20, 30]\npred = [15, 15, 15]\nres = [a - b for a, b in zip(y, pred)]\nprint(res)",
+      "choix": [
+        "[-5, 5, 15]",
+        "[25, 35, 45]",
+        "[5, -5, -15]",
+        "[10, 20, 30]"
+      ],
+      "bonne": 0,
+      "explication": "Le résidu est la valeur réelle moins la prédiction : 10 - 15 = -5, 20 - 15 = 5, 30 - 15 = 15. C'est ce que le prochain arbre d'un boosting essaie de prédire, pour corriger la prédiction constante de départ.",
+      "pourquoi_faux": {
+        "2": "Les signes sont inversés : c'est prédiction - réel, alors qu'on calcule réel - prédiction."
+      }
+    },
+    {
+      "id": "mm-036",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quand une régression linéaire est-elle mal adaptée ?",
+      "choix": [
+        "Quand la relation est clairement courbe",
+        "Quand il y a des chiffres",
+        "Quand il y a 5 variables",
+        "Quand la cible est numérique"
+      ],
+      "bonne": 0,
+      "explication": "Une droite ne peut pas suivre une courbe. On le voit en traçant les erreurs en fonction de la prédiction. On peut alors ajouter des variables au carré, transformer par le logarithme, ou utiliser un modèle non linéaire."
+    },
+    {
+      "id": "mm-037",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.preprocessing as sp\nX = np.array([[2, 3]])\nP = sp.PolynomialFeatures(2)\nprint(P.fit_transform(X).tolist())",
+      "choix": [
+        "[[2.0, 3.0, 4.0, 9.0]]",
+        "[[1.0, 2.0, 3.0, 4.0, 6.0, 9.0]]",
+        "[[1.0, 2.0, 3.0, 4.0, 9.0]]",
+        "[[2.0, 3.0, 6.0]]"
+      ],
+      "bonne": 1,
+      "explication": "Pour deux variables a et b, le degré 2 produit : 1 (la constante), a, b, a², a×b, b². Avec a = 2 et b = 3 : 1, 2, 3, 4, 6, 9. Une régression linéaire sur ces colonnes peut ajuster une courbe.",
+      "pourquoi_faux": {
+        "0": "Il manque la constante (1) et le produit a × b (6)."
+      }
+    },
+    {
+      "id": "mm-038",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Que fait la fonction sigmoïde dans une régression logistique ?",
+      "choix": [
+        "Elle convertit un score en probabilité",
+        "Elle compte les classes",
+        "Elle normalise les données",
+        "Elle choisit les variables"
+      ],
+      "bonne": 0,
+      "explication": "La régression logistique calcule d'abord un score (une combinaison linéaire des variables, qui peut valoir n'importe quel nombre). La sigmoïde le convertit en probabilité entre 0 et 1, que l'on compare à un seuil."
+    },
+    {
+      "id": "mm-039",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "En régression logistique, un coefficient de +0.7 multiplie les cotes (odds) par environ…",
+      "choix": [
+        "7",
+        "2",
+        "0.5",
+        "0.7"
+      ],
+      "bonne": 1,
+      "explication": "Un coefficient agit sur le logarithme des cotes : une unité de plus multiplie les cotes par e^0.7 ≈ 2.01. Un coefficient négatif multiplierait par moins de 1, donc réduirait la probabilité.",
+      "pourquoi_faux": {
+        "3": "0.7 est l'effet sur le logarithme des cotes, pas le facteur multiplicatif."
+      }
+    },
+    {
+      "id": "mm-040",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Comment choisir k pour les k plus proches voisins ?",
+      "choix": [
+        "Toujours k = 1",
+        "Au hasard sans tester",
+        "Avec le nombre de colonnes",
+        "Par validation croisée"
+      ],
+      "bonne": 3,
+      "explication": "k est un hyperparamètre : on teste plusieurs valeurs et on garde celle qui donne le meilleur score de validation. Un k petit surapprend, un k grand lisse trop."
+    },
+    {
+      "id": "mm-041",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel est le gros inconvénient des k plus proches voisins sur de très grosses données ?",
+      "choix": [
+        "L'entraînement est très long",
+        "La prédiction est lente",
+        "Il ne gère que 2 variables",
+        "Il faut une cible numérique"
+      ],
+      "bonne": 1,
+      "explication": "Il n'y a pas vraiment d'entraînement : il garde toutes les données. Chaque prédiction compare le nouvel exemple à toutes les lignes, ce qui devient lent et gourmand en mémoire quand les données grossissent."
+    },
+    {
+      "id": "mm-042",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi lancer k-means plusieurs fois (n_init) ?",
+      "choix": [
+        "L'initialisation au hasard peut mal tomber",
+        "Pour augmenter k",
+        "Pour supprimer la normalisation",
+        "Pour avoir des étiquettes"
+      ],
+      "bonne": 0,
+      "explication": "k-means part de centres tirés au hasard et peut converger vers un minimum local peu satisfaisant. En le lançant plusieurs fois, on garde la partition dont l'inertie est la plus basse."
+    },
+    {
+      "id": "mm-043",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.cluster as sc\nX = np.array([[0], [1], [10], [11]])\nm = sc.KMeans(2, n_init=10,\n              random_state=0).fit(X)\nc = m.cluster_centers_.ravel()\nprint(sorted(c.tolist()))",
+      "choix": [
+        "[0.0, 11.0]",
+        "[0.5, 10.5]",
+        "[1.0, 10.0]",
+        "[5.5, 5.5]"
+      ],
+      "bonne": 1,
+      "explication": "Deux groupes se dessinent : {0, 1} et {10, 11}. Le centre d'un groupe est la moyenne de ses points : (0 + 1) / 2 = 0.5 et (10 + 11) / 2 = 10.5.",
+      "pourquoi_faux": {
+        "3": "5.5 est la moyenne de tous les points ; chaque centre est la moyenne de son groupe seulement."
+      }
+    },
+    {
+      "id": "mm-044",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.decomposition as sd\nx = np.arange(5.0)\nX = np.c_[x, 2 * x]\np = sd.PCA(1).fit(X)\nr = p.explained_variance_ratio_\nprint(round(float(r[0]), 2))",
+      "choix": [
+        "0.0",
+        "0.5",
+        "2.0",
+        "1.0"
+      ],
+      "bonne": 3,
+      "explication": "La deuxième colonne est exactement le double de la première : les deux variables sont parfaitement corrélées, toute la variance est portée par une seule direction. Une composante suffit à tout expliquer : 100 %.",
+      "pourquoi_faux": {
+        "2": "Une part de variance ne peut pas dépasser 1."
+      }
+    },
+    {
+      "id": "mm-045",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "À quoi sert t-SNE ou UMAP ?",
+      "choix": [
+        "Choisir k",
+        "Entraîner un classifieur",
+        "Visualiser des données en 2D",
+        "Imputer les valeurs manquantes"
+      ],
+      "bonne": 2,
+      "explication": "Ces méthodes projettent des données de grande dimension sur un plan en gardant les voisins proches. Elles servent à explorer (voit-on des groupes ?), mais les distances sur le dessin sont trompeuses : on ne s'en sert pas pour entraîner."
+    },
+    {
+      "id": "mm-046",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Qu'est-ce que le stacking ?",
+      "choix": [
+        "Trier les variables",
+        "Empiler des jeux de données",
+        "Empiler des couches de neurones",
+        "Un modèle combine les prédictions d'autres"
+      ],
+      "bonne": 3,
+      "explication": "On entraîne plusieurs modèles de base, puis un modèle final prend leurs prédictions en entrée pour produire la sortie. On gagne souvent en précision, au prix d'un système plus complexe et plus lent."
+    },
+    {
+      "id": "mm-047",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que fait un classifieur par vote (voting) ?",
+      "choix": [
+        "Il fait voter plusieurs modèles différents",
+        "Il supprime les doublons",
+        "Il entraîne un seul arbre",
+        "Il choisit les variables par vote"
+      ],
+      "bonne": 0,
+      "explication": "Plusieurs modèles (par exemple régression logistique, forêt, boosting) donnent chacun leur avis, et la classe majoritaire l'emporte (ou on moyenne leurs probabilités). Cela fonctionne mieux quand les modèles se trompent différemment."
+    },
+    {
+      "id": "mm-048",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quel est le principe d'Isolation Forest ?",
+      "choix": [
+        "Il compte les voisins",
+        "Il maximise la marge",
+        "Il classe selon l'étiquette",
+        "Les points rares sont isolés en peu de coupes"
+      ],
+      "bonne": 3,
+      "explication": "On découpe l'espace au hasard : un point anormal, éloigné des autres, est isolé en très peu de coupes, alors qu'un point normal en demande beaucoup. La profondeur moyenne d'isolement sert de score d'anomalie."
+    },
+    {
+      "id": "mm-049",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi un arbre de décision unique est-il instable ?",
+      "choix": [
+        "Il n'utilise qu'une variable",
+        "Il change à chaque lecture",
+        "Un petit changement peut tout modifier",
+        "Il ne marche qu'avec du texte"
+      ],
+      "bonne": 2,
+      "explication": "Un seul exemple différent peut changer le premier découpage, et donc tout l'arbre. C'est ce qui motive les forêts et le boosting : moyenner plusieurs arbres lisse cette instabilité."
+    },
+    {
+      "id": "mm-050",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Sur un tableau de données, pourquoi tester un modèle simple avant un réseau profond ?",
+      "choix": [
+        "Il fournit une baseline rapide et robuste",
+        "Un modèle simple est toujours meilleur",
+        "Cela évite de préparer les données",
+        "Les réseaux sont interdits sur les tableaux"
+      ],
+      "bonne": 0,
+      "explication": "Un modèle linéaire ou à base d'arbres s'entraîne en quelques secondes et donne souvent un excellent score sur des tableaux. Il donne la référence que le réseau devra battre pour justifier sa complexité."
     }
   ]
 }

@@ -1,0 +1,472 @@
+{
+  "theme": "stats-maths",
+  "titre": "Stats et maths pour le ML",
+  "questions": [
+    {
+      "id": "sm-001",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quelle mesure du « centre » est la plus robuste aux valeurs extrêmes ?",
+      "choix": [
+        "La médiane",
+        "La moyenne",
+        "La somme",
+        "Le maximum"
+      ],
+      "bonne": 0,
+      "explication": "La médiane est la valeur du milieu : un revenu énorme dans l'échantillon ne la déplace pas. La moyenne, elle, est tirée vers le haut par chaque valeur extrême."
+    },
+    {
+      "id": "sm-002",
+      "type": "code-sortie",
+      "niveau": 1,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nx = [1, 2, 3, 4, 100]\nprint(np.mean(x), np.median(x))",
+      "choix": [
+        "22.0 22.0",
+        "3.0 22.0",
+        "3.0 3.0",
+        "22.0 3.0"
+      ],
+      "bonne": 3,
+      "explication": "La moyenne (1 + 2 + 3 + 4 + 100) / 5 vaut 22, tirée vers le haut par le 100. La médiane (valeur centrale) vaut 3 et décrit mieux un élément typique.",
+      "pourquoi_faux": {
+        "1": "C'est inversé : la moyenne est 22, la médiane 3."
+      }
+    },
+    {
+      "id": "sm-003",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nx = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(np.std(x), np.var(x))",
+      "choix": [
+        "2.0 4.0",
+        "2.14 4.57",
+        "1.0 2.0",
+        "4.0 2.0"
+      ],
+      "bonne": 0,
+      "explication": "La moyenne vaut 5, et la somme des carrés des écarts 32. La variance est 32 / 8 = 4 et l'écart type sa racine : 2. NumPy divise par n par défaut ; avec ddof=1 (estimation sur un échantillon), on aurait 4.57 et 2.14.",
+      "pourquoi_faux": {
+        "1": "C'est le résultat avec ddof=1 ; NumPy utilise ddof=0 par défaut."
+      }
+    },
+    {
+      "id": "sm-004",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que représente l'écart type ?",
+      "choix": [
+        "Le nombre de valeurs",
+        "La différence maximum-minimum",
+        "La dispersion typique autour de la moyenne",
+        "La valeur la plus fréquente"
+      ],
+      "bonne": 2,
+      "explication": "C'est la racine de la variance : il s'exprime dans la même unité que les données (euros, années) et dit de combien les valeurs s'écartent en général de la moyenne."
+    },
+    {
+      "id": "sm-005",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que représente la boîte d'une boîte à moustaches ?",
+      "choix": [
+        "Du 1er au 3e quartile (50 % centraux)",
+        "La moyenne seule",
+        "Du minimum au maximum",
+        "Les valeurs aberrantes"
+      ],
+      "bonne": 0,
+      "explication": "La boîte va du premier quartile (25 % des valeurs sont en dessous) au troisième (75 %), avec la médiane au milieu. Les moustaches s'étendent plus loin, et les points isolés sont des valeurs atypiques."
+    },
+    {
+      "id": "sm-006",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Une distribution étalée vers la droite (quelques très grandes valeurs). Moyenne et médiane ?",
+      "choix": [
+        "La moyenne est inférieure à la médiane",
+        "La moyenne est supérieure à la médiane",
+        "On ne peut pas les calculer",
+        "Elles sont égales"
+      ],
+      "bonne": 1,
+      "explication": "Les grandes valeurs tirent la moyenne vers la droite alors que la médiane y est insensible. C'est le cas des salaires ou des prix : la moyenne dépasse la médiane."
+    },
+    {
+      "id": "sm-007",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nx = list(range(1, 101))\nprint(round(np.percentile(x, 90), 1))",
+      "choix": [
+        "91.0",
+        "90.1",
+        "90.0",
+        "89.0"
+      ],
+      "bonne": 1,
+      "explication": "Le 90e percentile est la valeur sous laquelle se trouvent 90 % des données. Sur 1 à 100, NumPy interpole entre 90 et 91 et donne 90.1.",
+      "pourquoi_faux": {
+        "2": "NumPy interpole : le 90e percentile tombe entre 90 et 91, à 90.1."
+      }
+    },
+    {
+      "id": "sm-008",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Entre quelles valeurs se situe un coefficient de corrélation ?",
+      "choix": [
+        "-100 et 100",
+        "0 et 100",
+        "0 et 1",
+        "-1 et 1"
+      ],
+      "bonne": 3,
+      "explication": "+1 : les variables évoluent ensemble parfaitement ; -1 : parfaitement en sens inverse ; 0 : aucune relation linéaire."
+    },
+    {
+      "id": "sm-009",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nx = [1, 2, 3, 4]\na = np.corrcoef(x, [2, 4, 6, 8])[0, 1]\nb = np.corrcoef(x, [8, 6, 4, 2])[0, 1]\nprint(round(a, 2), round(b, 2))",
+      "choix": [
+        "-1.0 1.0",
+        "1.0 -1.0",
+        "1.0 1.0",
+        "0.0 0.0"
+      ],
+      "bonne": 1,
+      "explication": "Le premier tableau double quand x augmente : corrélation parfaite +1. Le second diminue quand x augmente : corrélation parfaite -1. Le signe donne le sens de la relation, la valeur absolue sa force."
+    },
+    {
+      "id": "sm-010",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Une corrélation de 0 prouve-t-elle que deux variables sont indépendantes ?",
+      "choix": [
+        "Non : une relation courbe peut exister",
+        "Oui, si n est grand",
+        "Non, elle est toujours 1",
+        "Oui, toujours"
+      ],
+      "bonne": 0,
+      "explication": "La corrélation de Pearson ne mesure que la relation linéaire. Si y = x², y dépend totalement de x, mais la corrélation vaut 0 car la relation n'est pas une droite. On regarde donc aussi un graphique."
+    },
+    {
+      "id": "sm-011",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nx = np.array([-2, -1, 0, 1, 2])\nc = np.corrcoef(x, x ** 2)[0, 1]\nprint(abs(round(c, 2)))",
+      "choix": [
+        "0.0",
+        "1.0",
+        "0.5",
+        "0.25"
+      ],
+      "bonne": 0,
+      "explication": "y = x² dépend entièrement de x, mais les valeurs négatives et positives de x donnent les mêmes y : aucune tendance linéaire, donc une corrélation de 0. D'où l'intérêt de tracer les données.",
+      "pourquoi_faux": {
+        "1": "y dépend de x, mais pas linéairement : la corrélation ne le voit pas."
+      }
+    },
+    {
+      "id": "sm-012",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "A et B sont indépendants, P(A) = 0.5 et P(B) = 0.2. Que vaut P(A et B) ?",
+      "choix": [
+        "0.7",
+        "0.1",
+        "0.3",
+        "0.25"
+      ],
+      "bonne": 1,
+      "explication": "Pour des événements indépendants, on multiplie les probabilités : 0.5 × 0.2 = 0.1. L'addition (0.7) est la règle de l'union pour des événements exclusifs, pas celle du « et »."
+    },
+    {
+      "id": "sm-013",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "A et B sont exclusifs, P(A) = 0.3 et P(B) = 0.4. Que vaut P(A ou B) ?",
+      "choix": [
+        "0.12",
+        "0.1",
+        "0.7",
+        "1.0"
+      ],
+      "bonne": 2,
+      "explication": "Quand deux événements ne peuvent pas se produire en même temps, on additionne : 0.3 + 0.4 = 0.7. Pour des événements non exclusifs, il faut retrancher P(A et B)."
+    },
+    {
+      "id": "sm-014",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "sens, fp, prev = 0.9, 0.09, 0.01\nvrai = sens * prev\nfaux = fp * (1 - prev)\nprint(round(vrai / (vrai + faux), 2))",
+      "choix": [
+        "0.9",
+        "0.09",
+        "0.5",
+        "0.01"
+      ],
+      "bonne": 1,
+      "explication": "Maladie rare (1 %), test sensible à 90 %, avec 9 % de faux positifs. Pour 10 000 personnes : 90 vrais malades positifs contre 891 faux positifs. Un test positif signifie seulement 90 / 981 ≈ 9 % de chances d'être malade. C'est le théorème de Bayes : la rareté de la classe compte.",
+      "pourquoi_faux": {
+        "0": "C'est la sensibilité du test, pas la probabilité d'être malade quand on est positif."
+      }
+    },
+    {
+      "id": "sm-015",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que caractérise une loi normale ?",
+      "choix": [
+        "Un nombre de catégories",
+        "Une cloche définie par moyenne et écart type",
+        "Des valeurs toutes égales",
+        "Une droite"
+      ],
+      "bonne": 1,
+      "explication": "La loi normale est symétrique, en forme de cloche, entièrement décrite par sa moyenne (le centre) et son écart type (la largeur). Beaucoup de mesures naturelles s'en approchent."
+    },
+    {
+      "id": "sm-016",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Dans une loi normale, quelle part des valeurs se trouve à ±2 écarts types de la moyenne ?",
+      "choix": [
+        "Environ 68 %",
+        "Environ 50 %",
+        "Environ 95 %",
+        "Environ 99,7 %"
+      ],
+      "bonne": 2,
+      "explication": "Règle 68-95-99,7 : environ 68 % à ±1 écart type, 95 % à ±2, et 99,7 % à ±3. Une valeur à plus de 3 écarts types est donc très rare, et souvent considérée atypique."
+    },
+    {
+      "id": "sm-017",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "mu, sigma = 100, 15\nx = 130\nprint((x - mu) / sigma)",
+      "choix": [
+        "30.0",
+        "1.5",
+        "2.0",
+        "0.2"
+      ],
+      "bonne": 2,
+      "explication": "Le score z mesure l'écart à la moyenne en nombre d'écarts types : (130 - 100) / 15 = 2. Une valeur à z = 2 est atypique : seulement environ 2,5 % des valeurs sont aussi hautes.",
+      "pourquoi_faux": {
+        "0": "30 est l'écart brut ; il faut le diviser par l'écart type."
+      }
+    },
+    {
+      "id": "sm-018",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que dit le théorème central limite ?",
+      "choix": [
+        "L'écart type est toujours 1",
+        "Toute donnée suit une loi normale",
+        "La moyenne est toujours égale à la médiane",
+        "Les moyennes tendent vers une loi normale"
+      ],
+      "bonne": 3,
+      "explication": "Quelle que soit la forme des données, la moyenne de nombreux échantillons indépendants se répartit à peu près selon une loi normale, de mieux en mieux quand l'échantillon grandit. C'est la base des intervalles de confiance et des tests."
+    },
+    {
+      "id": "sm-019",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que signifie une p-value de 0.03 ?",
+      "choix": [
+        "L'effet est de 3 %",
+        "Écart rare si l'hypothèse nulle était vraie",
+        "Le modèle a 3 % d'erreur",
+        "Il y a 97 % de chances que le résultat soit vrai"
+      ],
+      "bonne": 1,
+      "explication": "La p-value est la probabilité d'observer un résultat au moins aussi extrême, en supposant que l'hypothèse nulle (pas d'effet) est vraie. Une p-value faible rend l'hypothèse nulle peu plausible, sans mesurer l'importance de l'effet.",
+      "pourquoi_faux": {
+        "3": "La p-value ne donne pas la probabilité que le résultat soit vrai."
+      }
+    },
+    {
+      "id": "sm-020",
+      "type": "vrai-faux",
+      "niveau": 2,
+      "enonce": "Une p-value de 0.03 signifie qu'il y a 3 % de chances que l'hypothèse nulle soit vraie.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "La p-value suppose l'hypothèse nulle vraie et mesure la rareté des données observées ; elle ne donne pas la probabilité de cette hypothèse. C'est une des erreurs d'interprétation les plus courantes."
+    },
+    {
+      "id": "sm-021",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "On teste 20 hypothèses au seuil de 5 %, sans aucun vrai effet. Que s'attend-on à voir ?",
+      "choix": [
+        "Aucune découverte",
+        "20 découvertes",
+        "Environ une fausse découverte par hasard",
+        "Exactement 5"
+      ],
+      "bonne": 2,
+      "explication": "Chaque test a 5 % de chances de conclure à tort : sur 20, on en attend environ un. C'est le problème des tests multiples. On corrige le seuil (Bonferroni) ou on contrôle le taux de fausses découvertes."
+    },
+    {
+      "id": "sm-022",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Comment lire un intervalle de confiance à 95 % de [4.2 ; 5.8] ?",
+      "choix": [
+        "La valeur vaut 5 avec certitude",
+        "Une plage plausible pour la vraie valeur",
+        "Il y a 95 % d'erreur",
+        "95 % des données sont entre 4.2 et 5.8"
+      ],
+      "bonne": 1,
+      "explication": "Il exprime l'incertitude sur la valeur estimée (par exemple une moyenne) : si l'on répétait l'étude, 95 % des intervalles construits ainsi contiendraient la vraie valeur. Ce n'est pas la plage où se trouvent 95 % des données."
+    },
+    {
+      "id": "sm-023",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi l'intervalle de confiance rétrécit-il avec plus de données ?",
+      "choix": [
+        "L'erreur standard diminue comme 1/√n",
+        "L'écart type devient nul",
+        "Les données deviennent normales",
+        "Le modèle apprend plus vite"
+      ],
+      "bonne": 0,
+      "explication": "L'erreur standard de la moyenne vaut σ/√n : quadrupler les données divise l'incertitude par 2. Mais il faut 100 fois plus de données pour la diviser par 10 : les gains diminuent."
+    },
+    {
+      "id": "sm-024",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import math\nsigma, n = 10, 25\nprint(sigma / math.sqrt(n))",
+      "choix": [
+        "5.0",
+        "0.4",
+        "2.0",
+        "10.0"
+      ],
+      "bonne": 2,
+      "explication": "L'erreur standard de la moyenne vaut σ / √n = 10 / 5 = 2. Plus l'échantillon est grand, plus la moyenne estimée est précise.",
+      "pourquoi_faux": {
+        "1": "C'est σ / n (10 / 25) ; il faut diviser par la racine de n."
+      }
+    },
+    {
+      "id": "sm-025",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi répartir au hasard les utilisateurs dans un test A/B ?",
+      "choix": [
+        "Pour accélérer le site",
+        "Pour comparer des groupes comparables",
+        "Pour supprimer la p-value",
+        "Pour augmenter la taille du test"
+      ],
+      "bonne": 1,
+      "explication": "Si l'on choisissait les groupes, ou si les utilisateurs se choisissaient eux-mêmes, des différences cachées (âge, motivation) fausseraient la comparaison. Le hasard équilibre ces facteurs en moyenne, et isole l'effet de la modification testée."
+    },
+    {
+      "id": "sm-026",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que représente le gradient d'une fonction ?",
+      "choix": [
+        "Le nombre de variables",
+        "La moyenne de la fonction",
+        "La valeur minimale",
+        "Les dérivées : direction de plus forte hausse"
+      ],
+      "bonne": 3,
+      "explication": "Pour une fonction de plusieurs variables, le gradient rassemble les dérivées par rapport à chacune. Il pointe vers la plus forte augmentation : la descente de gradient avance donc dans la direction opposée pour réduire la perte."
+    },
+    {
+      "id": "sm-027",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "f = lambda x: x ** 2\nh = 0.001\nd = (f(3 + h) - f(3)) / h\nprint(round(d, 1))",
+      "choix": [
+        "6.0",
+        "9.0",
+        "0.0",
+        "3.0"
+      ],
+      "bonne": 0,
+      "explication": "Le rapport (f(x + h) - f(x)) / h approche la dérivée quand h est petit. Pour x², la dérivée en 3 vaut 2 × 3 = 6. Cette idée sert à vérifier numériquement des gradients calculés par rétropropagation.",
+      "pourquoi_faux": {
+        "1": "9 est f(3), la valeur de la fonction, pas sa pente."
+      }
+    },
+    {
+      "id": "sm-028",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(a @ b, np.linalg.norm([3, 4]))",
+      "choix": [
+        "32 5.0",
+        "32 7.0",
+        "21 5.0",
+        "15 5.0"
+      ],
+      "bonne": 0,
+      "explication": "Le produit scalaire vaut 1×4 + 2×5 + 3×6 = 32. La norme du vecteur (3, 4) est √(9 + 16) = 5. Le produit scalaire est la brique de base d'un neurone : somme pondérée des entrées.",
+      "pourquoi_faux": {
+        "1": "7 est 3 + 4 ; la norme est la racine de la somme des carrés."
+      }
+    },
+    {
+      "id": "sm-029",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nA = np.zeros((100, 5))\nprint((A.T @ A).shape)",
+      "choix": [
+        "(100, 100)",
+        "(100, 5)",
+        "(5, 100)",
+        "(5, 5)"
+      ],
+      "bonne": 3,
+      "explication": "A.T a la forme (5, 100). Le produit (5, 100) @ (100, 5) donne (5, 5) : on contracte la dimension des 100 exemples. C'est la forme d'une matrice de covariance entre les 5 variables.",
+      "pourquoi_faux": {
+        "0": "Ce serait A @ A.T ; ici on calcule A.T @ A."
+      }
+    },
+    {
+      "id": "sm-030",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\ndef cos(u, v):\n    n = np.linalg.norm\n    return u @ v / (n(u) * n(v))\na = np.array([1, 0])\nprint(cos(a, 2 * a),\n      cos(a, np.array([0, 3])))",
+      "choix": [
+        "2.0 0.0",
+        "1.0 0.0",
+        "1.0 3.0",
+        "0.0 1.0"
+      ],
+      "bonne": 1,
+      "explication": "La similarité cosinus mesure l'angle entre deux vecteurs, pas leur longueur : a et 2a ont la même direction (1.0), a et (0, 3) sont perpendiculaires (0.0). C'est la mesure habituelle pour comparer des embeddings.",
+      "pourquoi_faux": {
+        "0": "La similarité cosinus ne dépend pas de la longueur : 2a pointe dans la même direction que a, donc 1."
+      }
+    }
+  ]
+}

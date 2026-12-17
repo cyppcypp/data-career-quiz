@@ -459,6 +459,463 @@
       ],
       "bonne": 0,
       "explication": "Avec un seuil plus bas, le modèle déclare « positif » plus facilement : il trouve davantage de vrais positifs (rappel en hausse) mais fait aussi plus de fausses alertes (précision en baisse). Le seuil se règle selon le coût de chaque erreur."
+    },
+    {
+      "id": "ml-031",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Que signifie « généraliser » pour un modèle ?",
+      "choix": [
+        "Utiliser le plus de variables possible",
+        "Bien prédire des données jamais vues",
+        "Être appliqué à plusieurs langues",
+        "Bien prédire ses données d'entraînement"
+      ],
+      "bonne": 1,
+      "explication": "Un modèle généralise quand ses bonnes performances se retrouvent sur de nouvelles données. Réussir sur l'entraînement ne prouve rien : un modèle peut les avoir mémorisées sans rien comprendre."
+    },
+    {
+      "id": "ml-032",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import sklearn.dummy as sd\ny = [0, 0, 0, 1]\nX = [[0], [1], [2], [3]]\nm = sd.DummyClassifier(\n    strategy=\"most_frequent\")\nm.fit(X, y)\nprint(m.score(X, y))",
+      "choix": [
+        "1.0",
+        "0.25",
+        "0.75",
+        "0.5"
+      ],
+      "bonne": 2,
+      "explication": "Ce modèle ignore les variables et répond toujours la classe la plus fréquente (0). Il a raison 3 fois sur 4 : 0.75. C'est la baseline à battre : un vrai modèle doit faire mieux que cette règle triviale.",
+      "pourquoi_faux": {
+        "0": "Il répond toujours 0 : il se trompe sur la 4e ligne, qui vaut 1."
+      }
+    },
+    {
+      "id": "ml-033",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.preprocessing as sp\nX = np.array([[1.0], [2.0], [3.0]])\ns = sp.StandardScaler()\nZ = s.fit_transform(X)\nprint(round(float(Z.mean()), 2),\n      round(float(Z[0, 0]), 2))",
+      "choix": [
+        "0.0 -1.22",
+        "0.0 0.0",
+        "0.0 -1.0",
+        "2.0 1.0"
+      ],
+      "bonne": 0,
+      "explication": "La standardisation retire la moyenne et divise par l'écart type : la moyenne devient 0, l'écart type 1. Pour 1, 2, 3, l'écart type vaut 0.82, donc 1 devient (1 - 2) / 0.82 = -1.22.",
+      "pourquoi_faux": {
+        "2": "L'écart type n'est pas 1 avant la standardisation : il vaut environ 0.82."
+      }
+    },
+    {
+      "id": "ml-034",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi fit_transform sur le train, mais seulement transform sur le test ?",
+      "choix": [
+        "Le test n'a pas besoin d'être préparé",
+        "Les paramètres s'apprennent sur le train seul",
+        "Pour économiser de la mémoire",
+        "Le test n'a pas de colonnes"
+      ],
+      "bonne": 1,
+      "explication": "fit apprend moyenne, écart type ou catégories. Les apprendre sur le test ferait fuiter de l'information vers l'entraînement. On applique donc au test les valeurs apprises sur le train, comme on le fera sur de nouvelles données en production.",
+      "pourquoi_faux": {
+        "0": "Il doit subir exactement la même transformation que le train."
+      }
+    },
+    {
+      "id": "ml-035",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\ndf = pd.DataFrame(\n    {\"ville\": [\"a\", \"b\", \"a\", \"c\"]})\nprint(pd.get_dummies(df).shape)",
+      "choix": [
+        "(4, 3)",
+        "(4, 4)",
+        "(3, 4)",
+        "(4, 1)"
+      ],
+      "bonne": 0,
+      "explication": "Le one-hot crée une colonne par valeur distincte : 3 villes (a, b, c) donnent 3 colonnes, pour 4 lignes. La colonne d'origine disparaît. La forme est donc (4, 3).",
+      "pourquoi_faux": {
+        "3": "Ce serait la forme avant l'encodage : une seule colonne « ville »."
+      }
+    },
+    {
+      "id": "ml-036",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import pandas as pd\nimport numpy as np\ns = pd.Series([1, 2, np.nan, 100])\nprint(s.fillna(s.median()).tolist())",
+      "choix": [
+        "[1.0, 2.0, 34.0, 100.0]",
+        "[1, 2, 0, 100]",
+        "[1.0, 2.0, 2.0, 100.0]",
+        "[1.0, 2.0, 1.0, 100.0]"
+      ],
+      "bonne": 2,
+      "explication": "La médiane de 1, 2 et 100 (le NaN est ignoré) vaut 2 : c'est la valeur au milieu. La moyenne serait tirée vers 34 par le 100, ce qui montre pourquoi la médiane est plus sûre avec des valeurs extrêmes.",
+      "pourquoi_faux": {
+        "0": "C'est à peu près la moyenne, tirée vers le haut par le 100 ; ici on utilise la médiane."
+      }
+    },
+    {
+      "id": "ml-037",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.model_selection as ms\nimport sklearn.dummy as sd\nX = np.zeros((20, 2))\ny = np.array([0, 1] * 10)\ns = ms.cross_val_score(\n    sd.DummyClassifier(), X, y, cv=5)\nprint(len(s))",
+      "choix": [
+        "5",
+        "4",
+        "1",
+        "20"
+      ],
+      "bonne": 0,
+      "explication": "cross_val_score renvoie un score par pli : avec cv=5, il y en a 5. On en regarde la moyenne, mais aussi l'écart entre plis, qui indique la stabilité du modèle."
+    },
+    {
+      "id": "ml-038",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quand la validation « leave-one-out » (un exemple à la fois) est-elle utile ?",
+      "choix": [
+        "Avec des milliards de lignes",
+        "Avec très peu de données",
+        "Quand on n'a pas de cible",
+        "Pour les images uniquement"
+      ],
+      "bonne": 1,
+      "explication": "On entraîne autant de fois qu'il y a d'exemples, en en laissant un de côté à chaque fois. C'est très coûteux, mais utilisable avec peu de données où chaque exemple compte."
+    },
+    {
+      "id": "ml-039",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un R² de 0 signifie que le modèle…",
+      "choix": [
+        "Est parfait",
+        "N'a aucune erreur",
+        "Ne fait pas mieux que prédire la moyenne",
+        "A 0 % de bonnes réponses"
+      ],
+      "bonne": 2,
+      "explication": "Le R² compare le modèle à la prédiction « toujours la moyenne ». 1 est parfait, 0 revient à prédire la moyenne. Ce n'est pas un pourcentage de bonnes réponses : c'est une métrique de régression."
+    },
+    {
+      "id": "ml-040",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import sklearn.metrics as m\ny = [3, 5, 7]\np = [3, 5, 7]\nq = [5, 5, 5]\nprint(m.r2_score(y, p),\n      m.r2_score(y, q))",
+      "choix": [
+        "0.0 1.0",
+        "1.0 -1.0",
+        "1.0 1.0",
+        "1.0 0.0"
+      ],
+      "bonne": 3,
+      "explication": "p est parfait : R² = 1. q prédit toujours la moyenne de y (5) : son R² vaut exactement 0, car il n'explique aucune variation. Un modèle moins bon que la moyenne aurait un R² négatif.",
+      "pourquoi_faux": {
+        "1": "q prédit exactement la moyenne : son R² est 0, pas négatif."
+      }
+    },
+    {
+      "id": "ml-041",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Un R² négatif sur le jeu de test indique…",
+      "choix": [
+        "Un modèle pire que prédire la moyenne",
+        "Un modèle parfait",
+        "Une erreur de calcul impossible",
+        "Un jeu de test trop grand"
+      ],
+      "bonne": 0,
+      "explication": "Le R² n'est pas un carré : sur de nouvelles données, il peut être négatif. Cela signifie que le modèle prédit moins bien qu'une simple moyenne, souvent à cause d'un fort surapprentissage."
+    },
+    {
+      "id": "ml-042",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\ny = np.array([2, 4, 6])\np = np.array([3, 4, 4])\nprint(round(((y - p) ** 2).mean(), 2))",
+      "choix": [
+        "1.5",
+        "5.0",
+        "1.67",
+        "1.0"
+      ],
+      "bonne": 2,
+      "explication": "Les erreurs sont -1, 0 et 2. Leurs carrés valent 1, 0 et 4 ; leur moyenne est 5 / 3 = 1.67. C'est la MSE. Le MAE serait (1 + 0 + 2) / 3 = 1.0, et le RMSE la racine de la MSE (1.29).",
+      "pourquoi_faux": {
+        "3": "C'est le MAE : les erreurs en valeur absolue, sans les mettre au carré."
+      }
+    },
+    {
+      "id": "ml-043",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi un jeu de validation en plus d'un jeu de test ?",
+      "choix": [
+        "Supprimer le test",
+        "Régler le modèle sans toucher au test",
+        "Avoir plus de données d'entraînement",
+        "Faire du clustering"
+      ],
+      "bonne": 1,
+      "explication": "On compare des modèles et des hyperparamètres sur la validation. Le test reste vierge pour mesurer, une seule fois à la fin, la performance du modèle choisi. Sinon le test servirait aussi à choisir, et son score serait optimiste."
+    },
+    {
+      "id": "ml-044",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Qu'est-ce que la « malédiction de la dimension » ?",
+      "choix": [
+        "Les images sont toujours plus grandes",
+        "Un bug d'affichage",
+        "Trop de variables : données éparses",
+        "Le modèle apprend trop vite"
+      ],
+      "bonne": 2,
+      "explication": "Quand le nombre de variables explose, l'espace devient vide : il faudrait un nombre énorme d'exemples pour le couvrir, et les distances perdent leur sens. D'où la sélection de variables, l'ACP et la régularisation."
+    },
+    {
+      "id": "ml-045",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un modèle à fort biais et faible variance est…",
+      "choix": [
+        "Parfait",
+        "Instable d'un jeu à l'autre",
+        "Trop complexe (surapprentissage)",
+        "Trop simple (sous-apprentissage)"
+      ],
+      "bonne": 3,
+      "explication": "Un fort biais veut dire qu'il manque la vraie relation (modèle trop simple). Une faible variance veut dire qu'il change peu d'un échantillon à l'autre. À l'inverse, un modèle complexe a un faible biais mais une forte variance."
+    },
+    {
+      "id": "ml-046",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel levier réduit la variance d'un modèle trop sensible aux données ?",
+      "choix": [
+        "Retirer toute régularisation",
+        "Plus de données ou de la régularisation",
+        "Ajouter des couches",
+        "Entraîner plus longtemps"
+      ],
+      "bonne": 1,
+      "explication": "Plus de données stabilise l'apprentissage ; la régularisation contraint le modèle ; et des méthodes comme le bagging moyennent plusieurs modèles. Complexifier ou entraîner plus longtemps augmente plutôt la variance."
+    },
+    {
+      "id": "ml-047",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Dans une régression Ridge, que fait augmenter alpha ?",
+      "choix": [
+        "Les lignes diminuent",
+        "Le modèle apprend plus vite",
+        "Les coefficients grandissent",
+        "Les coefficients rétrécissent"
+      ],
+      "bonne": 3,
+      "explication": "alpha pondère la pénalité sur la taille des coefficients. Plus il est grand, plus le modèle est contraint : les coefficients rétrécissent et le modèle se simplifie. Trop grand, il sous-apprend ; trop petit, il surapprend."
+    },
+    {
+      "id": "ml-048",
+      "type": "vrai-faux",
+      "niveau": 2,
+      "enonce": "Deux modèles qui ont la même accuracy font forcément les mêmes erreurs.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Ils peuvent se tromper sur des exemples complètement différents, avec des coûts différents (l'un rate des malades, l'autre fait de fausses alertes). C'est pourquoi on regarde la matrice de confusion."
+    },
+    {
+      "id": "ml-049",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert une courbe d'apprentissage ?",
+      "choix": [
+        "Voir si plus de données améliorerait le modèle",
+        "Remplacer le jeu de test",
+        "Choisir la couleur des graphiques",
+        "Mesurer le temps de calcul seulement"
+      ],
+      "bonne": 0,
+      "explication": "Elle montre les scores d'entraînement et de validation selon la taille du jeu d'entraînement. Si les deux courbes se rejoignent bas, il faut un modèle plus riche ; si un grand écart persiste, plus de données ou de la régularisation aideront."
+    },
+    {
+      "id": "ml-050",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que trace la courbe ROC ?",
+      "choix": [
+        "Vrais positifs selon faux positifs (par seuil)",
+        "La perte à chaque époque",
+        "La précision selon la taille du jeu",
+        "Les erreurs selon le prix"
+      ],
+      "bonne": 0,
+      "explication": "En faisant varier le seuil de décision, la courbe relie le taux de vrais positifs (rappel) au taux de faux positifs. Plus elle monte vers le coin supérieur gauche, mieux le modèle sépare les classes."
+    },
+    {
+      "id": "ml-051",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quand préférer la courbe précision-rappel à la courbe ROC ?",
+      "choix": [
+        "Quand les classes sont équilibrées",
+        "Pour de la régression",
+        "Quand la classe positive est très rare",
+        "Quand il n'y a pas de seuil"
+      ],
+      "bonne": 2,
+      "explication": "Avec une classe rare, les très nombreux négatifs rendent le taux de faux positifs minuscule : la ROC paraît excellente même si les alertes sont pour la plupart fausses. La courbe précision-rappel révèle ce défaut."
+    },
+    {
+      "id": "ml-052",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import sklearn.metrics as m\ny = [0, 0, 1, 1]\ns = [0.1, 0.4, 0.35, 0.8]\nprint(m.roc_auc_score(y, s))",
+      "choix": [
+        "0.25",
+        "0.75",
+        "0.5",
+        "1.0"
+      ],
+      "bonne": 1,
+      "explication": "L'AUC est la probabilité qu'un positif reçoive un score plus haut qu'un négatif. Sur les 4 paires (positif, négatif), 3 sont bien ordonnées ; seule 0.35 contre 0.4 est inversée : 3 / 4 = 0.75.",
+      "pourquoi_faux": {
+        "3": "Le score 0.35 (positif) est inférieur à 0.4 (négatif) : une paire est mal classée."
+      }
+    },
+    {
+      "id": "ml-053",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import sklearn.metrics as m\ny = [1, 0, 1, 1, 0, 1]\np = [1, 1, 1, 0, 0, 0]\na = m.precision_score(y, p)\nb = m.recall_score(y, p)\nprint(round(a, 2), round(b, 2))",
+      "choix": [
+        "0.67 0.67",
+        "0.67 0.5",
+        "0.5 0.67",
+        "0.5 0.5"
+      ],
+      "bonne": 1,
+      "explication": "Vrais positifs : 2, faux positifs : 1, faux négatifs : 2. Précision = 2 / (2 + 1) = 0.67 ; rappel = 2 / (2 + 2) = 0.5. La précision regarde les alertes données, le rappel les vrais cas trouvés.",
+      "pourquoi_faux": {
+        "2": "Les deux sont inversés : la précision vaut 0.67 et le rappel 0.5."
+      }
+    },
+    {
+      "id": "ml-054",
+      "type": "code-completer",
+      "niveau": 2,
+      "enonce": "Quel morceau complète le code ?",
+      "code": "import sklearn.model_selection as ms\ny = [0] * 8 + [1] * 2\na, b = ms.train_test_split(\n    y, test_size=0.5, ___=y)\nprint(sum(b))",
+      "attendu": "1",
+      "choix": [
+        "test_split",
+        "groups",
+        "stratify",
+        "target"
+      ],
+      "bonne": 2,
+      "explication": "Avec stratify=y, le test de 5 éléments reçoit la même part de positifs que y (20 % : un seul). Sans lui, le tirage au hasard pourrait en donner 0, 2 ou plus. Les autres noms ne sont pas des paramètres de train_test_split.",
+      "pourquoi_faux": {
+        "1": "groups existe dans d'autres outils de validation, mais pas dans train_test_split."
+      }
+    },
+    {
+      "id": "ml-055",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Sur un énorme jeu de données, quelle validation privilégier ?",
+      "choix": [
+        "Tester sur le jeu d'entraînement",
+        "Un leave-one-out",
+        "Un simple découpage train, validation, test",
+        "Aucune validation"
+      ],
+      "bonne": 2,
+      "explication": "Avec des millions de lignes, une seule validation suffit à avoir une mesure fiable, et la validation croisée serait très coûteuse. Le leave-one-out est à réserver aux très petits jeux de données."
+    },
+    {
+      "id": "ml-056",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que garantit un Pipeline scikit-learn ?",
+      "choix": [
+        "Les mêmes étapes sur train et test, sans fuite",
+        "Un score toujours meilleur",
+        "Un modèle toujours plus rapide",
+        "Aucune valeur manquante"
+      ],
+      "bonne": 0,
+      "explication": "Un Pipeline enchaîne prétraitements et modèle : lors d'un fit, tout est appris sur le train seul, puis appliqué tel quel à de nouvelles données. Il évite les oublis et les fuites, surtout en validation croisée."
+    },
+    {
+      "id": "ml-057",
+      "type": "vrai-faux",
+      "niveau": 1,
+      "enonce": "Plus on ajoute de variables, plus le modèle est forcément meilleur.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Des variables inutiles ajoutent du bruit, de la complexité et un risque de surapprentissage, surtout avec peu de lignes. Ce qui compte, c'est la qualité des variables, vérifiée sur la validation."
+    },
+    {
+      "id": "ml-058",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Dans le machine learning, qu'est-ce que l'on fournit au programme ?",
+      "choix": [
+        "Uniquement du code",
+        "Des règles écrites à la main",
+        "Données et réponses : il en tire les règles",
+        "Un seul exemple"
+      ],
+      "bonne": 2,
+      "explication": "En programmation classique, on écrit les règles. En ML supervisé, on donne des exemples avec leurs réponses, et c'est l'algorithme qui découvre les règles qui les relient."
+    },
+    {
+      "id": "ml-059",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Qu'est-ce qu'un échantillon bootstrap ?",
+      "choix": [
+        "Un tirage avec remise, de même taille",
+        "Une copie du jeu de test",
+        "Un tirage sans remise de la moitié des lignes",
+        "Un jeu de lignes triées"
+      ],
+      "bonne": 0,
+      "explication": "On tire n lignes parmi n avec remise : certaines apparaissent plusieurs fois, d'autres jamais. Cet échantillon sert à entraîner chaque arbre d'une forêt aléatoire, et à estimer l'incertitude d'un résultat."
+    },
+    {
+      "id": "ml-060",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Dans un bootstrap de n lignes (n grand), quelle part des lignes distinctes est tirée ?",
+      "choix": [
+        "100 %",
+        "Environ 90 %",
+        "Environ 50 %",
+        "Environ 63 %"
+      ],
+      "bonne": 3,
+      "explication": "La probabilité qu'une ligne ne soit jamais tirée en n essais est environ 1/e ≈ 37 %. Donc environ 63 % des lignes sont présentes. Les 37 % restantes servent d'échantillon de test « gratuit » (score out-of-bag)."
     }
   ]
 }

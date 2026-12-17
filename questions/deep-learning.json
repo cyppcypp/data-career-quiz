@@ -404,6 +404,661 @@
       "pourquoi_faux": {
         "0": "Une erreur n'arrive que si les dimensions du milieu diffèrent ; ici elles valent toutes deux 784."
       }
+    },
+    {
+      "id": "dl-026",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Qu'est-ce qu'une époque (epoch) ?",
+      "choix": [
+        "Une mise à jour d'un seul poids",
+        "Un passage complet sur les données d'entraînement",
+        "Un seul exemple traité",
+        "Une couche du réseau"
+      ],
+      "bonne": 1,
+      "explication": "Une époque, c'est quand le réseau a vu tous les exemples d'entraînement une fois. On en fait souvent des dizaines. Chaque époque contient plusieurs mises à jour, une par lot (batch)."
+    },
+    {
+      "id": "dl-027",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Qu'est-ce qu'un lot (batch) ?",
+      "choix": [
+        "Un petit groupe d'exemples traités ensemble",
+        "Le jeu de test",
+        "Un type de perte",
+        "Une couche cachée"
+      ],
+      "bonne": 0,
+      "explication": "On ne calcule pas le gradient sur un seul exemple (trop bruité) ni sur tout le jeu (trop lourd) : on le calcule sur un lot, par exemple 32 ou 128 exemples, puis on met à jour les poids."
+    },
+    {
+      "id": "dl-028",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel compromis entre un petit et un grand lot ?",
+      "choix": [
+        "Aucun compromis",
+        "Grand : toujours meilleur",
+        "Petit : plus précis ; grand : plus bruité",
+        "Petit : gradient bruité ; grand : plus de mémoire"
+      ],
+      "bonne": 3,
+      "explication": "Un petit lot donne des gradients plus bruités (ce qui peut aider à mieux généraliser) et tient en mémoire. Un grand lot est plus stable et exploite bien le GPU, mais demande plus de mémoire et peut généraliser un peu moins bien."
+    },
+    {
+      "id": "dl-029",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel optimiseur adapte le pas de chaque paramètre et est très utilisé par défaut ?",
+      "choix": [
+        "La validation croisée",
+        "k-means",
+        "Le dropout",
+        "Adam"
+      ],
+      "bonne": 3,
+      "explication": "Adam garde une moyenne des gradients récents (momentum) et de leur taille, et ajuste le pas de chaque poids. Il marche bien avec peu de réglages, ce qui en fait un choix par défaut courant. Le SGD simple utilise le même pas partout."
+    },
+    {
+      "id": "dl-030",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert le momentum dans un optimiseur ?",
+      "choix": [
+        "Réduire la taille du réseau",
+        "Normaliser les données",
+        "Choisir les hyperparamètres",
+        "Lisser les oscillations en gardant l'élan"
+      ],
+      "bonne": 3,
+      "explication": "Le momentum ajoute à chaque pas une fraction du pas précédent, comme une balle qui roule : les oscillations d'une direction à l'autre s'annulent, et l'on avance plus vite dans la bonne direction."
+    },
+    {
+      "id": "dl-031",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle activation en sortie pour prédire une probabilité binaire (oui ou non) ?",
+      "choix": [
+        "Aucun calcul",
+        "Un softmax sur 10 classes",
+        "ReLU",
+        "Une sigmoïde"
+      ],
+      "bonne": 3,
+      "explication": "La sigmoïde donne une valeur entre 0 et 1, interprétable comme la probabilité de la classe positive. ReLU n'est pas bornée, et softmax sert quand il y a plusieurs classes exclusives."
+    },
+    {
+      "id": "dl-032",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle activation en sortie pour prédire un prix ?",
+      "choix": [
+        "Aucune (sortie linéaire)",
+        "Une couche de dropout",
+        "Sigmoïde",
+        "Softmax"
+      ],
+      "bonne": 0,
+      "explication": "Un prix peut prendre n'importe quelle valeur : on laisse la dernière couche linéaire. Une sigmoïde bloquerait la sortie entre 0 et 1, et un softmax produirait des probabilités qui somment à 1."
+    },
+    {
+      "id": "dl-033",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que désigne le « dying ReLU » ?",
+      "choix": [
+        "Une perte qui explose",
+        "Des neurones bloqués à 0 qui n'apprennent plus",
+        "Un surapprentissage",
+        "Un manque de données"
+      ],
+      "bonne": 1,
+      "explication": "Si l'entrée d'un neurone ReLU est toujours négative, sa sortie et son gradient valent 0 : il ne se met plus à jour. Leaky ReLU garde une petite pente pour les valeurs négatives et évite ce blocage."
+    },
+    {
+      "id": "dl-034",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nz = np.array([1.0, 1.0, 2.0])\np = np.exp(z) / np.exp(z).sum()\nprint(p.argmax(),\n      round(float(p.sum()), 1))",
+      "choix": [
+        "0 1.0",
+        "2 2.0",
+        "1 1.0",
+        "2 1.0"
+      ],
+      "bonne": 3,
+      "explication": "Le softmax donne la plus grande probabilité au score le plus haut (indice 2), et ses sorties somment toujours à 1. On l'utilise en sortie d'une classification multiclasse.",
+      "pourquoi_faux": {
+        "1": "Les probabilités d'un softmax somment à 1, pas à 2."
+      }
+    },
+    {
+      "id": "dl-035",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import math\nprint(round(-math.log(0.5), 2),\n      round(-math.log(0.9), 2))",
+      "choix": [
+        "0.69 0.11",
+        "1.0 0.1",
+        "0.11 0.69",
+        "0.5 0.9"
+      ],
+      "bonne": 0,
+      "explication": "L'entropie croisée est -log(p), où p est la probabilité donnée à la bonne classe. Si le modèle donne 0.9, la perte est faible (0.11) ; s'il hésite à 0.5, elle est plus forte (0.69) ; elle explose quand p tend vers 0.",
+      "pourquoi_faux": {
+        "2": "C'est inversé : plus la probabilité de la bonne classe est élevée, plus la perte est faible."
+      }
+    },
+    {
+      "id": "dl-036",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "w = 3.0\nfor _ in range(2):\n    gradient = 2 * w\n    w = w - 0.1 * gradient\nprint(round(w, 2))",
+      "choix": [
+        "2.4",
+        "3.0",
+        "1.92",
+        "0.0"
+      ],
+      "bonne": 2,
+      "explication": "La perte est w², son gradient 2w. Premier pas : 3 - 0.1 × 6 = 2.4. Second pas : 2.4 - 0.1 × 4.8 = 1.92. Le poids se rapproche du minimum (0) en pas de plus en plus petits, car le gradient diminue.",
+      "pourquoi_faux": {
+        "0": "C'est la valeur après un seul pas ; la boucle en fait deux."
+      }
+    },
+    {
+      "id": "dl-037",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que fait le weight decay (régularisation L2) ?",
+      "choix": [
+        "Il pénalise les poids trop grands",
+        "Il supprime des neurones",
+        "Il augmente le taux d'apprentissage",
+        "Il mélange les données"
+      ],
+      "bonne": 0,
+      "explication": "Il ajoute à la perte une pénalité sur la taille des poids, ce qui les tire doucement vers zéro. Le réseau devient plus simple, et moins enclin à surapprendre."
+    },
+    {
+      "id": "dl-038",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pour classer des photos de chats, quelle augmentation de données est raisonnable ?",
+      "choix": [
+        "Mélanger les étiquettes",
+        "Supprimer les couleurs au hasard",
+        "Retournements, petites rotations, recadrages",
+        "Doubler les mêmes photos"
+      ],
+      "bonne": 2,
+      "explication": "L'augmentation crée de nouvelles variantes plausibles à partir des images existantes sans changer leur étiquette : un chat reste un chat quand on le retourne ou qu'on le recadre. Le réseau voit plus de variété et généralise mieux."
+    },
+    {
+      "id": "dl-039",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quelle augmentation est dangereuse pour reconnaître les chiffres 6 et 9 ?",
+      "choix": [
+        "Une rotation de 180°",
+        "Un petit zoom",
+        "Un peu de bruit",
+        "Un léger décalage"
+      ],
+      "bonne": 0,
+      "explication": "Une rotation de 180° transforme un 6 en 9 : l'étiquette ne serait plus valable. Une bonne augmentation doit préserver le sens de l'étiquette, ce qui dépend du problème.",
+      "pourquoi_faux": {
+        "3": "Un 6 décalé de quelques pixels reste un 6."
+      }
+    },
+    {
+      "id": "dl-040",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi mélanger les exemples à chaque époque ?",
+      "choix": [
+        "Pour augmenter le nombre d'exemples",
+        "Éviter que l'ordre des données biaise",
+        "Pour accélérer le GPU",
+        "Pour supprimer le dropout"
+      ],
+      "bonne": 1,
+      "explication": "Si les données sont triées (toutes les classes A, puis toutes les B), les lots sont déséquilibrés et le réseau « oublie » ce qu'il vient de voir. En mélangeant, chaque lot ressemble à l'ensemble des données."
+    },
+    {
+      "id": "dl-041",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "À quoi sert le gradient clipping ?",
+      "choix": [
+        "Augmenter la taille des lots",
+        "Supprimer les gradients inutiles",
+        "Accélérer le GPU",
+        "Éviter les pas énormes qui déstabilisent"
+      ],
+      "bonne": 3,
+      "explication": "On plafonne la norme du gradient. Cela évite qu'un lot atypique provoque un pas gigantesque qui détruit les poids : c'est classique avec les réseaux récurrents et les transformers."
+    },
+    {
+      "id": "dl-042",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi diminuer le taux d'apprentissage au fil de l'entraînement ?",
+      "choix": [
+        "Pour économiser la mémoire",
+        "Pour que le réseau oublie",
+        "Grands pas au début, réglages fins ensuite",
+        "Pour supprimer le surapprentissage"
+      ],
+      "bonne": 2,
+      "explication": "Au début, de grands pas progressent vite. Plus près du minimum, ils font osciller la perte autour de lui : on réduit progressivement le pas pour affiner la solution."
+    },
+    {
+      "id": "dl-043",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "À quoi servent les initialisations Xavier (Glorot) et He ?",
+      "choix": [
+        "Choisir le nombre de couches",
+        "Garder un signal d'échelle stable",
+        "Remplacer la normalisation des données",
+        "Éviter d'avoir un biais"
+      ],
+      "bonne": 1,
+      "explication": "Des poids trop petits ou trop grands font disparaître ou exploser le signal dans un réseau profond. Ces méthodes choisissent l'échelle des poids initiaux en fonction du nombre d'entrées, pour garder la variance stable. He est adaptée à ReLU."
+    },
+    {
+      "id": "dl-044",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi normaliser les variables d'entrée d'un réseau ?",
+      "choix": [
+        "Pour augmenter la taille du lot",
+        "Pour faciliter et accélérer l'optimisation",
+        "Pour éviter d'avoir un test",
+        "Pour supprimer les poids"
+      ],
+      "bonne": 1,
+      "explication": "Des variables d'échelles très différentes rendent le terrain de la perte étiré : la descente de gradient zigzague. Des entrées centrées et réduites donnent un entraînement plus stable et plus rapide."
+    },
+    {
+      "id": "dl-045",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Test de bon sens avant un long entraînement : que vérifier ?",
+      "choix": [
+        "Que le test est parfait",
+        "Que la perte vaut exactement 1",
+        "Que le GPU est chaud",
+        "Que le réseau peut mémoriser un tout petit jeu"
+      ],
+      "bonne": 3,
+      "explication": "Un réseau qui n'arrive pas à surapprendre 10 exemples a un bug (mauvaise perte, étiquettes, taux d'apprentissage...). On le vérifie en quelques secondes avant de lancer un entraînement qui durera des heures."
+    },
+    {
+      "id": "dl-046",
+      "type": "vrai-faux",
+      "niveau": 2,
+      "enonce": "Un réseau plus gros généralise toujours mieux qu'un petit réseau.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Un réseau plus grand peut mieux ajuster les données, mais aussi les mémoriser. Avec peu de données, un modèle plus petit ou régularisé fait souvent mieux. Ce qui compte, c'est le score de validation."
+    },
+    {
+      "id": "dl-047",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert le padding dans une convolution ?",
+      "choix": [
+        "Accélérer toujours le calcul",
+        "Normaliser l'image",
+        "Réduire le nombre de canaux",
+        "Garder la taille et mieux traiter les bords"
+      ],
+      "bonne": 3,
+      "explication": "Sans padding, l'image rétrécit à chaque convolution et les pixels des bords sont moins utilisés. En ajoutant une bordure de zéros, on préserve la taille de l'image et on donne autant d'importance aux bords."
+    },
+    {
+      "id": "dl-048",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "c_in, c_out, k = 3, 16, 3\npoids = k * k * c_in * c_out\nprint(poids + c_out)",
+      "choix": [
+        "448",
+        "432",
+        "16",
+        "144"
+      ],
+      "bonne": 0,
+      "explication": "Chaque filtre 3×3 voit les 3 canaux d'entrée : 3 × 3 × 3 = 27 poids. Il y a 16 filtres : 27 × 16 = 432 poids, plus un biais par filtre (16) : 448 paramètres au total. Ce nombre ne dépend pas de la taille de l'image.",
+      "pourquoi_faux": {
+        "1": "Il manque les 16 biais, un par filtre."
+      }
+    },
+    {
+      "id": "dl-049",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que détectent les premières couches d'un CNN, par rapport aux dernières ?",
+      "choix": [
+        "Toujours la même chose",
+        "Uniquement des couleurs",
+        "Bords et textures, puis formes et objets",
+        "Des objets entiers, puis des bords"
+      ],
+      "bonne": 2,
+      "explication": "Les premières couches repèrent des motifs simples (bords, coins, textures). Les suivantes les combinent en parties (yeux, roues), puis en objets entiers. C'est cette hiérarchie qui permet à un CNN de comprendre une image."
+    },
+    {
+      "id": "dl-050",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Qu'est-ce qu'une carte de caractéristiques (feature map) ?",
+      "choix": [
+        "La sortie d'un filtre appliqué à toute l'image",
+        "L'image d'entrée",
+        "Un jeu de test",
+        "Une liste des classes"
+      ],
+      "bonne": 0,
+      "explication": "En glissant un filtre sur l'image, on obtient une carte qui indique où ce motif est présent. Une couche avec 16 filtres produit 16 cartes de caractéristiques."
+    },
+    {
+      "id": "dl-051",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un max pooling 2×2 (pas de 2) sur une image 32×32 donne…",
+      "choix": [
+        "31 × 31",
+        "8 × 8",
+        "32 × 32",
+        "16 × 16"
+      ],
+      "bonne": 3,
+      "explication": "Chaque bloc de 2×2 pixels est remplacé par sa valeur maximale : la largeur et la hauteur sont divisées par 2. 32 × 32 devient 16 × 16, avec quatre fois moins de valeurs à traiter."
+    },
+    {
+      "id": "dl-052",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi donner à un CNN pré-entraîné le même prétraitement qu'à son entraînement ?",
+      "choix": [
+        "Il attend la même taille et la même échelle",
+        "Pour réduire le nombre de classes",
+        "Pour supprimer le transfer learning",
+        "Cela n'a aucune importance"
+      ],
+      "bonne": 0,
+      "explication": "Un modèle pré-entraîné a appris sur des images redimensionnées (par exemple 224 × 224) et normalisées d'une certaine façon. Des entrées différentes décalent les activations et dégradent les prédictions."
+    },
+    {
+      "id": "dl-053",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que fait une convolution 1×1 ?",
+      "choix": [
+        "Elle ne fait rien",
+        "Elle supprime les bords",
+        "Elle combine les canaux de chaque pixel",
+        "Elle réduit la taille de l'image"
+      ],
+      "bonne": 2,
+      "explication": "Avec un filtre 1×1, chaque pixel est traité seul : on mélange ses canaux (comme une couche dense appliquée à chaque pixel). C'est un moyen peu coûteux de changer le nombre de canaux."
+    },
+    {
+      "id": "dl-054",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "À quoi servent les connexions résiduelles d'un ResNet ?",
+      "choix": [
+        "Réduire la taille de l'image",
+        "Laisser passer le gradient en profondeur",
+        "Remplacer la perte",
+        "Supprimer le surapprentissage"
+      ],
+      "bonne": 1,
+      "explication": "Une connexion résiduelle ajoute l'entrée d'un bloc à sa sortie. Le gradient dispose d'un raccourci direct, ce qui limite sa disparition et permet d'entraîner des réseaux de dizaines ou centaines de couches."
+    },
+    {
+      "id": "dl-055",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Qu'apporte un réseau récurrent (RNN) pour une séquence ?",
+      "choix": [
+        "Une taille d'image fixe",
+        "Aucun apprentissage",
+        "Une mémoire de ce qui a été lu avant",
+        "Moins de paramètres que tout autre modèle"
+      ],
+      "bonne": 2,
+      "explication": "À chaque étape, un RNN combine l'entrée actuelle avec un état caché qui résume les étapes précédentes. Il peut ainsi traiter des séquences de longueur variable (texte, signaux)."
+    },
+    {
+      "id": "dl-056",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quel problème un LSTM atténue-t-il par rapport à un RNN simple ?",
+      "choix": [
+        "Les dépendances à longue distance oubliées",
+        "Le choix du taux d'apprentissage",
+        "La taille des images",
+        "Le manque de données"
+      ],
+      "bonne": 0,
+      "explication": "Dans un RNN simple, le gradient s'évanouit à travers de nombreuses étapes : le réseau oublie le début de la séquence. Les portes du LSTM contrôlent ce qu'on garde ou oublie, et laissent passer l'information sur de longues durées."
+    },
+    {
+      "id": "dl-057",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Qu'est-ce qu'un token pour un modèle de langage ?",
+      "choix": [
+        "Un exemple d'entraînement complet",
+        "Un mot de passe",
+        "Un morceau de texte (mot ou sous-mot)",
+        "Une couche du réseau"
+      ],
+      "bonne": 2,
+      "explication": "Le texte est découpé en unités (mots entiers ou morceaux de mots) que le modèle transforme en vecteurs. Un mot rare est souvent décomposé en plusieurs tokens."
+    },
+    {
+      "id": "dl-058",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pourquoi ajouter un encodage de position dans un transformer ?",
+      "choix": [
+        "L'attention seule ne connaît pas l'ordre des mots",
+        "Pour supprimer l'attention",
+        "Pour réduire la taille du modèle",
+        "Pour normaliser la perte"
+      ],
+      "bonne": 0,
+      "explication": "L'attention compare tous les mots entre eux sans notion d'ordre : « le chat mange la souris » et « la souris mange le chat » donneraient la même chose. L'encodage de position ajoute à chaque mot une information sur sa place."
+    },
+    {
+      "id": "dl-059",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Dans l'attention, que représentent la requête (Q), la clé (K) et la valeur (V) ?",
+      "choix": [
+        "Trois copies de la perte",
+        "Q cherche, K indexe, V est l'information récupérée",
+        "Les trois jeux train, validation, test",
+        "Trois couches de convolution"
+      ],
+      "bonne": 1,
+      "explication": "Chaque mot émet une requête (ce qu'il cherche), une clé (ce qu'il offre) et une valeur (son contenu). Le produit Q·K donne les poids d'attention, qui servent à moyenner les valeurs des autres mots."
+    },
+    {
+      "id": "dl-060",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi un transformer s'entraîne-t-il plus vite qu'un RNN ?",
+      "choix": [
+        "Il a moins de paramètres",
+        "Toutes les positions sont calculées en parallèle",
+        "Il ne lit que le dernier mot",
+        "Il n'utilise pas de gradient"
+      ],
+      "bonne": 1,
+      "explication": "Un RNN doit traiter les mots l'un après l'autre. Un transformer calcule l'attention pour toute la séquence en une fois, ce qui exploite à fond les GPU et permet d'entraîner de très gros modèles."
+    },
+    {
+      "id": "dl-061",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Quelle est la différence entre fine-tuning et prompt d'un grand modèle de langage ?",
+      "choix": [
+        "Le prompt modifie les poids",
+        "Fine-tuning : poids modifiés ; prompt : consignes",
+        "Aucune différence",
+        "Le fine-tuning n'utilise pas de données"
+      ],
+      "bonne": 1,
+      "explication": "Le prompt donne des instructions ou des exemples au modèle, sans rien changer à ses poids. Le fine-tuning continue l'entraînement sur nos données pour adapter le modèle durablement : plus coûteux, mais utile pour un style ou un domaine précis."
+    },
+    {
+      "id": "dl-062",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Qu'est-ce qu'une « hallucination » d'un modèle de langage ?",
+      "choix": [
+        "Une erreur de calcul du GPU",
+        "Une réponse plausible mais fausse",
+        "Un manque de mémoire",
+        "Une réponse trop courte"
+      ],
+      "bonne": 1,
+      "explication": "Un modèle génère le texte le plus probable, pas forcément vrai. Il peut inventer une source ou un chiffre avec aplomb. On limite le risque en lui fournissant des documents (RAG) et en vérifiant ses réponses."
+    },
+    {
+      "id": "dl-063",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quoi sert un autoencodeur ?",
+      "choix": [
+        "Remplacer la validation",
+        "Choisir les variables",
+        "Classer des images en 1 000 classes",
+        "Compresser puis reconstruire les données"
+      ],
+      "bonne": 3,
+      "explication": "Un autoencodeur apprend à représenter les données dans un espace plus petit, puis à les reconstruire. Une erreur de reconstruction élevée signale un exemple inhabituel : c'est une méthode de détection d'anomalies."
+    },
+    {
+      "id": "dl-064",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Comment fonctionne un GAN ?",
+      "choix": [
+        "Un seul réseau classe les images",
+        "Un générateur et un discriminateur s'affrontent",
+        "Il n'y a aucun entraînement",
+        "Deux modèles votent"
+      ],
+      "bonne": 1,
+      "explication": "Le générateur produit de fausses données, le discriminateur apprend à distinguer vrai et faux. À force de s'affronter, le générateur produit des exemples de plus en plus réalistes."
+    },
+    {
+      "id": "dl-065",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi entraîne-t-on les réseaux sur GPU plutôt que sur CPU ?",
+      "choix": [
+        "Calculs matriciels massivement parallèles",
+        "Un GPU choisit les hyperparamètres",
+        "Un GPU supprime le surapprentissage",
+        "Un GPU a plus de mémoire disque"
+      ],
+      "bonne": 0,
+      "explication": "Un réseau repose sur d'énormes multiplications de matrices, que les milliers de petits cœurs d'un GPU effectuent en parallèle. L'entraînement y est souvent des dizaines de fois plus rapide."
+    },
+    {
+      "id": "dl-066",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import torch\nx = torch.zeros(32, 3, 64, 64)\nprint(x.view(32, -1).shape)",
+      "verif": "manuel",
+      "choix": [
+        "torch.Size([96, 4096])",
+        "torch.Size([32, 12288])",
+        "torch.Size([32, 3, 4096])",
+        "torch.Size([32, 64])"
+      ],
+      "bonne": 1,
+      "explication": "view(32, -1) garde la dimension du lot (32) et aplatit le reste : 3 × 64 × 64 = 12 288 valeurs par image. C'est ce qu'on fait avant une couche dense, après les convolutions."
+    },
+    {
+      "id": "dl-067",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import torch.nn as nn\nc = nn.Conv2d(3, 16, 3)\nprint(c.weight.shape)",
+      "verif": "manuel",
+      "choix": [
+        "torch.Size([3, 3, 3])",
+        "torch.Size([16, 3, 3, 3])",
+        "torch.Size([16, 3])",
+        "torch.Size([3, 16, 3, 3])"
+      ],
+      "bonne": 1,
+      "explication": "Les poids d'une convolution ont la forme (canaux de sortie, canaux d'entrée, hauteur du filtre, largeur du filtre) : 16 filtres, chacun de 3 canaux et de taille 3×3. Soit 432 poids, plus 16 biais."
+    },
+    {
+      "id": "dl-068",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import torch\nx = torch.tensor(\n    3.0, requires_grad=True)\ny = x ** 2\ny.backward()\nprint(x.grad)",
+      "verif": "manuel",
+      "choix": [
+        "tensor(9.)",
+        "tensor(3.)",
+        "None",
+        "tensor(6.)"
+      ],
+      "bonne": 3,
+      "explication": "y = x², donc sa dérivée vaut 2x : 6 pour x = 3. backward() calcule ce gradient par rétropropagation et le stocke dans x.grad. C'est exactement ce que fait PyTorch pour chaque poids d'un réseau."
+    },
+    {
+      "id": "dl-069",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import torch\nimport torch.nn as nn\nlin = nn.Linear(10, 4)\nx = torch.zeros(5, 10)\nprint(lin(x).shape)",
+      "verif": "manuel",
+      "choix": [
+        "torch.Size([4, 5])",
+        "torch.Size([5, 10])",
+        "torch.Size([10, 4])",
+        "torch.Size([5, 4])"
+      ],
+      "bonne": 3,
+      "explication": "Une couche Linear(10, 4) transforme chaque vecteur de 10 valeurs en 4 valeurs. Pour un lot de 5 exemples, la sortie a la forme (5, 4) : la dimension du lot est conservée."
+    },
+    {
+      "id": "dl-070",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pourquoi appeler optimizer.zero_grad() à chaque pas d'entraînement ?",
+      "choix": [
+        "Pour vider la mémoire GPU",
+        "Pour changer le taux d'apprentissage",
+        "Les gradients s'accumulent d'un pas à l'autre",
+        "Pour réinitialiser les poids"
+      ],
+      "bonne": 2,
+      "explication": "Par défaut, backward() ajoute les nouveaux gradients à ceux déjà stockés. Sans remise à zéro, chaque pas utiliserait la somme des gradients de tous les lots précédents, ce qui fausserait l'apprentissage."
     }
   ]
 }

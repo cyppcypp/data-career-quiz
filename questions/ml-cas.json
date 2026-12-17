@@ -711,6 +711,1244 @@
       "pourquoi_faux": {
         "3": "Le test ne serait plus indépendant : le score devient trompeur."
       }
+    },
+    {
+      "id": "cas-046",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Dans un sondage, les plus hauts revenus refusent plus souvent de répondre. Quel est le risque ?",
+      "choix": [
+        "Les manquants sont biaisés, pas aléatoires",
+        "Les revenus faibles disparaissent",
+        "Le sondage devient plus précis",
+        "Aucun : l'absence est toujours aléatoire"
+      ],
+      "bonne": 0,
+      "explication": "Quand l'absence dépend de la valeur elle-même, supprimer les lignes ou imputer la moyenne sous-estime les hauts revenus. On garde un indicateur « manquant » et on garde en tête que l'échantillon est biaisé."
+    },
+    {
+      "id": "cas-047",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Pourquoi ne peut-on pas calculer la moyenne de cette colonne telle quelle ?",
+      "donnees": "prix\n1200,50 €\n89 €\n2 340,00 €",
+      "choix": [
+        "La moyenne n'existe pas pour des prix",
+        "Le symbole € est interdit en Python",
+        "Il y a trop de lignes",
+        "Ce sont des textes, à convertir en nombres"
+      ],
+      "bonne": 3,
+      "explication": "Les prix sont stockés en texte, avec le symbole €, une virgule décimale et des espaces. On retire le symbole et les espaces, on remplace la virgule par un point, puis on convertit en nombre."
+    },
+    {
+      "id": "cas-048",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Comment préparer cette colonne avant de modéliser ?",
+      "donnees": "abonne\noui\nOui\nO\n1\nyes",
+      "choix": [
+        "La supprimer",
+        "Tout ramener à deux valeurs, 1 et 0",
+        "La laisser telle quelle",
+        "La trier par ordre alphabétique"
+      ],
+      "bonne": 1,
+      "explication": "« oui », « Oui », « O », « 1 » et « yes » veulent tous dire la même chose, mais un ordinateur les voit comme cinq valeurs. On les regroupe en deux valeurs (1 et 0) avant d'entraîner un modèle."
+    },
+    {
+      "id": "cas-049",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Comment repérer les doublons malgré des noms écrits différemment ?",
+      "donnees": "nom           email\nJean Dupont   jd@mail.com\nDUPONT Jean   jd@mail.com\nMarie Lef.    ml@mail.com",
+      "choix": [
+        "Comparer les noms lettre par lettre",
+        "Ne garder que les noms en majuscules",
+        "S'appuyer sur une clé stable, comme l'email",
+        "Supprimer la colonne nom"
+      ],
+      "bonne": 2,
+      "explication": "Un identifiant fiable (email, numéro de client) vaut mieux qu'un nom saisi à la main. Sans clé, il faut d'abord normaliser (minuscules, ordre des mots) ou utiliser une correspondance approximative."
+    },
+    {
+      "id": "cas-050",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Que penser de la colonne « pays » pour un modèle ?",
+      "donnees": "pays    age  revenu\nFrance  34   2400\nFrance  29   3100\nFrance  41   2800",
+      "choix": [
+        "Elle n'apporte rien : tout le monde est pareil",
+        "C'est la cible",
+        "Elle est essentielle",
+        "Elle doit être multipliée"
+      ],
+      "bonne": 0,
+      "explication": "Une colonne qui ne prend qu'une seule valeur ne permet de distinguer aucune ligne : le modèle ne peut rien en tirer. On la retire sans perte."
+    },
+    {
+      "id": "cas-051",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle ligne est incohérente ?",
+      "donnees": "commande    livraison\n2026-03-02  2026-03-05\n2026-03-04  2026-03-01\n2026-03-10  2026-03-12",
+      "choix": [
+        "La 2e : livrée avant d'être commandée",
+        "Aucune",
+        "La 3e : 2 jours de délai",
+        "La 1re : 3 jours de délai"
+      ],
+      "bonne": 0,
+      "explication": "Une livraison ne peut pas précéder la commande : c'est une erreur de saisie ou une inversion de colonnes. Les règles entre colonnes (date de fin après date de début, etc.) font partie du contrôle qualité."
+    },
+    {
+      "id": "cas-052",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que faire de la valeur « trente » dans cette colonne d'âges ?",
+      "donnees": "age\n34\ntrente\n41\n29",
+      "choix": [
+        "Supprimer tout le tableau",
+        "La laisser dans la colonne numérique",
+        "La convertir en 30 ou la traiter comme manquante",
+        "Calculer la moyenne en incluant le texte"
+      ],
+      "bonne": 2,
+      "explication": "Un seul texte rend toute la colonne illisible pour le calcul. On convertit en nombre en forçant : ce qui n'est pas convertible devient une valeur manquante (NaN), qu'on corrige à la main ou qu'on impute ensuite."
+    },
+    {
+      "id": "cas-053",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Avec la règle de l'IQR (1,5 × l'écart interquartile), quelle valeur est aberrante ?",
+      "donnees": "valeurs : 10 11 12 12 13 90\nQ1 = 11.25      Q3 = 12.75",
+      "choix": [
+        "10 et 90",
+        "Seulement 90",
+        "Toutes sauf 12",
+        "Aucune"
+      ],
+      "bonne": 1,
+      "explication": "L'IQR vaut 12.75 - 11.25 = 1.5. Les bornes sont 11.25 - 2.25 = 9.0 et 12.75 + 2.25 = 15.0 : seul 90 sort de l'intervalle. 10 est dedans, donc normal. La règle repère des candidats : on vérifie ensuite si ce sont des erreurs."
+    },
+    {
+      "id": "cas-054",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Le prix des maisons est très asymétrique (quelques villas très chères). Que tester pour la cible ?",
+      "choix": [
+        "Supprimer toutes les villas",
+        "Prédire le prix en texte",
+        "Prédire le logarithme du prix",
+        "Passer en classification obligatoire"
+      ],
+      "bonne": 2,
+      "explication": "Le logarithme rapproche les très gros prix du reste et rend les erreurs proportionnelles (en pourcentage plutôt qu'en euros). On prédit log(prix), puis on revient au prix avec l'exponentielle."
+    },
+    {
+      "id": "cas-055",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pour compter les ventes par jour en France, que faut-il vérifier ?",
+      "donnees": "ts_utc            achats\n2026-03-02 23:30  12\n2026-03-03 00:15  9",
+      "choix": [
+        "Le fuseau horaire des horodatages",
+        "La couleur des colonnes",
+        "Le nombre de décimales",
+        "Le nom du fichier"
+      ],
+      "bonne": 0,
+      "explication": "Un achat à 23:30 UTC le 2 mars est à 00:30 le 3 mars à Paris (heure d'hiver). Sans convertir le fuseau, les ventes sont comptées sur le mauvais jour, et les variables d'heure sont décalées."
+    },
+    {
+      "id": "cas-056",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que remarques-tu dans ces coordonnées de villes françaises ?",
+      "donnees": "ville   lat    lon\nParis   48.85  2.35\nLyon    4.83   45.76\nNice    43.70  7.26",
+      "choix": [
+        "Nice : latitude trop élevée",
+        "Paris : valeurs impossibles",
+        "Rien d'anormal",
+        "Lyon : latitude et longitude semblent inversées"
+      ],
+      "bonne": 3,
+      "explication": "La France métropolitaine est entre environ 41 et 51 degrés de latitude, et entre -5 et 10 de longitude. Lyon (lat 4.83, lon 45.76) est donc inversée. On le détecte en vérifiant les plages de valeurs plausibles."
+    },
+    {
+      "id": "cas-057",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "On entraîne un modèle de crédit uniquement sur les demandes déjà acceptées. Quel est le piège ?",
+      "choix": [
+        "Il y a trop de données",
+        "Les clients acceptés sont trop récents",
+        "Le modèle sera trop simple",
+        "On ne voit jamais ce que valent les refusés"
+      ],
+      "bonne": 3,
+      "explication": "C'est un biais de sélection : sans données sur les clients refusés, le modèle ne peut pas savoir s'ils auraient remboursé. Il peut aussi échouer quand on l'applique à toute la population de demandeurs."
+    },
+    {
+      "id": "cas-058",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "5 % des étiquettes de ton jeu sont fausses. Quel est l'effet probable ?",
+      "choix": [
+        "Aucun effet",
+        "Le modèle atteint 105 %",
+        "Score plafonné, et risque de mémoriser les erreurs",
+        "Seul le jeu de test est touché"
+      ],
+      "bonne": 2,
+      "explication": "Avec des étiquettes bruitées, aucun modèle ne peut atteindre 100 % et un modèle très souple apprend les erreurs par cœur. Le jeu de test fausse aussi la mesure. On corrige les étiquettes (au moins un échantillon) ou on régularise."
+    },
+    {
+      "id": "cas-059",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que faire de la valeur « inf » dans cette colonne ?",
+      "donnees": "depense  visites  panier_moyen\n120      4        30\n0        0        inf\n45       3        15",
+      "choix": [
+        "La multiplier",
+        "Traiter le cas visites = 0 avant de diviser",
+        "La garder : un modèle sait la lire",
+        "La remplacer par 999999"
+      ],
+      "bonne": 1,
+      "explication": "« inf » vient d'une division par zéro. La plupart des modèles refusent ou plantent, et 999999 serait une valeur magique. On décide selon le métier (manquant, 0, ou variable à part) et on le fait avant de diviser."
+    },
+    {
+      "id": "cas-060",
+      "type": "vrai-faux",
+      "niveau": 1,
+      "enonce": "Un tableau sans aucune valeur manquante est forcément un bon jeu de données.",
+      "choix": [
+        "Vrai",
+        "Faux"
+      ],
+      "bonne": 1,
+      "explication": "Il peut quand même contenir des erreurs, des doublons, des biais, de mauvaises étiquettes ou des fuites de cible. Aucune valeur manquante est un bon début, pas une garantie."
+    },
+    {
+      "id": "cas-061",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Pour la variable « mois » (1 à 12), quel problème pose le nombre brut ?",
+      "choix": [
+        "Décembre (12) paraît très loin de janvier (1)",
+        "Le nombre est toujours trop petit",
+        "Les mois sont négatifs",
+        "Il y a 13 valeurs"
+      ],
+      "bonne": 0,
+      "explication": "Le calendrier est cyclique : décembre est juste à côté de janvier. On encode donc le mois avec un sinus et un cosinus, ou en one-hot, pour que le modèle voie cette proximité."
+    },
+    {
+      "id": "cas-062",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Tu remplaces chaque ville par son taux moyen de départs, calculé sur TOUTES les lignes. Problème ?",
+      "choix": [
+        "Cela supprime les villes rares",
+        "Aucun problème",
+        "La cible fuit dans la variable",
+        "Le calcul est trop lent"
+      ],
+      "bonne": 2,
+      "explication": "Chaque ligne contribue à la moyenne de sa propre ville : la variable contient une part de la réponse, surtout pour les villes rares. On calcule cet encodage sur les plis d'entraînement seulement, avec lissage ou validation croisée interne."
+    },
+    {
+      "id": "cas-063",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que faire des catégories C et D ?",
+      "donnees": "produit  nb_lignes\nA        4500\nB        3200\nC        2\nD        1",
+      "choix": [
+        "Les supprimer du jeu",
+        "Les regrouper dans « autre »",
+        "Les doubler",
+        "Rien : tout va bien"
+      ],
+      "bonne": 1,
+      "explication": "Une catégorie vue 1 ou 2 fois ne permet rien d'apprendre de fiable. On regroupe les modalités rares dans « autre » : moins de colonnes, moins de bruit, et une règle claire pour les futures catégories inconnues."
+    },
+    {
+      "id": "cas-064",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "12 % des salaires manquent, et ces clients partent plus souvent. Que faire en plus de l'imputation ?",
+      "choix": [
+        "Ajouter une colonne 0/1 « salaire manquant »",
+        "Inverser la cible",
+        "Ne rien ajouter",
+        "Supprimer la colonne"
+      ],
+      "bonne": 0,
+      "explication": "Le fait que la valeur manque peut lui-même être informatif. Après l'imputation, on garde un indicateur 0/1 : le modèle peut ainsi apprendre que « pas de salaire renseigné » se comporte différemment."
+    },
+    {
+      "id": "cas-065",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "La fréquentation d'un métro dépend de l'heure, mais autrement le week-end. Que peut aider ?",
+      "choix": [
+        "Supprimer l'heure",
+        "Prendre la moyenne de chaque colonne",
+        "Mettre l'heure en texte",
+        "Une variable qui combine heure et type de jour"
+      ],
+      "bonne": 3,
+      "explication": "L'effet de l'heure change selon le jour : c'est une interaction. Les arbres la trouvent seuls, alors qu'une régression linéaire a besoin qu'on la construise (par exemple heure × week-end)."
+    },
+    {
+      "id": "cas-066",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quelle variable construite capture le mieux l'intérêt d'un visiteur ?",
+      "donnees": "visiteur  nb_achats  nb_visites\nA         2          4\nB         2          200",
+      "choix": [
+        "nb_achats + nb_visites",
+        "nb_achats / nb_visites",
+        "L'identifiant du visiteur",
+        "nb_visites au carré"
+      ],
+      "bonne": 1,
+      "explication": "Un taux de conversion compare les achats aux visites : un visiteur qui achète 2 fois en 4 visites est différent d'un qui achète 2 fois en 200. Un ratio apporte une information que les deux colonnes seules ne donnent pas."
+    },
+    {
+      "id": "cas-067",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Avec des valeurs extrêmes, quel changement d'échelle est le plus stable ?",
+      "choix": [
+        "Ajouter 1 à chaque valeur",
+        "Diviser par la valeur maximale",
+        "RobustScaler (médiane et IQR)",
+        "Ne rien faire, même pour un KNN"
+      ],
+      "bonne": 2,
+      "explication": "La moyenne, l'écart type et le maximum sont tirés par les extrêmes : avec un seul point énorme, tous les autres se retrouvent écrasés. La médiane et l'écart interquartile y sont peu sensibles.",
+      "pourquoi_faux": {
+        "1": "Un seul point énorme écraserait toutes les autres valeurs vers zéro."
+      }
+    },
+    {
+      "id": "cas-068",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pour classer des tickets de support par thème, comment transformer le texte ?",
+      "choix": [
+        "Compter les lettres",
+        "Remplacer chaque mot par son numéro de ligne",
+        "TF-IDF ou embeddings",
+        "Supprimer le texte"
+      ],
+      "bonne": 2,
+      "explication": "Un modèle a besoin de nombres. TF-IDF pèse les mots utiles d'un document ; les embeddings donnent des vecteurs qui rapprochent les sens. Un numéro de ligne n'a aucun lien avec le sens du mot."
+    },
+    {
+      "id": "cas-069",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Prédire un temps de livraison, avec des relations non linéaires (heure, météo, distance). Un bon candidat ?",
+      "choix": [
+        "Une moyenne par colonne",
+        "Une régression logistique",
+        "Un gradient boosting",
+        "k-means"
+      ],
+      "bonne": 2,
+      "explication": "Le gradient boosting capture des relations non linéaires et des interactions sans qu'on les décrive. k-means ne prédit pas, et une régression logistique classe au lieu de prédire une durée."
+    },
+    {
+      "id": "cas-070",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Proposer des produits proches d'un produit donné, à partir de leurs descriptions. Quelle idée ?",
+      "choix": [
+        "Prédire le prix",
+        "Régression linéaire du nom",
+        "Comparer des embeddings par similarité",
+        "Un arbre sur l'identifiant"
+      ],
+      "bonne": 2,
+      "explication": "On transforme chaque description en vecteur (embedding), puis on cherche les vecteurs les plus proches (similarité cosinus). Le principe est le même que celui des k plus proches voisins."
+    },
+    {
+      "id": "cas-071",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "10 millions de lignes, des milliers de variables creuses, une réponse en quelques millisecondes. Un candidat solide ?",
+      "choix": [
+        "Une régression logistique",
+        "Un transformer de 1 milliard de paramètres",
+        "k plus proches voisins",
+        "Une forêt de 5 000 arbres profonds"
+      ],
+      "bonne": 0,
+      "explication": "La régression logistique s'entraîne vite sur des données creuses et prédit en quelques opérations. Les k plus proches voisins devraient garder et parcourir toutes les données à chaque prédiction.",
+      "pourquoi_faux": {
+        "2": "Chaque prédiction obligerait à comparer avec 10 millions de lignes : trop lent."
+      }
+    },
+    {
+      "id": "cas-072",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Tu as 36 points mensuels de ventes. Quel premier modèle ?",
+      "choix": [
+        "Un réseau de 20 couches",
+        "Un CNN",
+        "Une baseline saisonnière, puis un modèle simple",
+        "k-means"
+      ],
+      "bonne": 2,
+      "explication": "Avec 36 points, un modèle complexe n'a rien à apprendre. On commence par une baseline (la valeur du même mois l'an dernier) puis un modèle simple (lissage exponentiel, ARIMA) qu'on doit battre."
+    },
+    {
+      "id": "cas-073",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Beaucoup d'hyperparamètres à régler, peu de temps de calcul. Quelle approche ?",
+      "choix": [
+        "Régler sur le jeu de test",
+        "Toutes les combinaisons possibles",
+        "Des valeurs choisies sans évaluer",
+        "Une recherche aléatoire"
+      ],
+      "bonne": 3,
+      "explication": "À budget égal, une recherche aléatoire essaie plus de valeurs différentes pour chaque hyperparamètre qu'une grille : souvent un bon réglage est trouvé plus vite, car quelques paramètres comptent surtout."
+    },
+    {
+      "id": "cas-074",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "1 000 photos de fleurs en 5 espèces, sans GPU puissant. Que faire ?",
+      "choix": [
+        "Entraîner un gros CNN depuis zéro",
+        "CNN pré-entraîné + modèle simple dessus",
+        "Une régression linéaire sur les pixels",
+        "k-means"
+      ],
+      "bonne": 1,
+      "explication": "Un CNN pré-entraîné transforme chaque photo en un vecteur de caractéristiques utiles. On entraîne seulement un petit modèle (régression logistique) dessus : rapide, et efficace avec peu de photos."
+    },
+    {
+      "id": "cas-075",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Classer 5 000 e-mails en 4 catégories. Quelle baseline rapide ?",
+      "choix": [
+        "Un CNN sur les pixels",
+        "k-means sans étiquettes",
+        "Un modèle de langue entraîné depuis zéro",
+        "TF-IDF + régression logistique"
+      ],
+      "bonne": 3,
+      "explication": "TF-IDF avec une régression logistique s'entraîne en secondes et est souvent très correct. Elle donne une référence, que des modèles plus lourds devront battre pour justifier leur coût."
+    },
+    {
+      "id": "cas-076",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Un modèle est 1 % plus précis mais 50 fois plus lent. Que décider ?",
+      "choix": [
+        "Toujours prendre le plus précis",
+        "Ignorer le temps de réponse",
+        "Toujours prendre le plus rapide",
+        "Mettre le gain en regard du coût et du délai"
+      ],
+      "bonne": 3,
+      "explication": "Le bon modèle est celui qui sert le besoin : 1 % de précision vaut parfois des millions, parfois rien. On compare le gain métier au coût de calcul, au délai de réponse et à la maintenance."
+    },
+    {
+      "id": "cas-077",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Il y a 3 % de positifs. Pourquoi stratifier le découpage train/test ?",
+      "choix": [
+        "Accélérer l'entraînement",
+        "Augmenter le nombre de positifs",
+        "Garder la même part de positifs dans chaque jeu",
+        "Mélanger les colonnes"
+      ],
+      "bonne": 2,
+      "explication": "Avec une classe rare, un découpage au hasard peut mettre presque tous les positifs d'un côté. La stratification garde environ 3 % de positifs dans le train et dans le test (stratify=y)."
+    },
+    {
+      "id": "cas-078",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Prévoir les ventes de la semaine suivante. Quelle validation croisée ?",
+      "choix": [
+        "Des plis tirés au hasard",
+        "Des plis chronologiques (TimeSeriesSplit)",
+        "Des plis par ordre alphabétique",
+        "Aucune validation"
+      ],
+      "bonne": 1,
+      "explication": "Les plis aléatoires utiliseraient le futur pour prédire le passé. Avec TimeSeriesSplit, chaque pli s'entraîne sur le passé et valide sur la période qui suit : comme en situation réelle."
+    },
+    {
+      "id": "cas-079",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Le modèle annonce 90 % de chances, mais en réalité c'est vrai 60 % du temps. Quel est le problème ?",
+      "donnees": "proba prédite   part réelle\n0.1             0.10\n0.5             0.30\n0.9             0.60",
+      "choix": [
+        "Fuite de données",
+        "Valeurs manquantes",
+        "Le modèle manque d'époques",
+        "Calibration : probabilités trop optimistes"
+      ],
+      "bonne": 3,
+      "explication": "Un modèle calibré dit « 90 % » et a raison 9 fois sur 10. Ici, ses probabilités sont trop confiantes. On les recalibre (régression isotonique, Platt) si l'on s'en sert pour décider ou chiffrer un risque."
+    },
+    {
+      "id": "cas-080",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Rater un cas coûte 500 €, une fausse alerte 10 €. Que faire du seuil de décision ?",
+      "choix": [
+        "Le laisser à 0.5 par principe",
+        "Le tirer au hasard",
+        "L'abaisser pour déclencher plus d'alertes",
+        "Le monter à 0.9"
+      ],
+      "bonne": 2,
+      "explication": "Une alerte vaut la peine si p × 500 > (1 - p) × 10, soit p > 10 / 510 ≈ 0.02. Le seuil optimal est donc très bas : on accepte beaucoup de fausses alertes, car elles coûtent peu."
+    },
+    {
+      "id": "cas-081",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Ton modèle prévoit les ventes avec 15 % d'erreur. Prédire « comme hier » donne 12 %. Que conclure ?",
+      "choix": [
+        "La baseline triche",
+        "Le modèle ne bat pas une baseline triviale",
+        "Le modèle est excellent",
+        "Le test est faux"
+      ],
+      "bonne": 1,
+      "explication": "Une erreur plus grande qu'une règle simple signifie que le modèle n'apporte rien (ou est mal construit). C'est justement la raison d'être des baselines : elles évitent de se féliciter d'un modèle qui ne vaut pas plus qu'une règle simple."
+    },
+    {
+      "id": "cas-082",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Le modèle B a +2 points d'AUC hors ligne. Comment mesurer son vrai impact ?",
+      "choix": [
+        "Un test A/B en conditions réelles",
+        "Supposer qu'il est meilleur",
+        "Regarder l'AUC d'entraînement",
+        "Réentraîner le modèle A"
+      ],
+      "bonne": 0,
+      "explication": "Un meilleur score hors ligne ne garantit pas un meilleur résultat métier (clics, ventes, satisfaction). Un test A/B compare A et B sur des utilisateurs réels, avec un vrai indicateur d'impact."
+    },
+    {
+      "id": "cas-083",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Comment détecter une dérive des données en production ?",
+      "choix": [
+        "Attendre les plaintes",
+        "Comparer entrées actuelles et entraînement",
+        "Regarder la taille du fichier du modèle",
+        "Réentraîner sans rien surveiller"
+      ],
+      "bonne": 1,
+      "explication": "On compare régulièrement les variables d'entrée aujourd'hui avec celles du jeu d'entraînement (moyennes, histogrammes, tests statistiques) et on surveille la performance dès que les vraies réponses sont connues."
+    },
+    {
+      "id": "cas-084",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Une erreur de 10 k€ n'a pas la même gravité sur un bien à 100 k€ ou à 1 M€. Quelle métrique ?",
+      "choix": [
+        "Le R² seul",
+        "L'accuracy",
+        "Une erreur relative (MAPE)",
+        "Le nombre de lignes"
+      ],
+      "bonne": 2,
+      "explication": "Le MAPE mesure l'erreur en pourcentage du vrai prix : 10 k€ d'erreur représentent 10 % d'un bien à 100 k€, mais 1 % d'un bien à 1 M€. Il reflète mieux la gravité réelle quand les prix sont très étalés."
+    },
+    {
+      "id": "cas-085",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Tu as testé 200 variantes et gardé la meilleure (CV 0.91). Pourquoi ce score est-il optimiste ?",
+      "choix": [
+        "Choisir le maximum de nombreux essais le gonfle",
+        "Il n'est pas optimiste",
+        "200 est un nombre pair",
+        "La validation croisée est interdite"
+      ],
+      "bonne": 0,
+      "explication": "Parmi 200 modèles, certains ont de bons scores par hasard : le meilleur est en partie chanceux. Pour estimer la vraie performance, on la mesure sur un jeu de test mis de côté et utilisé une seule fois, à la fin."
+    },
+    {
+      "id": "cas-086",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Cette régression logistique prédit « parti » (variables normalisées). Que dit-elle ?",
+      "donnees": "variable     coef\nanciennete   -0.80\nnb_reclam    +1.20\nage          +0.05",
+      "choix": [
+        "Aucune variable ne compte",
+        "L'ancienneté augmente le risque",
+        "L'âge est la variable la plus forte",
+        "Plus de réclamations, plus de risque de départ"
+      ],
+      "bonne": 3,
+      "explication": "Un coefficient positif pousse vers « parti » : nb_reclam (+1.20) augmente le risque. Le coefficient de l'ancienneté est négatif (-0.80) : plus on est ancien, moins on part. L'âge (+0.05) pèse très peu. On ne compare des coefficients que si les variables sont à la même échelle."
+    },
+    {
+      "id": "cas-087",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Voici l'importance des variables d'une forêt. Que peut-on affirmer ?",
+      "donnees": "variable     importance\nnb_reclam    0.45\nanciennete   0.30\nage          0.15\nville        0.10",
+      "choix": [
+        "L'âge est inutile",
+        "ville ne sert à rien",
+        "nb_reclam aide le plus le modèle à prédire",
+        "nb_reclam cause le départ"
+      ],
+      "bonne": 2,
+      "explication": "L'importance dit combien le modèle s'appuie sur chaque variable pour prédire, pas qu'elle cause le résultat. ville (0.10) et âge (0.15) ne sont pas nuls : ils servent un peu, même s'ils sont moins utiles que nb_reclam."
+    },
+    {
+      "id": "cas-088",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Combien de composantes garder pour conserver environ 90 % de la variance ?",
+      "donnees": "composante  variance cumulée\n1           0.55\n2           0.78\n3           0.91\n4           0.97\n5           1.00",
+      "choix": [
+        "1",
+        "5",
+        "3",
+        "2"
+      ],
+      "bonne": 2,
+      "explication": "La variance cumulée atteint 0.91 avec 3 composantes. Avec 2, on n'a que 0.78 ; avec 5, on garde tout mais on ne réduit plus rien. On choisit le plus petit nombre de composantes qui atteint le seuil voulu."
+    },
+    {
+      "id": "cas-089",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel k choisir avec la méthode du coude ?",
+      "donnees": "k    inertie\n1    1000\n2    420\n3    180\n4    160\n5    150",
+      "choix": [
+        "1",
+        "3",
+        "5",
+        "2"
+      ],
+      "bonne": 1,
+      "explication": "L'inertie chute fortement de k = 1 à 3 (de 1000 à 180), puis très peu ensuite (160, 150) : le « coude » est à k = 3. Au-delà, ajouter des groupes ne rend presque pas les groupes plus compacts."
+    },
+    {
+      "id": "cas-090",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que montrent ces erreurs (prédit - réel) d'un modèle de prix ?",
+      "donnees": "prix réel  prédit  erreur\n80         95      +15\n120        130     +10\n900        820     -80\n1500       1300    -200",
+      "choix": [
+        "Un modèle parfait",
+        "Des erreurs parfaitement aléatoires",
+        "Un biais lié au prix : relation mal captée",
+        "Un jeu de test trop petit"
+      ],
+      "bonne": 2,
+      "explication": "Le modèle surestime les prix bas (+15, +10) et sous-estime les prix hauts (-80, -200) : les erreurs suivent le prix, elles ne sont pas aléatoires. Il manque une relation (non linéaire, ou une variable). Tracer les erreurs en fonction de la prédiction révèle ce défaut."
+    },
+    {
+      "id": "cas-091",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle profondeur d'arbre choisir ?",
+      "donnees": "profondeur  train  valid\n2           0.70   0.68\n5           0.85   0.82\n10          0.97   0.80\n20          1.00   0.74",
+      "choix": [
+        "10",
+        "5",
+        "20",
+        "2"
+      ],
+      "bonne": 1,
+      "explication": "On choisit selon la validation, pas l'entraînement : elle est la meilleure à la profondeur 5 (0.82). À 20, le train atteint 1.00 mais la validation tombe à 0.74 : c'est du surapprentissage. À 2, le modèle est trop simple."
+    },
+    {
+      "id": "cas-092",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "On veut trouver au moins 90 % des cas. Quel seuil choisir ?",
+      "donnees": "seuil  rappel  précision\n0.2    0.95    0.30\n0.5    0.80    0.60\n0.8    0.40    0.90",
+      "choix": [
+        "0.5",
+        "0.8",
+        "Aucun des trois",
+        "0.2"
+      ],
+      "bonne": 3,
+      "explication": "Le rappel est la part des vrais cas trouvés : seul le seuil 0.2 le fait dépasser 0.90 (0.95). On paie ce choix par une précision basse (0.30) : beaucoup de fausses alertes. C'est le compromis habituel entre rappel et précision."
+    },
+    {
+      "id": "cas-093",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle est la précision de ce modèle (la classe positive est la fraude) ?",
+      "donnees": "        prédit +  prédit -\nvrai +  30        20\nvrai -  10        940",
+      "choix": [
+        "0.75",
+        "0.60",
+        "0.97",
+        "0.50"
+      ],
+      "bonne": 0,
+      "explication": "Précision = vrais positifs / (vrais positifs + faux positifs) = 30 / (30 + 10) = 0.75. Le rappel serait 30 / 50 = 0.60 et l'accuracy 970 / 1000 = 0.97, un chiffre flatteur car les vrais négatifs dominent.",
+      "pourquoi_faux": {
+        "1": "C'est le rappel : 30 / (30 + 20).",
+        "2": "C'est l'accuracy, dopée par les 940 vrais négatifs."
+      }
+    },
+    {
+      "id": "cas-094",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Détecter des fraudes qu'on ne veut surtout pas laisser passer. Quel modèle ?",
+      "donnees": "modèle  précision  rappel\nA       0.90       0.30\nB       0.60       0.80",
+      "choix": [
+        "Aucun des deux",
+        "Identiques",
+        "A : meilleure précision",
+        "B : meilleur rappel"
+      ],
+      "bonne": 3,
+      "explication": "Quand rater un cas coûte cher, on privilégie le rappel : B trouve 80 % des fraudes contre 30 % pour A. A fait peu de fausses alertes (précision 0.90), mais laisse passer 70 % des fraudes."
+    },
+    {
+      "id": "cas-095",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que suggère l'écart entre MAE et RMSE pour le modèle B ?",
+      "donnees": "modèle  MAE   RMSE\nA       4.0   4.2\nB       3.5   9.0",
+      "choix": [
+        "Rien du tout",
+        "Un modèle parfait",
+        "Des erreurs régulières",
+        "Quelques très grosses erreurs"
+      ],
+      "bonne": 3,
+      "explication": "Le RMSE met les erreurs au carré : il grimpe dès qu'il existe quelques erreurs très grandes. B a un MAE meilleur mais un RMSE bien pire : il se trompe peu en général, mais très fort de temps en temps."
+    },
+    {
+      "id": "cas-096",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel taux d'apprentissage choisir ?",
+      "donnees": "taux     perte finale\n1.0      NaN\n0.1      0.42\n0.01     0.31\n0.0001   0.89",
+      "choix": [
+        "0.01",
+        "0.1",
+        "0.0001",
+        "1.0"
+      ],
+      "bonne": 0,
+      "explication": "0.01 donne la plus petite perte finale (0.31). À 1.0, l'entraînement a divergé (NaN) ; 0.1 est correct mais moins bon ; 0.0001 est trop petit : le réseau n'a pas assez progressé."
+    },
+    {
+      "id": "cas-097",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Quelle accuracy obtient un modèle qui répond toujours « normal » ?",
+      "donnees": "classe   lignes\nnormal   9800\nfraude   200",
+      "choix": [
+        "100 %",
+        "98 %",
+        "50 %",
+        "2 %"
+      ],
+      "bonne": 1,
+      "explication": "Il a raison sur les 9 800 cas normaux sur 10 000 : 98 %. Il ne détecte aucune des 200 fraudes. C'est pour ça que l'accuracy est trompeuse quand une classe domine."
+    },
+    {
+      "id": "cas-098",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Les scores d'entraînement et de validation sont proches mais bas, et stagnent. Que faire ?",
+      "donnees": "lignes  train  valid\n100     0.62   0.58\n1000    0.64   0.61\n10000   0.65   0.63",
+      "choix": [
+        "Ajouter encore des données",
+        "Arrêter l'entraînement plus tôt",
+        "Ajouter de la régularisation",
+        "Un modèle plus riche ou de meilleures variables"
+      ],
+      "bonne": 3,
+      "explication": "Les deux scores sont bas et progressent à peine avec 100 fois plus de données : c'est du sous-apprentissage (biais fort). Plus de données n'aidera pas ; il faut un modèle plus expressif ou des variables plus informatives.",
+      "pourquoi_faux": {
+        "0": "Les scores stagnent déjà malgré 100 fois plus de lignes."
+      }
+    },
+    {
+      "id": "cas-099",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Que suggère cette variabilité des scores entre plis ?",
+      "donnees": "scores par pli :\n0.91  0.62  0.90  0.88  0.59",
+      "choix": [
+        "Aucune information",
+        "Un modèle très stable",
+        "Plis très différents : groupes ou dérive",
+        "Un test parfait"
+      ],
+      "bonne": 2,
+      "explication": "Des scores entre 0.59 et 0.91 selon le pli signalent un modèle instable : peu de données, des sous-groupes très différents, ou une dérive dans le temps. On regarde ce qui distingue les plis faibles des plis forts."
+    },
+    {
+      "id": "cas-100",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Pour 10 classes, la perte reste à 2.30 (soit ln 10). Que penser ?",
+      "donnees": "epoque  perte\n1       2.31\n5       2.30\n10      2.30",
+      "choix": [
+        "Il est parfait",
+        "Il est trop rapide",
+        "Il surapprend",
+        "Le modèle n'apprend rien (hasard)"
+      ],
+      "bonne": 3,
+      "explication": "Un modèle qui répartit ses probabilités à égalité entre 10 classes a une perte d'entropie croisée de ln(10) ≈ 2.30. Qu'elle ne bouge pas signale un défaut : taux d'apprentissage inadapté, données mal préparées, étiquettes mélangées, bug."
+    },
+    {
+      "id": "cas-101",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un modèle est prêt à être livré. Que faut-il livrer avec lui ?",
+      "choix": [
+        "Le nombre de couches",
+        "Le prétraitement et les versions utilisées",
+        "Seulement le jeu de test",
+        "Rien d'autre"
+      ],
+      "bonne": 1,
+      "explication": "Le modèle n'est pas utilisable seul : il faut reproduire exactement le nettoyage et l'encodage appliqués à l'entraînement, et connaître les versions du code, des bibliothèques et des données. Un Pipeline regroupe tout cela."
+    },
+    {
+      "id": "cas-102",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un modèle doit répondre en 20 ms sur un téléphone. Que faire ?",
+      "choix": [
+        "Un modèle plus gros",
+        "Attendre un téléphone plus puissant",
+        "Un modèle plus léger (quantification)",
+        "Ajouter des couches"
+      ],
+      "bonne": 2,
+      "explication": "Pour tenir la latence et la mémoire d'un mobile, on réduit le modèle : quantification (nombres en plus petite précision), élagage, distillation d'un grand modèle vers un petit. Un modèle plus gros serait plus lent."
+    },
+    {
+      "id": "cas-103",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un client conteste un refus. Quel outil explique cette prédiction individuelle ?",
+      "choix": [
+        "Le nombre d'époques",
+        "Le MAE",
+        "La matrice de confusion",
+        "SHAP"
+      ],
+      "bonne": 3,
+      "explication": "SHAP attribue à chaque variable sa contribution à une prédiction précise (par exemple « revenu bas : +0.3 de risque »). La matrice de confusion et le MAE décrivent le modèle globalement, pas une décision."
+    },
+    {
+      "id": "cas-104",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Le modèle de recrutement refuse plus souvent un groupe. Première étape ?",
+      "choix": [
+        "Supprimer la colonne genre et conclure",
+        "Mesurer les taux d'acceptation par groupe",
+        "Ignorer le problème",
+        "Augmenter les époques"
+      ],
+      "bonne": 1,
+      "explication": "On mesure d'abord l'écart (taux d'acceptation, d'erreur par groupe). Supprimer la colonne ne suffit pas : d'autres variables (prénom, code postal, parcours) peuvent la remplacer indirectement.",
+      "pourquoi_faux": {
+        "0": "D'autres variables (prénom, code postal...) peuvent servir de substitut : le biais reste."
+      }
+    },
+    {
+      "id": "cas-105",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Tu entraînes un modèle sur des données clients (RGPD). Quelle bonne pratique ?",
+      "choix": [
+        "Minimiser et pseudonymiser les données",
+        "Copier le fichier sur une clé USB",
+        "Publier le jeu de données",
+        "Tout garder indéfiniment"
+      ],
+      "bonne": 0,
+      "explication": "On ne garde que les colonnes nécessaires, on remplace les identités par des identifiants (pseudonymisation), on limite les accès et la durée de conservation."
+    },
+    {
+      "id": "cas-106",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "À quelle fréquence réentraîner un modèle ?",
+      "choix": [
+        "Toutes les secondes",
+        "Une fois par décennie",
+        "Selon la dérive et le besoin métier",
+        "Jamais"
+      ],
+      "bonne": 2,
+      "explication": "Cela dépend de la vitesse à laquelle les données changent : un modèle de météo ou de prix se réentraîne souvent, un modèle sur des phénomènes stables rarement. On surveille la performance et on déclenche le réentraînement quand elle baisse."
+    },
+    {
+      "id": "cas-107",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Que surveiller sur un modèle en production ?",
+      "choix": [
+        "Les entrées, les prédictions et la performance",
+        "La couleur de l'interface",
+        "Seulement le processeur",
+        "Rien : un modèle ne change pas"
+      ],
+      "bonne": 0,
+      "explication": "Les données d'entrée peuvent dériver, les prédictions changer de distribution, et la vraie performance baisser quand les résultats réels sont connus. Un modèle ne se dégrade pas tout seul, c'est le monde qui change autour de lui."
+    },
+    {
+      "id": "cas-108",
+      "type": "qcm",
+      "niveau": 1,
+      "enonce": "Pourquoi fixer la graine aléatoire (random_state) ?",
+      "choix": [
+        "Pour supprimer le jeu de test",
+        "Pour accélérer le calcul",
+        "Pour améliorer la précision",
+        "Pour retrouver les mêmes résultats"
+      ],
+      "bonne": 3,
+      "explication": "Le découpage train/test, l'initialisation et plusieurs modèles reposent sur du hasard. Avec une graine fixée, un autre exécute le même code et obtient le même résultat : essentiel pour comparer ou déboguer."
+    },
+    {
+      "id": "cas-109",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un collègue n'obtient pas ton score avec ton code. Cause fréquente ?",
+      "choix": [
+        "Python est totalement imprévisible",
+        "Données, bibliothèques ou graine différentes",
+        "Son écran est plus petit",
+        "Le score est confidentiel"
+      ],
+      "bonne": 1,
+      "explication": "Un score dépend des données exactes, des versions des bibliothèques (un défaut peut changer d'une version à l'autre) et de la graine aléatoire. Un fichier requirements et des graines fixées règlent la plupart des écarts."
+    },
+    {
+      "id": "cas-110",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Les conseillers actuels devinent juste à 70 %. Ton modèle atteint 72 %. Conclusion ?",
+      "choix": [
+        "Le modèle est révolutionnaire",
+        "Il faut remplacer les conseillers",
+        "On ne peut pas comparer",
+        "Gain à juger face au coût et au bruit"
+      ],
+      "bonne": 3,
+      "explication": "+2 points peuvent être du bruit sur un petit échantillon, ou valoir cher à grande échelle. On regarde l'intervalle d'incertitude, le coût du projet et ce que chaque erreur coûte au métier avant de décider."
+    },
+    {
+      "id": "cas-111",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Tu prédis une commande de mars avec « montant_total_annee » (année non terminée). Problème ?",
+      "choix": [
+        "Information du futur, indisponible à la prédiction",
+        "Colonne non numérique",
+        "Aucun",
+        "Trop de décimales"
+      ],
+      "bonne": 0,
+      "explication": "Le total de l'année inclut des ventes postérieures à mars : en production, elles n'existeront pas encore. Chaque variable doit être connue au moment précis de la prédiction, sinon le test est faussé."
+    },
+    {
+      "id": "cas-112",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quelle variable est utilisable pour prédire un retard AVANT l'expédition ?",
+      "choix": [
+        "Heure de livraison réelle",
+        "Distance et poids du colis",
+        "Note de satisfaction après livraison",
+        "Signature du destinataire"
+      ],
+      "bonne": 1,
+      "explication": "Seules les informations connues avant l'expédition sont légitimes. L'heure réelle de livraison, la signature et la note arrivent après : elles révèleraient la réponse (fuite de cible)."
+    },
+    {
+      "id": "cas-113",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Les vrais résultats n'arrivent qu'après 6 mois. Comment surveiller le modèle en attendant ?",
+      "choix": [
+        "Rien : attendre 6 mois",
+        "Arrêter le modèle",
+        "Surveiller les entrées et les prédictions",
+        "Supprimer les journaux"
+      ],
+      "bonne": 2,
+      "explication": "On ne connaît pas encore la performance réelle, mais on peut détecter une dérive : si les variables d'entrée ou la distribution des prédictions changent beaucoup, c'est un signal d'alerte avant l'arrivée des vrais résultats."
+    },
+    {
+      "id": "cas-114",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un nouveau client arrive, sans aucun historique d'achat. Que lui recommander ?",
+      "choix": [
+        "Des produits au hasard",
+        "Rien",
+        "Les produits populaires, puis personnaliser",
+        "Le dernier produit acheté par lui"
+      ],
+      "bonne": 2,
+      "explication": "C'est le problème du démarrage à froid. On propose d'abord des produits populaires ou adaptés à son profil déclaré, puis on personnalise au fil de ses clics et achats.",
+      "pourquoi_faux": {
+        "3": "Il n'a encore rien acheté : ce produit n'existe pas."
+      }
+    },
+    {
+      "id": "cas-115",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Un modèle médical est peu sûr de certaines prédictions. Que faire d'elles ?",
+      "choix": [
+        "Les envoyer à un humain",
+        "Les arrondir",
+        "Les supprimer",
+        "Les valider d'office"
+      ],
+      "bonne": 0,
+      "explication": "Quand le modèle hésite (probabilité proche de 0.5) et que l'erreur est grave, on délègue à un expert. Le modèle traite les cas clairs, l'humain les cas incertains : c'est un système avec « humain dans la boucle »."
+    },
+    {
+      "id": "cas-116",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Deux modèles ont la même performance : une régression, ou une forêt de 1 000 arbres. Lequel garder ?",
+      "choix": [
+        "Tirer au sort",
+        "Les additionner",
+        "Le plus simple",
+        "La forêt"
+      ],
+      "bonne": 2,
+      "explication": "À performance égale, le modèle simple est plus rapide, plus facile à expliquer, à maintenir et moins sujet au surapprentissage. On ne choisit la complexité que si elle rapporte un gain réel."
+    },
+    {
+      "id": "cas-117",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "10 000 variables pour 300 lignes. Quel est le risque principal ?",
+      "choix": [
+        "Trop de lignes",
+        "Sous-apprentissage garanti",
+        "Surapprentissage : plus de variables que de lignes",
+        "Aucun"
+      ],
+      "bonne": 2,
+      "explication": "Avec bien plus de variables que de lignes, un modèle trouve toujours une combinaison qui explique le passé par hasard. On sélectionne des variables, on régularise fortement (L1) ou on réduit la dimension."
+    },
+    {
+      "id": "cas-118",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un seul point extrême tire la droite d'une régression linéaire. Que faire ?",
+      "choix": [
+        "Vérifier ce point, ou prendre un modèle robuste",
+        "Doubler son poids",
+        "L'ignorer sans réfléchir",
+        "Supprimer tous les points"
+      ],
+      "bonne": 0,
+      "explication": "La régression par moindres carrés est très sensible aux points extrêmes. On vérifie d'abord s'ils sont des erreurs ; sinon on garde le point et on utilise un modèle robuste (Huber, médiane) ou une transformation (log)."
+    },
+    {
+      "id": "cas-119",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Où appliquer un sur-échantillonnage comme SMOTE ?",
+      "choix": [
+        "Sur tout le jeu avant le découpage",
+        "Sur le jeu d'entraînement seulement",
+        "Nulle part",
+        "Sur le jeu de test seulement"
+      ],
+      "bonne": 1,
+      "explication": "Si on crée des exemples synthétiques avant de découper, des copies voisines d'un même point se retrouvent dans le train et dans le test : le score est gonflé. On le fait après le découpage, et dans chaque pli de la validation croisée."
+    },
+    {
+      "id": "cas-120",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Prédire une note de 1 à 5 étoiles : comment voir le problème ?",
+      "choix": [
+        "Du clustering",
+        "De la détection d'anomalies",
+        "Une réduction de dimension",
+        "Une régression ou une classification ordinale"
+      ],
+      "bonne": 3,
+      "explication": "Les notes sont des valeurs ordonnées : 4 est plus proche de 5 que de 1. On peut les traiter comme une valeur numérique (régression) ou avec une classification ordinale qui tient compte de l'ordre."
+    },
+    {
+      "id": "cas-121",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "10 classes très déséquilibrées. Quelle moyenne du F1 privilégier ?",
+      "choix": [
+        "Aucune",
+        "Macro-F1 : chaque classe pèse pareil",
+        "Micro-F1 seulement",
+        "L'accuracy seule"
+      ],
+      "bonne": 1,
+      "explication": "Le macro-F1 calcule un F1 par classe puis en fait la moyenne simple : une classe rare compte autant qu'une classe fréquente. L'accuracy et le micro-F1 sont dominés par les grosses classes."
+    },
+    {
+      "id": "cas-122",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Le même client apparaît dans le train et le test, avec des lignes presque identiques. Effet ?",
+      "choix": [
+        "Aucun effet",
+        "Le score est pessimiste",
+        "Le score est optimiste",
+        "Le score est nul"
+      ],
+      "bonne": 2,
+      "explication": "Le modèle reconnaît des exemples qu'il a déjà vus presque à l'identique : il a l'air meilleur qu'il ne l'est sur de vrais nouveaux clients. On sépare le train et le test par client (ou par groupe)."
+    },
+    {
+      "id": "cas-123",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Détecter un départ 3 mois à l'avance. Comment construire les étiquettes ?",
+      "choix": [
+        "Variables : valeurs du futur",
+        "Cible : part sous 3 mois ; variables du jour",
+        "Aucune étiquette",
+        "Étiquette : est parti hier"
+      ],
+      "bonne": 1,
+      "explication": "À la date d'observation, on ne dispose que de ce qui est connu ce jour-là. L'étiquette indique si le client part dans les 3 mois qui suivent. Utiliser des variables postérieures serait une fuite."
+    },
+    {
+      "id": "cas-124",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un commercial veut classer ses prospects. Que lui fournir ?",
+      "choix": [
+        "Seulement 0 ou 1",
+        "Le nom du modèle",
+        "La matrice de confusion",
+        "La probabilité de conversion de chaque prospect"
+      ],
+      "bonne": 3,
+      "explication": "Un score continu permet de trier : il appelle d'abord les prospects les plus probables, et choisit lui-même jusqu'où aller. Un simple 0/1 dépendant d'un seuil fixe est moins utile."
+    },
+    {
+      "id": "cas-125",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Tu as 20 textes étiquetés et 10 000 à classer. Une piste moderne ?",
+      "choix": [
+        "Un CNN depuis zéro",
+        "Un LLM avec quelques exemples dans le prompt",
+        "k-means",
+        "Rien n'est possible"
+      ],
+      "bonne": 1,
+      "explication": "Un grand modèle de langage peut classer à partir de quelques exemples donnés dans la consigne (few-shot). On vérifie quand même ses réponses sur un échantillon étiqueté à la main avant de lui faire confiance."
+    },
+    {
+      "id": "cas-126",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Un chatbot doit répondre à partir de documents internes. Quelle approche courante ?",
+      "choix": [
+        "Supprimer les documents",
+        "Coller tout le dossier dans la consigne",
+        "Retrouver les passages, puis les donner au LLM",
+        "Réentraîner le LLM de zéro à chaque question"
+      ],
+      "bonne": 2,
+      "explication": "C'est le principe du RAG : on indexe les documents, on retrouve les passages les plus proches de la question (par embeddings), puis le modèle répond en s'appuyant dessus. Plus rapide et moins coûteux que de réentraîner un modèle."
+    },
+    {
+      "id": "cas-127",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "Tu choisis les 20 meilleures variables sur TOUT le jeu, puis tu valides. Problème ?",
+      "choix": [
+        "Fuite : la sélection a vu la validation",
+        "Trop peu de variables",
+        "Les variables seront trop faibles",
+        "Aucun problème"
+      ],
+      "bonne": 0,
+      "explication": "Choisir les variables avec la cible sur tout le jeu laisse l'information de validation s'infiltrer dans l'entraînement. La sélection doit être faite sur le train seul, dans chaque pli (par exemple dans un Pipeline)."
+    },
+    {
+      "id": "cas-128",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Variables en euros et en années avant une ACP. Que faire ?",
+      "choix": [
+        "Rien",
+        "Supprimer les euros",
+        "Multiplier les années par 1000",
+        "Standardiser les variables avant"
+      ],
+      "bonne": 3,
+      "explication": "L'ACP cherche les directions de plus grande variance : une variable en euros (des milliers) écraserait l'âge en années. On standardise pour que chaque variable compte à égalité."
+    },
+    {
+      "id": "cas-129",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "LightGBM gère nativement les variables catégorielles. Avantage ?",
+      "choix": [
+        "Le modèle devient interprétable",
+        "Plus aucun surapprentissage",
+        "Pas besoin d'un one-hot géant",
+        "Plus besoin de données"
+      ],
+      "bonne": 2,
+      "explication": "Pour une variable à nombreuses modalités, un one-hot crée des centaines de colonnes. LightGBM, CatBoost et d'autres modèles regroupent eux-mêmes les catégories dans leurs arbres, ce qui simplifie la préparation.",
+      "pourquoi_faux": {
+        "1": "Aucune option de modèle ne supprime le surapprentissage : on le contrôle avec la validation."
+      }
+    },
+    {
+      "id": "cas-130",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Quel ordre d'étapes est cohérent ?",
+      "choix": [
+        "Tester, nettoyer, puis séparer",
+        "Séparer, nettoyer sur le train, entraîner, tester",
+        "Entraîner, séparer, puis nettoyer",
+        "Tout nettoyer, tester, puis séparer"
+      ],
+      "bonne": 1,
+      "explication": "On sépare d'abord pour que le test reste vierge. Les paramètres de nettoyage (médianes, moyennes, catégories) sont appris sur le train, puis appliqués au test. On entraîne et on ne teste qu'à la fin."
     }
   ]
 }
