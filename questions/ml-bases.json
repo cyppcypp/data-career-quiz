@@ -159,24 +159,6 @@
       "explication": "Rater un malade peut coûter une vie, alors qu'une fausse alerte coûte un examen de plus. On privilégie donc un rappel élevé, quitte à accepter plus de faux positifs. Le bon compromis dépend toujours du coût de chaque erreur."
     },
     {
-      "id": "ml-011",
-      "type": "code-sortie",
-      "niveau": 3,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import numpy as np\nfrom sklearn.metrics import f1_score\ny = np.array([1, 1, 0, 0, 1])\np = np.array([1, 0, 0, 0, 1])\nprint(round(f1_score(y, p), 2))",
-      "choix": [
-        "0.8",
-        "1.0",
-        "0.6",
-        "0.67"
-      ],
-      "bonne": 0,
-      "explication": "Précision = 2/2 = 1.0 (aucune fausse alerte) et rappel = 2/3 (un cas raté). Le F1 est leur moyenne harmonique : 2 × 1.0 × 0.67 / (1.0 + 0.67) = 0.8. Il est bas dès que l'une des deux est basse.",
-      "pourquoi_faux": {
-        "3": "0.67 est le rappel ; le F1 combine la précision et le rappel."
-      }
-    },
-    {
       "id": "ml-012",
       "type": "vrai-faux",
       "niveau": 1,
@@ -280,24 +262,6 @@
       ],
       "bonne": 0,
       "explication": "Le RMSE met les erreurs au carré avant de faire la moyenne : une erreur de 10 pèse 100 fois plus qu'une erreur de 1. Le MAE traite les erreurs proportionnellement. Le RMSE est donc plus sensible aux valeurs aberrantes."
-    },
-    {
-      "id": "ml-019",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import numpy as np\ny = np.array([10, 20, 30])\np = np.array([12, 18, 36])\nprint(np.abs(y - p).mean().round(2))",
-      "choix": [
-        "3.83",
-        "3.33",
-        "3.0",
-        "10.0"
-      ],
-      "bonne": 1,
-      "explication": "Les erreurs absolues sont 2, 2 et 6 : leur moyenne vaut 10 / 3 = 3.33. C'est le MAE. Le RMSE serait plus grand (3.83) à cause de l'erreur de 6, mise au carré.",
-      "pourquoi_faux": {
-        "0": "3.83 est le RMSE : il faudrait mettre les erreurs au carré avant la moyenne, ce que le code ne fait pas."
-      }
     },
     {
       "id": "ml-020",
@@ -493,24 +457,6 @@
       }
     },
     {
-      "id": "ml-033",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import numpy as np\nimport sklearn.preprocessing as sp\nX = np.array([[1.0], [2.0], [3.0]])\ns = sp.StandardScaler()\nZ = s.fit_transform(X)\nprint(round(float(Z.mean()), 2),\n      round(float(Z[0, 0]), 2))",
-      "choix": [
-        "0.0 -1.22",
-        "0.0 0.0",
-        "0.0 -1.0",
-        "2.0 1.0"
-      ],
-      "bonne": 0,
-      "explication": "La standardisation retire la moyenne et divise par l'écart type : la moyenne devient 0, l'écart type 1. Pour 1, 2, 3, l'écart type vaut 0.82, donc 1 devient (1 - 2) / 0.82 = -1.22.",
-      "pourquoi_faux": {
-        "2": "L'écart type n'est pas 1 avant la standardisation : il vaut environ 0.82."
-      }
-    },
-    {
       "id": "ml-034",
       "type": "qcm",
       "niveau": 2,
@@ -639,24 +585,6 @@
       "explication": "Le R² n'est pas un carré : sur de nouvelles données, il peut être négatif. Cela signifie que le modèle prédit moins bien qu'une simple moyenne, souvent à cause d'un fort surapprentissage."
     },
     {
-      "id": "ml-042",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import numpy as np\ny = np.array([2, 4, 6])\np = np.array([3, 4, 4])\nprint(round(((y - p) ** 2).mean(), 2))",
-      "choix": [
-        "1.5",
-        "5.0",
-        "1.67",
-        "1.0"
-      ],
-      "bonne": 2,
-      "explication": "Les erreurs sont -1, 0 et 2. Leurs carrés valent 1, 0 et 4 ; leur moyenne est 5 / 3 = 1.67. C'est la MSE. Le MAE serait (1 + 0 + 2) / 3 = 1.0, et le RMSE la racine de la MSE (1.29).",
-      "pourquoi_faux": {
-        "3": "C'est le MAE : les erreurs en valeur absolue, sans les mettre au carré."
-      }
-    },
-    {
       "id": "ml-043",
       "type": "qcm",
       "niveau": 2,
@@ -781,42 +709,6 @@
       "explication": "Avec une classe rare, les très nombreux négatifs rendent le taux de faux positifs minuscule : la ROC paraît excellente même si les alertes sont pour la plupart fausses. La courbe précision-rappel révèle ce défaut."
     },
     {
-      "id": "ml-052",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import sklearn.metrics as m\ny = [0, 0, 1, 1]\ns = [0.1, 0.4, 0.35, 0.8]\nprint(m.roc_auc_score(y, s))",
-      "choix": [
-        "0.25",
-        "0.75",
-        "0.5",
-        "1.0"
-      ],
-      "bonne": 1,
-      "explication": "L'AUC est la probabilité qu'un positif reçoive un score plus haut qu'un négatif. Sur les 4 paires (positif, négatif), 3 sont bien ordonnées ; seule 0.35 contre 0.4 est inversée : 3 / 4 = 0.75.",
-      "pourquoi_faux": {
-        "3": "Le score 0.35 (positif) est inférieur à 0.4 (négatif) : une paire est mal classée."
-      }
-    },
-    {
-      "id": "ml-053",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import sklearn.metrics as m\ny = [1, 0, 1, 1, 0, 1]\np = [1, 1, 1, 0, 0, 0]\na = m.precision_score(y, p)\nb = m.recall_score(y, p)\nprint(round(a, 2), round(b, 2))",
-      "choix": [
-        "0.67 0.67",
-        "0.67 0.5",
-        "0.5 0.67",
-        "0.5 0.5"
-      ],
-      "bonne": 1,
-      "explication": "Vrais positifs : 2, faux positifs : 1, faux négatifs : 2. Précision = 2 / (2 + 1) = 0.67 ; rappel = 2 / (2 + 2) = 0.5. La précision regarde les alertes données, le rappel les vrais cas trouvés.",
-      "pourquoi_faux": {
-        "2": "Les deux sont inversés : la précision vaut 0.67 et le rappel 0.5."
-      }
-    },
-    {
       "id": "ml-054",
       "type": "code-completer",
       "niveau": 2,
@@ -916,6 +808,115 @@
       ],
       "bonne": 3,
       "explication": "La probabilité qu'une ligne ne soit jamais tirée en n essais est environ 1/e ≈ 37 %. Donc environ 63 % des lignes sont présentes. Les 37 % restantes servent d'échantillon de test « gratuit » (score out-of-bag)."
+    },
+    {
+      "id": "ml-011",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "p, r = 1.0, 0.0\nf1 = 2 * p * r / (p + r)\nprint(f1)",
+      "choix": [
+        "0.0",
+        "1.0",
+        "0.25",
+        "0.5"
+      ],
+      "bonne": 0,
+      "explication": "Le F1 est la moyenne harmonique de la précision et du rappel : 2 × 1.0 × 0.0 / (1.0 + 0.0) = 0. La moyenne simple donnerait 0.5, mais le F1 tombe à 0 dès que la précision ou le rappel est nul : un modèle qui ne trouve aucun vrai cas ne peut pas être sauvé par une précision parfaite.",
+      "pourquoi_faux": {
+        "3": "C'est la moyenne simple de 1.0 et 0.0 ; le F1 est une moyenne harmonique, bien plus sévère."
+      }
+    },
+    {
+      "id": "ml-019",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\ny = np.array([10, 20, 30])\np = np.array([12, 17, 31])\nprint(np.abs(y - p).mean().round(2))",
+      "choix": [
+        "2.16",
+        "2.0",
+        "1.0",
+        "6.0"
+      ],
+      "bonne": 1,
+      "explication": "Les erreurs absolues sont 2, 3 et 1 : leur moyenne vaut 6 / 3 = 2.0. C'est le MAE. Le RMSE serait un peu plus grand (2.16), car il met les erreurs au carré avant la moyenne.",
+      "pourquoi_faux": {
+        "0": "C'est le RMSE : il faudrait mettre les erreurs au carré avant la moyenne, ce que le code ne fait pas."
+      }
+    },
+    {
+      "id": "ml-033",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\nimport sklearn.preprocessing as sp\nX = np.array([[1.0], [2.0], [3.0]])\ns = sp.StandardScaler()\nZ = s.fit_transform(X)\nprint(round(float(Z.mean()), 2),\n      round(float(Z.std()), 2))",
+      "choix": [
+        "0.0 1.0",
+        "1.0 0.0",
+        "2.0 1.0",
+        "0.0 0.0"
+      ],
+      "bonne": 0,
+      "explication": "La standardisation retire la moyenne puis divise par l'écart type : après, la moyenne vaut 0 et l'écart type 1, quelles que soient les données de départ. C'est ce qui met toutes les variables à la même échelle.",
+      "pourquoi_faux": {
+        "2": "La moyenne de départ était 2.0, mais la standardisation la ramène à 0."
+      }
+    },
+    {
+      "id": "ml-042",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import numpy as np\ny = np.array([2, 4, 6])\np = np.array([2, 4, 9])\nprint(round(((y - p) ** 2).mean(), 2))",
+      "choix": [
+        "9.0",
+        "1.73",
+        "3.0",
+        "1.0"
+      ],
+      "bonne": 2,
+      "explication": "Une seule erreur, de 3 : son carré vaut 9, et la moyenne des carrés 9 / 3 = 3.0. C'est la MSE. Le MAE ne ferait que 3 / 3 = 1.0 : la MSE punit fortement les grosses erreurs.",
+      "pourquoi_faux": {
+        "3": "C'est le MAE : l'erreur en valeur absolue, sans la mettre au carré.",
+        "1": "C'est le RMSE, la racine de la MSE."
+      }
+    },
+    {
+      "id": "ml-052",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import sklearn.metrics as m\ny = [0, 0, 1, 1]\nbon = [0.1, 0.2, 0.8, 0.9]\nenvers = [0.9, 0.8, 0.2, 0.1]\nprint(m.roc_auc_score(y, bon),\n      m.roc_auc_score(y, envers))",
+      "choix": [
+        "0.0 1.0",
+        "1.0 0.0",
+        "1.0 1.0",
+        "0.5 0.5"
+      ],
+      "bonne": 1,
+      "explication": "L'AUC est la probabilité qu'un positif reçoive un score plus haut qu'un négatif. Dans le premier cas, tous les positifs ont de meilleurs scores que les négatifs : 1.0. Dans le second, c'est l'inverse pour chaque paire : 0.0 (un modèle systématiquement à l'envers : il suffirait d'inverser ses scores). 0.5 est la valeur du hasard.",
+      "pourquoi_faux": {
+        "3": "0.5 est la valeur du hasard, pas celle de scores parfaitement ordonnés."
+      }
+    },
+    {
+      "id": "ml-053",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import sklearn.metrics as m\ny = [1, 1, 1, 1, 0]\np = [1, 1, 0, 0, 0]\na = m.precision_score(y, p)\nb = m.recall_score(y, p)\nprint(round(a, 2), round(b, 2))",
+      "choix": [
+        "1.0 1.0",
+        "1.0 0.5",
+        "0.5 1.0",
+        "0.5 0.5"
+      ],
+      "bonne": 1,
+      "explication": "Vrais positifs : 2, faux positifs : 0, faux négatifs : 2. Précision = 2 / (2 + 0) = 1.0 ; rappel = 2 / (2 + 2) = 0.5. Le modèle ne se trompe jamais quand il annonce un cas, mais en rate la moitié. La précision regarde les alertes données, le rappel les vrais cas trouvés.",
+      "pourquoi_faux": {
+        "2": "Les deux sont inversés : la précision vaut 1.0 et le rappel 0.5."
+      }
     }
   ]
 }

@@ -566,23 +566,6 @@
       "explication": "La régression logistique calcule d'abord un score (une combinaison linéaire des variables, qui peut valoir n'importe quel nombre). La sigmoïde le convertit en probabilité entre 0 et 1, que l'on compare à un seuil."
     },
     {
-      "id": "mm-039",
-      "type": "qcm",
-      "niveau": 3,
-      "enonce": "En régression logistique, un coefficient de +0.7 multiplie les cotes (odds) par environ…",
-      "choix": [
-        "7",
-        "2",
-        "0.5",
-        "0.7"
-      ],
-      "bonne": 1,
-      "explication": "Un coefficient agit sur le logarithme des cotes : une unité de plus multiplie les cotes par e^0.7 ≈ 2.01. Un coefficient négatif multiplierait par moins de 1, donc réduirait la probabilité.",
-      "pourquoi_faux": {
-        "3": "0.7 est l'effet sur le logarithme des cotes, pas le facteur multiplicatif."
-      }
-    },
-    {
       "id": "mm-040",
       "type": "qcm",
       "niveau": 2,
@@ -743,6 +726,23 @@
       ],
       "bonne": 0,
       "explication": "Un modèle linéaire ou à base d'arbres s'entraîne en quelques secondes et donne souvent un excellent score sur des tableaux. Il donne la référence que le réseau devra battre pour justifier sa complexité."
+    },
+    {
+      "id": "mm-039",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "En régression logistique, un coefficient positif sur une variable signifie que…",
+      "choix": [
+        "La variable n'a pas d'effet sur la prédiction",
+        "Quand elle augmente, la probabilité de 1 monte",
+        "La variable est corrélée à l'erreur du modèle",
+        "La probabilité de 1 augmente de ce coefficient"
+      ],
+      "bonne": 1,
+      "explication": "Un coefficient agit sur le logarithme des cotes : s'il est positif, la probabilité de la classe 1 augmente quand la variable augmente ; s'il est négatif, elle diminue ; s'il est nul, la variable n'a aucun effet. L'effet sur la probabilité n'est pas une addition : il passe par la courbe en S (sigmoïde).",
+      "pourquoi_faux": {
+        "3": "L'effet n'est pas additif sur la probabilité : il passe par la courbe en S."
+      }
     }
   ]
 }

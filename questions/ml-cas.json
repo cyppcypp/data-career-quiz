@@ -416,25 +416,6 @@
       }
     },
     {
-      "id": "cas-027",
-      "type": "qcm",
-      "niveau": 2,
-      "enonce": "Quel est le rappel de ce modèle (la classe positive est la maladie) ?",
-      "donnees": "        prédit +  prédit -\nvrai +  40        10\nvrai -  20        930",
-      "choix": [
-        "0.80",
-        "0.97",
-        "0.67",
-        "0.50"
-      ],
-      "bonne": 0,
-      "explication": "Le rappel = vrais positifs / (vrais positifs + faux négatifs) = 40 / (40 + 10) = 0.80. La précision serait 40 / 60 = 0.67, et l'accuracy (40 + 930) / 1000 = 0.97, un chiffre flatteur car les négatifs dominent.",
-      "pourquoi_faux": {
-        "2": "C'est la précision : 40 / (40 + 20).",
-        "1": "C'est l'accuracy, dopée par les 930 vrais négatifs."
-      }
-    },
-    {
       "id": "cas-028",
       "type": "qcm",
       "niveau": 3,
@@ -815,21 +796,6 @@
       ],
       "bonne": 2,
       "explication": "Un seul texte rend toute la colonne illisible pour le calcul. On convertit en nombre en forçant : ce qui n'est pas convertible devient une valeur manquante (NaN), qu'on corrige à la main ou qu'on impute ensuite."
-    },
-    {
-      "id": "cas-053",
-      "type": "qcm",
-      "niveau": 3,
-      "enonce": "Avec la règle de l'IQR (1,5 × l'écart interquartile), quelle valeur est aberrante ?",
-      "donnees": "valeurs : 10 11 12 12 13 90\nQ1 = 11.25      Q3 = 12.75",
-      "choix": [
-        "10 et 90",
-        "Seulement 90",
-        "Toutes sauf 12",
-        "Aucune"
-      ],
-      "bonne": 1,
-      "explication": "L'IQR vaut 12.75 - 11.25 = 1.5. Les bornes sont 11.25 - 2.25 = 9.0 et 12.75 + 2.25 = 15.0 : seul 90 sort de l'intervalle. 10 est dedans, donc normal. La règle repère des candidats : on vérifie ensuite si ce sont des erreurs."
     },
     {
       "id": "cas-054",
@@ -1395,25 +1361,6 @@
       "explication": "Le rappel est la part des vrais cas trouvés : seul le seuil 0.2 le fait dépasser 0.90 (0.95). On paie ce choix par une précision basse (0.30) : beaucoup de fausses alertes. C'est le compromis habituel entre rappel et précision."
     },
     {
-      "id": "cas-093",
-      "type": "qcm",
-      "niveau": 2,
-      "enonce": "Quelle est la précision de ce modèle (la classe positive est la fraude) ?",
-      "donnees": "        prédit +  prédit -\nvrai +  30        20\nvrai -  10        940",
-      "choix": [
-        "0.75",
-        "0.60",
-        "0.97",
-        "0.50"
-      ],
-      "bonne": 0,
-      "explication": "Précision = vrais positifs / (vrais positifs + faux positifs) = 30 / (30 + 10) = 0.75. Le rappel serait 30 / 50 = 0.60 et l'accuracy 970 / 1000 = 0.97, un chiffre flatteur car les vrais négatifs dominent.",
-      "pourquoi_faux": {
-        "1": "C'est le rappel : 30 / (30 + 20).",
-        "2": "C'est l'accuracy, dopée par les 940 vrais négatifs."
-      }
-    },
-    {
       "id": "cas-094",
       "type": "qcm",
       "niveau": 2,
@@ -1949,6 +1896,59 @@
       ],
       "bonne": 1,
       "explication": "On sépare d'abord pour que le test reste vierge. Les paramètres de nettoyage (médianes, moyennes, catégories) sont appris sur le train, puis appliqués au test. On entraîne et on ne teste qu'à la fin."
+    },
+    {
+      "id": "cas-027",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Combien de malades ce modèle laisse-t-il passer sans les détecter ?",
+      "donnees": "        prédit +  prédit -\nvrai +  40        10\nvrai -  20        930",
+      "choix": [
+        "10",
+        "40",
+        "20",
+        "930"
+      ],
+      "bonne": 0,
+      "explication": "Les malades non détectés sont les « vrai + » prédits « - » : 10 (les faux négatifs). Les 20 sont de fausses alertes : des sains annoncés malades. En dépistage, les faux négatifs sont les erreurs les plus coûteuses : c'est ce que mesure le rappel (ici 40 malades retrouvés sur 50).",
+      "pourquoi_faux": {
+        "2": "Ce sont des sains annoncés malades (faux positifs), pas des malades ratés.",
+        "3": "Ce sont les sains correctement écartés (vrais négatifs)."
+      }
+    },
+    {
+      "id": "cas-093",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Le service fraude enquête sur chaque alerte. Combien d'enquêtes tombent sur une opération normale ?",
+      "donnees": "        prédit +  prédit -\nvrai +  30        20\nvrai -  10        940",
+      "choix": [
+        "10",
+        "20",
+        "30",
+        "940"
+      ],
+      "bonne": 0,
+      "explication": "Les alertes sont la colonne « prédit + » : 30 vraies fraudes et 10 opérations normales. Il y a donc 10 enquêtes pour rien (les faux positifs). La précision mesure cela : ici 30 alertes justes sur 40. Les 20 fraudes de la ligne « vrai + » ne sont pas signalées : ce sont les faux négatifs.",
+      "pourquoi_faux": {
+        "1": "Ce sont des fraudes que le modèle n'a pas signalées (faux négatifs).",
+        "3": "Ce sont les opérations normales correctement écartées."
+      }
+    },
+    {
+      "id": "cas-053",
+      "type": "qcm",
+      "niveau": 3,
+      "enonce": "La règle de l'IQR donne les bornes 8.5 et 16.5. Quelles valeurs sont aberrantes ?",
+      "donnees": "valeurs : 10 11 12 12 13 14 90",
+      "choix": [
+        "10 et 90",
+        "Seulement 90",
+        "Aucune",
+        "Toutes sauf 12"
+      ],
+      "bonne": 1,
+      "explication": "Une valeur est aberrante si elle sort des bornes. Seul 90 dépasse 16.5 ; 10 est dedans (au-dessus de 8.5). Ces bornes viennent de Q1 - 1.5 × IQR et Q3 + 1.5 × IQR (ici Q1 = 11.5, Q3 = 13.5, IQR = 2). La règle repère des candidats : on vérifie ensuite si ce sont des erreurs ou de vrais cas extrêmes."
     }
   ]
 }

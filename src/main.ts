@@ -3,22 +3,24 @@ import { PAR_ID, QUESTIONS, THEMES, titreTheme, type QuestionApp } from './conte
 import { blocCode, blocDonnees, h, texteRiche, type Enfant } from './dom'
 import { bilan, creerSeance, enregistrer as enregistrerReponse, estTerminee, etapeCourante, type Seance } from './session'
 import {
+  choisirEntrainement,
   choisirSeance,
   jourDe,
   marquerJour,
+  melanger,
   noterReponse,
-  nouvellesRestantes,
   ordreNouvelles,
-  plusDifficiles,
   questionsDues,
   semaine,
+  serie,
+  statsGlobales,
   statsParTheme,
   type Jour,
   type Progression,
 } from './srs'
 import {
   charger,
-  CHOIX_NOUVELLES,
+  CHOIX_SEANCE,
   enregistrer,
   lireFichierImporte,
   nomFichierExport,
@@ -80,7 +82,7 @@ function accueil(): void {
   seance = null
   const jour = aujourdhui()
   const dues = questionsDues(QUESTIONS, prog.cartes, jour).length
-  const nouvelles = Math.min(nouvellesRestantes(prog, jour), ordreNouvelles(QUESTIONS, prog.cartes).length)
+  const nouvelles = ordreNouvelles(QUESTIONS, prog.cartes).length
   const lettres = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 
   const points = h(
@@ -137,7 +139,7 @@ function commencer(): void {
 }
 
 function aJour(): void {
-  const difficiles = plusDifficiles(QUESTIONS, prog.cartes)
+  const difficiles = choisirEntrainement(QUESTIONS, prog.cartes)
   afficher(
     ecran(
       'a-jour',
@@ -145,16 +147,16 @@ function aJour(): void {
         h('div', { class: 'centre' },
           h('h1', {}, 'Tu es à jour'),
           h('p', { class: 'subtitle' },
-            'Rien à revoir et plus de nouvelles questions pour aujourd’hui. Reviens demain.'),
+            'Tu as vu toutes les questions et rien n’est à revoir pour l’instant. Reviens demain.'),
           difficiles.length
             ? h('p', { class: 'subtitle' },
-                'Tu peux t’entraîner sur les questions les plus difficiles : cela ne change pas tes révisions.')
+                'Tu peux t’entraîner sur des questions difficiles tirées au hasard : cela ne change pas tes révisions.')
             : null,
         ),
       ],
       [
         difficiles.length
-          ? bouton('Revoir les plus difficiles', () => {
+          ? bouton('S’entraîner sur des questions difficiles', () => {
               seance = creerSeance(difficiles.map((q) => q.id), 'entrainement')
               question()
             })
@@ -163,15 +165,6 @@ function aJour(): void {
       ],
     ),
   )
-}
-
-function melanger<T>(liste: T[]): T[] {
-  const r = [...liste]
-  for (let i = r.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[r[i], r[j]] = [r[j], r[i]]
-  }
-  return r
 }
 
 function barreProgression(s: Seance, numero: number): HTMLElement {
@@ -300,7 +293,7 @@ function bilanSeance(): void {
           ),
         ),
       ],
-      [bouton('Encore 10', commencer), bouton('Terminer', accueil, 'secondary')],
+      [bouton(`Encore ${prog.reglages.parSeance}`, commencer), bouton('Terminer', accueil, 'secondary')],
     ),
   )
 }
@@ -311,7 +304,8 @@ function stats(): void {
   const jour = aujourdhui()
   const dues = questionsDues(QUESTIONS, prog.cartes, jour).length
   const parTheme = statsParTheme(QUESTIONS, prog.cartes)
-  const vues = Object.keys(prog.cartes).filter((id) => PAR_ID.has(id)).length
+  const g = statsGlobales(QUESTIONS, prog.cartes)
+  const enSerie = serie(prog.jours, jour)
 
   afficher(
     ecran(
@@ -320,16 +314,19 @@ function stats(): void {
         h('h1', {}, 'Statistiques'),
         h('section', { class: 'carte chiffres' },
           h('div', {}, h('div', { class: 'grand-nombre' }, dues), h('div', { class: 'secondaire' }, 'à revoir aujourd’hui')),
-          h('div', {}, h('div', { class: 'grand-nombre' }, `${vues}`), h('div', { class: 'secondaire' }, `vues sur ${QUESTIONS.length}`)),
+          h('div', {}, h('div', { class: 'grand-nombre' }, `${g.vues}`), h('div', { class: 'secondaire' }, `vues sur ${g.total}`)),
+          h('div', {}, h('div', { class: 'grand-nombre' }, g.reussite === null ? '–' : `${Math.round(g.reussite * 100)} %`), h('div', { class: 'secondaire' }, 'de bonnes réponses')),
+          h('div', {}, h('div', { class: 'grand-nombre' }, `${enSerie}`), h('div', { class: 'secondaire' }, enSerie > 1 ? 'jours de suite' : 'jour de suite')),
         ),
-        h('p', { class: 'secondaire' }, 'Progression : part des questions maîtrisées (boîte 5, révision dans 30 jours).'),
+        h('p', { class: 'secondaire' },
+          'Chaque bonne réponse fait monter une question d’une boîte, et la barre avance. En boîte 5, elle est maîtrisée : révision dans 30 jours.'),
         ...parTheme.map((t) =>
           h('section', { class: 'theme' },
             h('div', { class: 'ligne' },
               h('span', {}, titreTheme(t.theme)),
               h('span', { class: 'pourcent' }, `${Math.round(t.progression * 100)} %`)),
             h('div', { class: 'barre' }, h('div', { class: 'rempli', style: { width: `${t.progression * 100}%` } })),
-            h('p', { class: 'secondaire' }, `${t.maitrisees} maîtrisée${t.maitrisees > 1 ? 's' : ''} sur ${t.total} · ${pluriel(t.vues, 'vue')}`),
+            h('p', { class: 'secondaire' }, `${t.vues} vues sur ${t.total} · ${t.maitrisees} maîtrisée${t.maitrisees > 1 ? 's' : ''}`),
           ),
         ),
       ],
@@ -338,7 +335,7 @@ function stats(): void {
   )
 }
 
-// ---------- Réglages : nouvelles par jour, export, import ----------
+// ---------- Réglages : questions par séance, export, import ----------
 
 function reglages(message?: string): void {
   const fichier = h('input', { type: 'file', accept: 'application/json,.json', class: 'cache', 'aria-hidden': 'true', tabindex: '-1' })
@@ -347,15 +344,15 @@ function reglages(message?: string): void {
     if (f) void importer(f)
   })
 
-  const segments = h('div', { class: 'segments', role: 'radiogroup', 'aria-label': 'Nouvelles questions par jour' },
-    ...CHOIX_NOUVELLES.map((n) =>
+  const segments = h('div', { class: 'segments', role: 'radiogroup', 'aria-label': 'Questions par séance' },
+    ...CHOIX_SEANCE.map((n) =>
       h('button', {
         type: 'button',
         role: 'radio',
-        'aria-checked': String(prog.reglages.nouvellesParJour === n),
-        class: 'segment' + (prog.reglages.nouvellesParJour === n ? ' actif' : ''),
+        'aria-checked': String(prog.reglages.parSeance === n),
+        class: 'segment' + (prog.reglages.parSeance === n ? ' actif' : ''),
         on: { click: () => {
-          sauver({ ...prog, reglages: { ...prog.reglages, nouvellesParJour: n } })
+          sauver({ ...prog, reglages: { ...prog.reglages, parSeance: n } })
           reglages()
         } },
       }, String(n)),
@@ -368,7 +365,7 @@ function reglages(message?: string): void {
       [
         h('h1', {}, 'Réglages'),
         h('section', { class: 'groupe' },
-          h('h2', { class: 'titre-section' }, 'Nouvelles questions par jour'),
+          h('h2', { class: 'titre-section' }, 'Questions par séance'),
           segments,
         ),
         h('section', { class: 'groupe' },

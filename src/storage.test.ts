@@ -57,6 +57,45 @@ describe('sauvegarde', () => {
     expect(migrer(sansVersion as Record<string, unknown>).version).toBe(VERSION)
   })
 
+  it('migre une sauvegarde de la version 1 : cartes gardées, limite par jour supprimée', () => {
+    const v1 = {
+      version: 1,
+      cartes: { 'py-001': { boite: 3, due: '2026-12-20', vue: '2026-12-13', bonnes: 4, mauvaises: 1 } },
+      jours: ['2026-12-13', '2026-12-14'],
+      nouvelles: { jour: '2026-12-14', nombre: 10 },
+      reglages: { nouvellesParJour: 15 },
+      dernierExport: null,
+      creeLe: '2026-12-13',
+    }
+    const p = lireFichierImporte(JSON.stringify(v1))
+    expect(p.version).toBe(VERSION)
+    expect(p.cartes['py-001']).toEqual(v1.cartes['py-001'])
+    expect(p.jours).toEqual(v1.jours)
+    expect(p.reglages).toEqual({ parSeance: 20 })
+    expect(p).not.toHaveProperty('nouvelles')
+    // Le réglage par défaut d'avant (10 nouvelles par jour) devient 10 questions par séance.
+    const defaut = lireFichierImporte(JSON.stringify({ ...v1, reglages: { nouvellesParJour: 10 } }))
+    expect(defaut.reglages.parSeance).toBe(10)
+    expect(lireFichierImporte(JSON.stringify({ ...v1, reglages: { nouvellesParJour: 5 } })).reglages.parSeance).toBe(10)
+  })
+
+  it('charge une ancienne sauvegarde du localStorage sans rien perdre', () => {
+    const s = new Memoire()
+    const ancienne = {
+      version: 1,
+      cartes: { 'py-001': { boite: 2, due: J, vue: J, bonnes: 1, mauvaises: 0 } },
+      jours: [J],
+      nouvelles: { jour: J, nombre: 1 },
+      reglages: { nouvellesParJour: 10 },
+      dernierExport: null,
+      creeLe: J,
+    }
+    s.setItem(CLE, JSON.stringify(ancienne))
+    const p = charger(s, J)
+    expect(Object.keys(p.cartes)).toEqual(['py-001'])
+    expect(s.getItem('dcq-progression-illisible')).toBeNull()
+  })
+
   it('refuse une sauvegarde d’une version plus récente', () => {
     expect(() => migrer({ version: VERSION + 1 })).toThrow(/plus récente/)
   })
@@ -77,7 +116,7 @@ describe('import', () => {
     expect(() => lireFichierImporte(mauvais({ cartes: { a: { boite: 1, due: 'demain', vue: J, bonnes: 0, mauvaises: 0 } } }))).toThrow(/date/)
     expect(() => lireFichierImporte(mauvais({ cartes: { '<img src=x>': { boite: 1, due: J, vue: J, bonnes: 0, mauvaises: 0 } } }))).toThrow(/identifiant/)
     expect(() => lireFichierImporte(mauvais({ jours: ['hier'] }))).toThrow(/jours/)
-    expect(() => lireFichierImporte(mauvais({ reglages: { nouvellesParJour: -3 } }))).toThrow(/réglages/)
+    expect(() => lireFichierImporte(mauvais({ reglages: { parSeance: -3 } }))).toThrow(/réglages/)
   })
 
   it('ignore les champs inconnus', () => {

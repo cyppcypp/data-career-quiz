@@ -136,24 +136,6 @@
       }
     },
     {
-      "id": "dl-009",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import math\nn, lot, epoques = 1000, 32, 3\npas = math.ceil(n / lot) * epoques\nprint(pas)",
-      "choix": [
-        "96",
-        "32",
-        "94",
-        "3000"
-      ],
-      "bonne": 0,
-      "explication": "Une époque parcourt tous les exemples : 1000 / 32 = 31.25, donc 32 lots (le dernier est plus petit). Sur 3 époques : 32 × 3 = 96 mises à jour des poids. Un lot, ou batch, est un petit groupe d'exemples traités ensemble.",
-      "pourquoi_faux": {
-        "1": "32 est le nombre de pas d'une seule époque ; il y en a 3."
-      }
-    },
-    {
       "id": "dl-010",
       "type": "qcm",
       "niveau": 2,
@@ -223,42 +205,6 @@
       ],
       "bonne": 1,
       "explication": "Elle recentre et remet à l'échelle les activations de chaque lot à l'intérieur du réseau. L'entraînement devient plus stable, supporte des taux d'apprentissage plus grands et converge souvent plus vite."
-    },
-    {
-      "id": "dl-015",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "entrees, sorties = 784, 128\nprint(entrees * sorties + sorties)",
-      "choix": [
-        "912",
-        "100352",
-        "784",
-        "100480"
-      ],
-      "bonne": 3,
-      "explication": "Une couche dense a un poids par paire (entrée, neurone) : 784 × 128 = 100 352, plus un biais par neurone : 128. Soit 100 480 paramètres pour cette seule couche. C'est la formule de nn.Linear(784, 128) dans PyTorch.",
-      "pourquoi_faux": {
-        "1": "Les poids seuls : il manque les 128 biais, un par neurone."
-      }
-    },
-    {
-      "id": "dl-016",
-      "type": "code-sortie",
-      "niveau": 3,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "n, k, p, s = 28, 3, 1, 2\nprint((n - k + 2 * p) // s + 1)",
-      "choix": [
-        "14",
-        "26",
-        "13",
-        "28"
-      ],
-      "bonne": 0,
-      "explication": "Formule de la taille de sortie d'une convolution : (n - k + 2p) / s + 1. Ici (28 - 3 + 2) / 2 = 13.5, arrondi vers le bas à 13, puis + 1 = 14. Avec un pas s = 1 et un padding p = 1, la taille serait restée à 28.",
-      "pourquoi_faux": {
-        "1": "26 correspond à un pas de 1 sans padding : (28 - 3) / 1 + 1."
-      }
     },
     {
       "id": "dl-017",
@@ -536,42 +482,6 @@
       }
     },
     {
-      "id": "dl-035",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "import math\nprint(round(-math.log(0.5), 2),\n      round(-math.log(0.9), 2))",
-      "choix": [
-        "0.69 0.11",
-        "1.0 0.1",
-        "0.11 0.69",
-        "0.5 0.9"
-      ],
-      "bonne": 0,
-      "explication": "L'entropie croisée est -log(p), où p est la probabilité donnée à la bonne classe. Si le modèle donne 0.9, la perte est faible (0.11) ; s'il hésite à 0.5, elle est plus forte (0.69) ; elle explose quand p tend vers 0.",
-      "pourquoi_faux": {
-        "2": "C'est inversé : plus la probabilité de la bonne classe est élevée, plus la perte est faible."
-      }
-    },
-    {
-      "id": "dl-036",
-      "type": "code-sortie",
-      "niveau": 2,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "w = 3.0\nfor _ in range(2):\n    gradient = 2 * w\n    w = w - 0.1 * gradient\nprint(round(w, 2))",
-      "choix": [
-        "2.4",
-        "3.0",
-        "1.92",
-        "0.0"
-      ],
-      "bonne": 2,
-      "explication": "La perte est w², son gradient 2w. Premier pas : 3 - 0.1 × 6 = 2.4. Second pas : 2.4 - 0.1 × 4.8 = 1.92. Le poids se rapproche du minimum (0) en pas de plus en plus petits, car le gradient diminue.",
-      "pourquoi_faux": {
-        "0": "C'est la valeur après un seul pas ; la boucle en fait deux."
-      }
-    },
-    {
       "id": "dl-037",
       "type": "qcm",
       "niveau": 2,
@@ -725,24 +635,6 @@
       ],
       "bonne": 3,
       "explication": "Sans padding, l'image rétrécit à chaque convolution et les pixels des bords sont moins utilisés. En ajoutant une bordure de zéros, on préserve la taille de l'image et on donne autant d'importance aux bords."
-    },
-    {
-      "id": "dl-048",
-      "type": "code-sortie",
-      "niveau": 3,
-      "enonce": "Qu'affiche ce code ?",
-      "code": "c_in, c_out, k = 3, 16, 3\npoids = k * k * c_in * c_out\nprint(poids + c_out)",
-      "choix": [
-        "448",
-        "432",
-        "16",
-        "144"
-      ],
-      "bonne": 0,
-      "explication": "Chaque filtre 3×3 voit les 3 canaux d'entrée : 3 × 3 × 3 = 27 poids. Il y a 16 filtres : 27 × 16 = 432 poids, plus un biais par filtre (16) : 448 paramètres au total. Ce nombre ne dépend pas de la taille de l'image.",
-      "pourquoi_faux": {
-        "1": "Il manque les 16 biais, un par filtre."
-      }
     },
     {
       "id": "dl-049",
@@ -1059,6 +951,113 @@
       ],
       "bonne": 2,
       "explication": "Par défaut, backward() ajoute les nouveaux gradients à ceux déjà stockés. Sans remise à zéro, chaque pas utiliserait la somme des gradients de tous les lots précédents, ce qui fausserait l'apprentissage."
+    },
+    {
+      "id": "dl-009",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "import math\nn, lot, epoques = 100, 20, 3\npas = math.ceil(n / lot) * epoques\nprint(pas)",
+      "choix": [
+        "15",
+        "300",
+        "5",
+        "20"
+      ],
+      "bonne": 0,
+      "explication": "Une époque parcourt tous les exemples : 100 / 20 = 5 lots. Sur 3 époques : 5 × 3 = 15 mises à jour des poids. Un lot, ou batch, est un petit groupe d'exemples traités ensemble. Quand la division ne tombe pas juste (110 / 20 = 5.5), le dernier lot est plus petit : on arrondit vers le haut.",
+      "pourquoi_faux": {
+        "2": "5 est le nombre de pas d'une seule époque ; il y en a 3."
+      }
+    },
+    {
+      "id": "dl-015",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "entrees, sorties = 10, 4\nprint(entrees * sorties + sorties)",
+      "choix": [
+        "14",
+        "40",
+        "10",
+        "44"
+      ],
+      "bonne": 3,
+      "explication": "Une couche dense a un poids par paire (entrée, neurone) : 10 × 4 = 40, plus un biais par neurone : 4. Soit 44 paramètres, comme nn.Linear(10, 4) dans PyTorch. Avec de vraies tailles (784 entrées, 128 neurones), ce nombre explose : c'est pourquoi les réseaux ont tant de paramètres.",
+      "pourquoi_faux": {
+        "1": "Les poids seuls : il manque les 4 biais, un par neurone."
+      }
+    },
+    {
+      "id": "dl-016",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "n, k, p, s = 6, 3, 1, 2\nprint((n - k + 2 * p) // s + 1)",
+      "choix": [
+        "3",
+        "2",
+        "6",
+        "4"
+      ],
+      "bonne": 0,
+      "explication": "Formule de la taille de sortie d'une convolution : (n - k + 2p) / s + 1. Ici (6 - 3 + 2) / 2 = 2.5, arrondi vers le bas à 2, puis + 1 = 3. Avec un pas s = 1 et un padding p = 1, la taille serait restée à 6.",
+      "pourquoi_faux": {
+        "3": "4 correspond à un pas de 1 sans padding : (6 - 3) / 1 + 1."
+      }
+    },
+    {
+      "id": "dl-035",
+      "type": "qcm",
+      "niveau": 2,
+      "enonce": "Un modèle donne 0.9 à la bonne classe, un autre 0.1. Lequel a la perte la plus faible ?",
+      "choix": [
+        "Celui qui donne 0.9",
+        "On ne peut pas les comparer",
+        "Les deux, c'est pareil",
+        "Celui qui donne 0.1"
+      ],
+      "bonne": 0,
+      "explication": "L'entropie croisée vaut -log(p), où p est la probabilité donnée à la bonne classe. Plus p est proche de 1, plus la perte est proche de 0 (0.9 donne environ 0.11). Quand p tend vers 0, la perte explose (0.1 donne environ 2.3). Le modèle est donc puni quand il est sûr de lui et se trompe.",
+      "pourquoi_faux": {
+        "3": "C'est inversé : plus la probabilité de la bonne classe est élevée, plus la perte est faible."
+      }
+    },
+    {
+      "id": "dl-036",
+      "type": "code-sortie",
+      "niveau": 2,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "w = 4.0\nfor _ in range(2):\n    gradient = 2 * w\n    w = w - 0.25 * gradient\nprint(w)",
+      "choix": [
+        "2.0",
+        "4.0",
+        "1.0",
+        "0.0"
+      ],
+      "bonne": 2,
+      "explication": "La perte est w², son gradient 2w. Premier pas : 4 - 0.25 × 8 = 2. Second pas : 2 - 0.25 × 4 = 1. Le poids se rapproche du minimum (0) en pas de plus en plus petits, car le gradient diminue avec w.",
+      "pourquoi_faux": {
+        "0": "C'est la valeur après un seul pas ; la boucle en fait deux."
+      }
+    },
+    {
+      "id": "dl-048",
+      "type": "code-sortie",
+      "niveau": 3,
+      "enonce": "Qu'affiche ce code ?",
+      "code": "c_in, c_out, k = 3, 2, 3\npoids = k * k * c_in * c_out\nprint(poids + c_out)",
+      "choix": [
+        "56",
+        "54",
+        "2",
+        "18"
+      ],
+      "bonne": 0,
+      "explication": "Chaque filtre 3×3 voit les 3 canaux d'entrée : 3 × 3 × 3 = 27 poids. Il y a 2 filtres : 27 × 2 = 54 poids, plus un biais par filtre (2) : 56 paramètres au total. Ce nombre ne dépend pas de la taille de l'image.",
+      "pourquoi_faux": {
+        "1": "Il manque les 2 biais, un par filtre."
+      }
     }
   ]
 }

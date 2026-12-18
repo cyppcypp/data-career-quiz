@@ -12,10 +12,20 @@ dépôt public. S'il manque, s'arrêter et le demander à l'utilisateur.
 
 ## Étape en cours
 
-**Étape 2 : squelette en ligne.** Fait en local : page sombre, titre, bouton « Commencer » sans
-effet, manifeste, service worker, icônes, plein écran iPhone, workflow GitHub Pages. Le build passe.
-Reste : créer le dépôt GitHub public, activer Pages, installer sur l'iPhone (guidé, avec l'accord
-de l'utilisateur). Ensuite seulement, étape 3 (moteur).
+**Étapes 1 à 6 faites, étape 7 en cours (essai d'une semaine).** L'app est en ligne, installée sur
+l'iPhone, avec 416 questions en 7 thèmes (`questions/*.json`, vérifiées par
+`python scripts/verifier_questions.py`).
+
+Règles de sélection (voir `src/srs.ts`, testées dans `src/srs.test.ts`) :
+- Séance de 10 (réglable : 10, 20, 30) : environ 3 révisions (50 % si les révisions s'accumulent),
+  le reste en questions jamais vues. Pas de limite de nouvelles par jour.
+- Question nouvelle réussie : boîte 2 ; ratée : boîte 1. Ensuite +1 boîte par bonne réponse, retour en boîte 1 sinon.
+- « Tu es à jour » (tout vu, rien à revoir) : 10 questions au hasard parmi les 30 plus difficiles.
+- Progression d'un thème = somme des boîtes / (5 × questions).
+- Format de sauvegarde : version 2 (migration depuis la version 1 dans `src/storage.ts`).
+- Contenu : aucun calcul compliqué (pas de calculatrice) ; chiffres petits ou donnés dans l'énoncé.
+
+Reste : rappel quotidien sur l'iPhone, puis ajouter ~10 questions après chaque vrai projet sur PC.
 
 Plan : 1 Projet · 2 Squelette en ligne · 3 Moteur · 4 Écrans · 5 Contenu · 6 Finitions ·
 7 Essai d'une semaine · 8 Habitude.

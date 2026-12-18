@@ -1,12 +1,12 @@
 // Sauvegarde de la progression dans le localStorage, avec un numéro de version
 // et des migrations, plus la lecture validée d'un fichier importé.
 
-import { ecartJours, estJour, NOUVELLES_PAR_JOUR, type Boite, type Carte, type Jour, type Progression } from './srs'
+import { ecartJours, estJour, TAILLE_SEANCE, type Boite, type Carte, type Jour, type Progression } from './srs'
 
-export const VERSION = 1
+export const VERSION = 2
 export const CLE = 'dcq-progression'
 const CLE_ILLISIBLE = 'dcq-progression-illisible'
-export const CHOIX_NOUVELLES = [5, 10, 15, 20]
+export const CHOIX_SEANCE = [10, 20, 30]
 export const RAPPEL_EXPORT_JOURS = 14
 /** Un fichier de sauvegarde normal fait quelques dizaines de Ko. */
 export const TAILLE_IMPORT_MAX = 2_000_000
@@ -16,8 +16,7 @@ export function progressionVide(jour: Jour): Progression {
     version: VERSION,
     cartes: {},
     jours: [],
-    nouvelles: { jour, nombre: 0 },
-    reglages: { nouvellesParJour: NOUVELLES_PAR_JOUR },
+    reglages: { parSeance: TAILLE_SEANCE },
     dernierExport: null,
     creeLe: jour,
   }
@@ -30,6 +29,15 @@ export function progressionVide(jour: Jour): Progression {
 const MIGRATIONS: Record<number, (d: Record<string, unknown>) => Record<string, unknown>> = {
   // Version 0 : données sans numéro de version. Rien à convertir, la validation complète.
   0: (d) => ({ ...d, version: 1 }),
+  // Version 1 -> 2 : plus de limite de nouvelles par jour (champ `nouvelles` supprimé) ;
+  // le réglage devient le nombre de questions par séance (10, 20 ou 30). Les cartes restent intactes.
+  1: (d) => {
+    const { nouvelles: _ancien, ...reste } = d
+    const r = d.reglages
+    const ancien = objet(r) && typeof r.nouvellesParJour === 'number' ? r.nouvellesParJour : TAILLE_SEANCE
+    const parSeance = objet(r) && typeof r.parSeance === 'number' ? r.parSeance : ancien <= 10 ? 10 : ancien <= 20 ? 20 : 30
+    return { ...reste, version: 2, reglages: { parSeance } }
+  },
 }
 
 export function migrer(d: Record<string, unknown>): Record<string, unknown> {
@@ -81,10 +89,7 @@ export function lireProgression(brut: unknown): Progression {
   if (!Array.isArray(d.jours) || !d.jours.every(estJour)) throw new Error('jours joués invalides')
   const jours = [...new Set(d.jours as Jour[])].sort()
 
-  if (!objet(d.nouvelles) || !estJour(d.nouvelles.jour) || !entier(d.nouvelles.nombre, 0, 1e6)) {
-    throw new Error('compteur de nouvelles questions invalide')
-  }
-  if (!objet(d.reglages) || !entier(d.reglages.nouvellesParJour, 1, 100)) throw new Error('réglages invalides')
+  if (!objet(d.reglages) || !entier(d.reglages.parSeance, 1, 100)) throw new Error('réglages invalides')
   if (d.dernierExport !== null && !estJour(d.dernierExport)) throw new Error("date d'export invalide")
   if (!estJour(d.creeLe)) throw new Error('date de création invalide')
 
@@ -92,8 +97,7 @@ export function lireProgression(brut: unknown): Progression {
     version: VERSION,
     cartes: { ...cartes },
     jours,
-    nouvelles: { jour: d.nouvelles.jour, nombre: d.nouvelles.nombre },
-    reglages: { nouvellesParJour: d.reglages.nouvellesParJour },
+    reglages: { parSeance: d.reglages.parSeance },
     dernierExport: d.dernierExport as Jour | null,
     creeLe: d.creeLe,
   }
